@@ -1,16 +1,16 @@
-import React from 'react';
+import React, { createContext, useContext } from 'react';
 
-import Flex from '@/components/Flex';
+import { title } from 'radash';
 
-import CountrySelect from '@/components/CountrySelect';
-import UsStateSelect from '@/components/UsStateSelect';
-import Input from '@/components/Input';
+import Flex from 'components/Flex';
+
+import CountrySelect from 'components/CountrySelect';
+import UsStateSelect from 'components/UsStateSelect';
+import Input from 'components/Input';
 
 // import { usePlacesWidget } from "react-google-autocomplete";
 
 const GOOGLE_API_KEY = 'AIzaSyC53Tl8aukL_Utr2eEtSmPaphQv9gWNPpA';
-
-const startCase = (str: string) => (str.charAt(0).toUpperCase() + str.slice(1).replace(/_/g, ' '));
 
 const parseGoogleAutocompleteAddress = (address_components) => {
   const componentForm = {
@@ -86,73 +86,50 @@ type Props = {
   tabIndexStart?: number;
 }
 
+type ContextType = {
+  address: AddressType;
+  onChange: (newAddress: Partial<AddressType>) => void;
+  tabIndexStart?: number;
+  errorFor?: (fieldName: string) => string | null;
+  ref?: React.Ref<any>;
+  required?: boolean;
+}
+const Context = createContext<ContextType | null>(null);
+
+const Textbox = React.memo(function Textbox({
+  name,
+  tabIndex,
+  ref,
+  required,
+  label
+}: Partial<ContextType> & { name: AddressKey; tabIndex?: number, label?: string | boolean }) {
+  const ctx = useContext(Context);
+  if (!ctx) return null;
+  const { address, onChange, tabIndexStart, errorFor } = ctx;
+  const onEditChange = ({ target: { value } }) => {
+    onChange({ [name]: value });
+  };
+  return (
+    <Input
+      name={name}
+      value={address[name]}
+      onChange={onEditChange}
+      label={label === false ? false : label || title(name)}
+      placeholder={title(name)}
+      tabIndex={Number(tabIndexStart) + Number(tabIndex)}
+      error={errorFor && errorFor(name)}
+      ref={ref}
+      required={required}
+    />
+  );
+});
+
 const Address = (props: Props) => {
   const { errorFor, address, hideCountry, tabIndexStart } = props;
 
   const onChange = (newAddress: Partial<AddressType>) => {
     props.onChange({ ...address, ...newAddress });
   }
-
-  const onEditChange = <K extends AddressKey>(name: K) => (e: { target: { value: AddressValue<K> } }) => {
-    onChange({[name]: e.target.value});
-  }
-
-  const renderTextbox = (
-    name: AddressKey,
-    tabIndex = 0,
-    options: { required?: boolean, ref?: React.Ref<any> } = {}
-  ) => {
-    return (
-      <Input
-        name={name}
-        value={address[name]}
-        onChange={onEditChange(name)}
-        label={startCase(name)}
-        placeholder={startCase(name)}
-        tabIndex={tabIndexStart + tabIndex}
-        error={errorFor && errorFor(name)}
-        ref={options.ref}
-        required={options.required}
-      />
-    );
-  };
-
-  const renderCountrySelect = (tabIndex = 0) => {
-    const name  = 'country';
-
-    const value = address[ name ];
-
-    const label = startCase(name)
-
-    return <CountrySelect
-      name={name}
-      tabIndex={tabIndex}
-      value={value}
-      onChange={(val) => onChange({[name]: String(val && val.value)})}
-      label={label}
-    />
-  };
-
-    const renderStateSelect = (name: AddressKey, tabIndex = 0) => {
-    const { country } = address
-    const value       = address[ name ];
-
-    if (country !== 'US') {
-      return renderTextbox(name, tabIndex);
-    }
-
-    const label = startCase(name)
-
-    return <UsStateSelect
-      name={name}
-      tabIndex={tabIndex}
-      value={value}
-      onChange={(val) => onChange({[name]: val.value})}
-      label={label}
-      error={errorFor && errorFor(name)}
-    />
-  };
-
 
   const addressRef = null;
   /*
@@ -167,34 +144,54 @@ const Address = (props: Props) => {
   })
   */
 
-  return (<>
+  return (<Context.Provider value={{ address, onChange, errorFor, tabIndexStart }}>
+
     <Flex column>
       <Flex>
-        {renderTextbox('email', 9, { required: true })}
-        {renderTextbox('phone', 9, { required: true })}
-      </Flex>
-      <Flex>
-        {renderTextbox('name', 1)}
-        {renderTextbox('company', 6)}
+        <Textbox name="email" tabIndex={9} />
+        <Textbox name="phone" tabIndex={9} required />
       </Flex>
 
       <Flex>
-        {renderTextbox('street1', 2, { ref: addressRef })}
-        {renderTextbox('street2', 7)}
+        <Textbox name="name" tabIndex={9} required />
+        <Textbox name="company" tabIndex={9} required />
       </Flex>
 
       <Flex>
-        {renderTextbox('city', 3)}
-        {renderStateSelect('state', 4)}
+        <Textbox name="street1" tabIndex={9} label="Address" ref={addressRef} required />
+        <Textbox name="street2" tabIndex={9} label="Address Line 2 (optional)" />
+      </Flex>
 
-        {renderTextbox('zip', 8)}
+      <Flex>
+        <Textbox name="city" tabIndex={9} />
+
+        { 
+          address.country !== 'US' ? 
+            <Textbox name="state" tabIndex={9} />
+            :
+            <UsStateSelect
+              name="state"
+              tabIndex={9}
+              value={address.state}
+              onChange={(val) => onChange({state: String(val.value)})}
+              error={errorFor && errorFor('state')}
+            />
+        }
+
+        <Textbox name="zip" tabIndex={9} />
         {!hideCountry && (
-          <Flex>{renderCountrySelect( 5)}</Flex>
+          <CountrySelect
+            name="country"
+            tabIndex={10}
+            value={address["country"]}
+            onChange={(val) => onChange({country: String(val && val.value)})}
+            label="Country"
+          />
         )}
       </Flex>
 
     </Flex>
-  </>);
+  </Context.Provider>);
 };
 
 export default Address;

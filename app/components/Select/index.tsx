@@ -27,14 +27,13 @@ const Select = <T extends Option = Option>(props: Props<T>) => {
 
   const valueOption = options.find((option) => option.value === value);
 
-  return <div className={clsx('v-input', error !== undefined && 'v-error')}>
-    {label && <label className="v-text-label">{label}</label>}
-    <div className="v-input-row v-full-width">
+  return <div className={clsx(error !== undefined && 'error')}>
+    <label>
+      {label}
       <ReactSelect
         options={options}
         name={name}
         value={valueOption}
-        className="v-select-small-no-border"
         onChange={onChange}
         placeholder={placeholder || label}
         tabIndex={tabIndex}
@@ -42,8 +41,8 @@ const Select = <T extends Option = Option>(props: Props<T>) => {
         isClearable={props.isClearable}
         {...rest}
       />
-    </div>
-    {error !== undefined && <span className="v-error-message">{error}</span>}
+    </label>
+    {error !== undefined && <span className="error-message">{error}</span>}
   </div>;
 };
 

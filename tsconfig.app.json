@@ -27,7 +27,10 @@
   "compilerOptions": {
     "baseUrl": ".",
     "paths": {
-      "@/*": ["app/*"]
+      "components": ["app/components/index"],
+      "components/*": ["app/components/*"],
+      "data/*": ["app/data/*"],
+      "api/*": ["app/api/*"]
     }
   }
 }

@@ -2,13 +2,24 @@ body {
   height: 100vh;
   background-color: #f9fafb;
 }
+a {
+  font-size: 14px;
+  font-weight: 600;
+  font-family: Inter;
+  color: #007dfe;
+  text-decoration: none;
+}
 h2 {
   position: relative;
   font-size: 18px;
-  line-height: 28px;
   font-weight: 600;
   font-family: Inter;
   color: #131927;
+}
+small {
+  font-size: 14px;
+  font-family: Inter;
+  color: #6d717f;
 }
 .layout {
   height: 100%;

@@ -2,6 +2,10 @@
   display: flex;
   gap: 1rem;
 
+  &:not(.column) {
+    align-items: center;
+  }
+
   &.column {
     flex-direction: column;
   }
@@ -31,9 +35,5 @@
 
   &.align-end {
     align-items: flex-end;
-  }
-
-  label {
-    flex: 1;
   }
 }
