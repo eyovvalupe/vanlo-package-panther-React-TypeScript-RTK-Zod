@@ -1,0 +1,39 @@
+.flex {
+  display: flex;
+  gap: 1rem;
+
+  &.column {
+    flex-direction: column;
+  }
+
+  &.row {
+    flex-direction: row;
+  }
+
+  &.center {
+    justify-content: center;
+    align-items: center;
+  }
+
+  &.space-between {
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  &.space-around {
+    justify-content: space-around;
+    align-items: center;
+  }
+
+  &.align-start {
+    align-items: flex-start;
+  }
+
+  &.align-end {
+    align-items: flex-end;
+  }
+
+  label {
+    flex: 1;
+  }
+}

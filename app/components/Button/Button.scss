@@ -1,0 +1,25 @@
+button {
+  all: unset;
+  position: relative;
+  border-radius: 12px;
+  background-color: #007dfe;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 24px;
+  box-sizing: border-box;
+  text-align: center;
+  font-size: 18px;
+  color: #fff;
+  font-family: Inter;
+  line-height: 24px;
+  font-weight: 600;
+
+  &:hover {
+    background-color: #006ae0;
+    cursor: pointer;
+  }
+}
