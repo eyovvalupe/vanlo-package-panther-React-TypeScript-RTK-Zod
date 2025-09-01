@@ -1,7 +1,7 @@
 import Select from 'components/Select';
 import { css } from '@emotion/css';
 import { useGetWarehouseAddressesQuery } from 'api/warehouseApi';
-import type { WarehouseAddress } from 'api/warehouseApi';
+import type { WarehouseAddress } from 'types/warehouseAddress';
 import React from 'react';
 
 type OptionType = {
@@ -49,9 +49,9 @@ const WarehouseSelect = ({onChange, label, ...rest}: WarehouseSelectProps) => {
   const { data: warehouseAddresses = [], isLoading } = useGetWarehouseAddressesQuery();
 
   const opts: OptionType[] = warehouseAddresses.map((address: WarehouseAddress) => ({
-    value: address.public_id,
-    label: (address.starred ? '★ ' : '') + address.fullAddress,
-    fullAddress: address.fullAddress,
+    value: address.publicId,
+    label: (address.starred ? '★ ' : '') + (address.name + address.fullAddress),
+    fullAddress:      address.name ? address.fullAddress : undefined,
     warehouseAddress: address
   }));
 

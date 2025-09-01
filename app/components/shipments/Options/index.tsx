@@ -10,7 +10,7 @@ const DELIVERY_CONFIRMATIONS = [
   'SIGNATURE_RESTRICTED',
   'ADULT_SIGNATURE_RESTRICTED',
 ].map((type) => ({
-  label: title(type),
+  label: title(type.toLowerCase()),
   value: type,
 }));
 

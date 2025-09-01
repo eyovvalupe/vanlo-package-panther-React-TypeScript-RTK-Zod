@@ -1,17 +1,49 @@
 import { useState } from 'react';
+import { useCreateShipmentMutation } from 'api/shipmentApi';
+import type { Shipment, Address, Parcel, CustomsInfo, ShipmentOptions } from 'types/shipment';
+import { toBackendShipmentRequest } from 'types/shipmentConversion';
 
-import { Button, Address, Title, Section, WarehouseSelect } from 'components';
+import { Button, Title, Section, WarehouseSelect } from 'components';
+import AddressComponent from 'components/Address';
 
-import Parcel from 'components/shipments/Parcel';
+import ParcelComponent from 'components/shipments/Parcel';
 import PackageSelect from 'components/shipments/PackageSelect';
 import Options from 'components/shipments/Options';
 
-const errorFor = (field) => () => null;
+const errorFor = (_field: string) => () => null;
 
 const New = () => {
-  const [ fromAddress, setFromAddress ] = useState({});
-  const [ parcel, setParcel ]           = useState({});
-  const [ options, setOptions ]         = useState({});
+  // Use stricter typing if possible; fallback to any for initial integration
+  const [fromAddress, setFromAddress] = useState<Address>({ name: '', company: '', street1: '', street2: '', city: '', state: '', zip: '', country: '', phone: '' });
+  const [toAddress] = useState<Address>({ name: '', company: '', street1: '', street2: '', city: '', state: '', zip: '', country: '', phone: '' });
+  const [returnAddress] = useState<Address>({ name: '', company: '', street1: '', street2: '', city: '', state: '', zip: '', country: '', phone: '' });
+  const [parcel] = useState<Parcel>({ id: 0, predefinedPackage: '', weight: 0, width: 0, length: 0, height: 0 });
+  const [customsInfo] = useState<CustomsInfo | undefined>(undefined);
+  const [options, setOptions] = useState<ShipmentOptions>({});
+
+  const [createShipment, { isLoading }] = useCreateShipmentMutation();
+
+  const save = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const shipment: Shipment = {
+      fromAddress,
+      toAddress,
+      returnAddress,
+      parcel,
+      customsInfo,
+      options
+    };
+    try {
+      const result = await createShipment(shipment).unwrap();
+      if (result.success) {
+        // Redirect or show success
+      } else {
+        // Handle validation errors
+      }
+    } catch {
+      // Handle network/unexpected error
+    }
+  };
 
   return <>
     <Title>Create Shipping Label</Title>
@@ -27,20 +59,21 @@ const New = () => {
       />
 
       <h2>Recipient Address</h2>
-      <Address
+      <AddressComponent
         address={fromAddress}
         errorFor={errorFor('fromAddress')}
-        onChange={(newData) => setFromAddress((prev) => ({...prev, ...newData}))}
+        onChange={(newData: Partial<Address>) => setFromAddress((prev) => ({ ...prev, ...newData }))}
       />
 
       <h2>Package Details</h2>
 
       <label>
         Type of Packing
-        <PackageSelect/>
+        {/* TODO: Replace with correct value/onChange as required by PackageSelect */}
+        <PackageSelect value={parcel.predefinedPackage} onChange={() => {}} />
       </label>
 
-      <Parcel
+      <ParcelComponent
         parcel={parcel}
         errorFor={errorFor('parcel')}
       />
@@ -49,11 +82,13 @@ const New = () => {
       <Options
         options={options}
         errorFor={errorFor('options')}
-        onChange={(newData) => setOptions((prevState) => ({...prevState, ...newData}))}
+        onChange={(newData: Partial<ShipmentOptions>) => setOptions((prevState) => ({ ...prevState, ...newData }))}
       />
 
       <p>
-        <Button>Create Shipment</Button>
+        <Button onClick={save} disabled={isLoading}>
+          {isLoading ? 'Creating...' : 'Create Shipment'}
+        </Button>
       </p>
     </Section>
   </>;

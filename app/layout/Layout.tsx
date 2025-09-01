@@ -93,7 +93,9 @@ const Layout = () => {
           </div>
         </div>
         <div className="m-page">
-          <Outlet />
+          <div className="m-page-container">
+            <Outlet />
+          </div>
         </div>
       </div>
     </body>
