@@ -19,5 +19,9 @@ export default tseslint.config([
       ecmaVersion: 2020,
       globals: globals.browser,
     },
+    rules: {
+      'eol-last': ['error', 'always'], // require exactly one newline at EOF
+      'no-multiple-empty-lines': ['warn', { max: 2, maxEOF: 0 }], // disallow extra newlines at EOF
+    },
   },
 ])
