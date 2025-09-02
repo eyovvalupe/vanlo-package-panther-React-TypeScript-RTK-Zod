@@ -1,25 +1,41 @@
 import { useState } from 'react';
 import { useCreateShipmentMutation } from 'api/shipmentApi';
 import type { Shipment, Address, Parcel, CustomsInfo, ShipmentOptions } from 'types/shipment';
-import { toBackendShipmentRequest } from 'types/shipmentConversion';
 
-import { Button, Title, Section, WarehouseSelect } from 'components';
+import { Button, Title, Checkbox, Section, WarehouseSelect, Flex } from 'components';
 import AddressComponent from 'components/Address';
 
 import ParcelComponent from 'components/shipments/Parcel';
 import PackageSelect from 'components/shipments/PackageSelect';
 import Options from 'components/shipments/Options';
+import CustomsInfoComponent from 'components/shipments/CustomsInfo';
+import Extra from 'components/shipments/Extra';
+
+import arrowDown from './nav-arrow-down.svg';
+
+const EMPTY_ADDRESS: Address = { name: '', company: '', street1: '', street2: '', city: '', state: '', zip: '', country: '', phone: '' };
+
+const DEFAULT_CUSTOMS_INFO: CustomsInfo = {
+  customsCertify:    false,
+  contentsType:      'merchandise',
+  restrictionType:   'none',
+  nonDeliveryOption: 'return',
+  eelPfc:            'NOEEI 30.37(a)',
+  customsItems:      [],
+};
 
 const errorFor = (_field: string) => () => null;
 
 const New = () => {
   // Use stricter typing if possible; fallback to any for initial integration
-  const [fromAddress, setFromAddress] = useState<Address>({ name: '', company: '', street1: '', street2: '', city: '', state: '', zip: '', country: '', phone: '' });
-  const [toAddress] = useState<Address>({ name: '', company: '', street1: '', street2: '', city: '', state: '', zip: '', country: '', phone: '' });
-  const [returnAddress] = useState<Address>({ name: '', company: '', street1: '', street2: '', city: '', state: '', zip: '', country: '', phone: '' });
+  const [fromAddress, setFromAddress] = useState<Address>(EMPTY_ADDRESS);
+  const [toAddress] = useState<Address>(EMPTY_ADDRESS);
+  const [returnAddress] = useState<Address>(EMPTY_ADDRESS);
   const [parcel] = useState<Parcel>({ id: 0, predefinedPackage: '', weight: 0, width: 0, length: 0, height: 0 });
-  const [customsInfo] = useState<CustomsInfo | undefined>(undefined);
+  const [customsInfo, setCustomsInfo] = useState<CustomsInfo | undefined>(undefined);
   const [options, setOptions] = useState<ShipmentOptions>({});
+
+  const [extraServicesActive, setExtraServicesActive] = useState(false);
 
   const [createShipment, { isLoading }] = useCreateShipmentMutation();
 
@@ -49,14 +65,17 @@ const New = () => {
     <Title>Create Shipping Label</Title>
     <Section>
       <h2>Shipment Address</h2>
+
+      <Flex>
       <WarehouseSelect
         label="Ship From"
         onChange={(opt) => {
           if (opt?.warehouseAddress) {
-            setFromAddress(opt.warehouseAddress);
+            setFromAddress(opt.warehouseAddress as Address);
           }
         }}
       />
+      </Flex>
 
       <h2>Recipient Address</h2>
       <AddressComponent
@@ -85,9 +104,37 @@ const New = () => {
         onChange={(newData: Partial<ShipmentOptions>) => setOptions((prevState) => ({ ...prevState, ...newData }))}
       />
 
+      <Checkbox 
+        checked={!!customsInfo}
+        onChange={() => setCustomsInfo(customsInfo ? null : DEFAULT_CUSTOMS_INFO)}
+        label="Customs Form"
+        extra="Required for International, Military APO/FPO, and U.S. Territories"
+      />
+
+      { customsInfo &&
+      <CustomsInfoComponent
+        customsInfo={customsInfo}
+        onChange={(newData) => setCustomsInfo((prevState) => ({...prevState, ...newData}))}
+        errorFor={errorFor('customs_info')}
+      />
+      }
+
+      <Button plain white className="activate-extra" onClick={() => setExtraServicesActive(!extraServicesActive)}>
+        Activate Extra Services
+        <img src={arrowDown} style={extraServicesActive ? { transform: "rotate(180deg)"} : {} } /> 
+      </Button>
+      {extraServicesActive &&
+      <Extra
+        options={options}
+        errorFor={errorFor('options')}
+        onChange={(newData: Partial<ShipmentOptions>) => setOptions((prevState) => ({ ...prevState, ...newData }))}
+      />
+      }
+
+
       <p>
-        <Button onClick={save} disabled={isLoading}>
-          {isLoading ? 'Creating...' : 'Create Shipment'}
+        <Button submit onClick={save} disabled={isLoading}>
+          {isLoading ? 'Getting Rates...' : 'Get Rates'}
         </Button>
       </p>
     </Section>

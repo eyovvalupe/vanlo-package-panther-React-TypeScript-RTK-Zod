@@ -33,13 +33,13 @@ export interface CustomsItem {
 }
 
 export interface CustomsInfo {
-  id: number;
+  id?: number;
   contentsType: string;
-  contentsExplanation: string;
+  contentsExplanation?: string;
   customsCertify: boolean;
   eelPfc: string;
   nonDeliveryOption: string;
-  restrictionComments: string;
+  restrictionComments?: string;
   restrictionType: string;
   customsItems: CustomsItem[];
 }

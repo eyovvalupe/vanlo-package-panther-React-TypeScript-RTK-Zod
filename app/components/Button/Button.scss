@@ -9,17 +9,51 @@ button {
   flex-direction: row;
   align-items: center;
   justify-content: center;
-  padding: 16px 24px;
   box-sizing: border-box;
   text-align: center;
-  font-size: 18px;
   color: #fff;
   font-family: Inter;
-  line-height: 24px;
   font-weight: 600;
+  padding: 14px 20px;
+  font-size: 16px;
+
+  &[type='submit'] {
+    font-size: 18px;
+    line-height: 24px;
+    padding: 16px 24px;
+  }
 
   &:hover {
     background-color: #006ae0;
     cursor: pointer;
+  }
+
+  &.white {
+    background-color: #ffffff;
+    border: 1.5px solid #007dfe;
+    color: #007dfe;
+
+    &:hover {
+      background-color: #f0f8ff;
+    }
+  }
+
+  &.red {
+    color: #ee443f;
+    border: 1.5px solid #ee443f;
+    background-color: #ffffff;
+  }
+
+  &.plain {
+    border: none;
+    padding: 0;
+    display: flex;
+    text-align: unset;
+    width: auto;
+    border-radius: 0;
+
+    &:hover {
+      background-color: transparent;
+    }
   }
 }
