@@ -3,6 +3,8 @@ import type { ActionMeta } from 'react-select';
 
 import clsx from 'clsx';
 
+import './Select.scss';
+
 export type Option = {
   value: string | number,
   label: string,

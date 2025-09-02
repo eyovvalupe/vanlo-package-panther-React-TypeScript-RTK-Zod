@@ -1,0 +1,23 @@
+.auth-footer {
+  display: flex;
+  align-items: center;
+  padding: 24px 72px;
+  background: #0f172a;
+  color: #e5e7eb;
+  font-size: 12px;
+
+  .links {
+    display: flex;
+    gap: 16px;
+    margin-right: 144px;
+    justify-content: center;
+    flex: 1;
+
+    a {
+      color: #e5e7eb;
+      text-decoration: none;
+    }
+  }
+}
+
+

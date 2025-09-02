@@ -1,4 +1,4 @@
-button {
+.app-button {
   all: unset;
   position: relative;
   border-radius: 12px;
@@ -17,9 +17,20 @@ button {
   font-family: Inter;
   line-height: 24px;
   font-weight: 600;
+  border: 2px solid #007dfe;
 
   &:hover {
     background-color: #006ae0;
+    border-color: #006ae0;
     cursor: pointer;
+  }
+}
+
+.outline {
+  background-color: white;
+  color: #007dfe;
+
+  &:hover {
+    background-color: #eee;
   }
 }

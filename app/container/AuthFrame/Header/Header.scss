@@ -1,0 +1,46 @@
+.auth-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 72px;
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    img:first-child {
+      width: auto;
+      height: 32px;
+    }
+
+    img:last-child {
+      height: 26px;
+    }
+  }
+
+  .cta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    span {
+      color: #131927;
+      font-size: 16px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: 24px;
+    }
+
+    .create-btn {
+      font-family: Inter;
+      padding: 8px 20px;
+      border-radius: 8px;
+      border: 0;
+      background: #1C2537;
+      color: #fff;
+      font-size: 12px;
+      cursor: pointer;
+    }
+  }
+}

@@ -7,6 +7,12 @@ import {
 
 export default [
   index("./pages/index/index.tsx"),
+  route("login", "./pages/login/index.tsx"),
+  route("signup", "./pages/signup/index.tsx"),
+  route("signup-detail", "./pages/signupDetail/index.tsx"),
+  route("forgot-password", "./pages/forgotPassword/index.tsx"),
+  route("reset-link", "./pages/resetLink/index.tsx"),
+  route("reset-password", "./pages/resetPassword/index.tsx"),
   ...prefix("shipments", [
     index("./pages/shipments/index.tsx"),
     route("new", "./pages/shipments/new.tsx"),
