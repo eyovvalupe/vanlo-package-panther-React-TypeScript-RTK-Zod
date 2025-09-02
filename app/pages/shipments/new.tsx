@@ -24,7 +24,7 @@ const DEFAULT_CUSTOMS_INFO: CustomsInfo = {
   customsItems:      [],
 };
 
-const errorFor = (_field: string) => () => null;
+const errorFor = () => () => null;
 
 const New = () => {
   // Use stricter typing if possible; fallback to any for initial integration

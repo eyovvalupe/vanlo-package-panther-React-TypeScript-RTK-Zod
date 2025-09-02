@@ -3,15 +3,10 @@ import Input from 'components/Input';
 import Flex from 'components/Flex';
 
 const Parcel = (props) => {
-  const { parcel, errorFor, extraDescription } = props;
+  const { parcel, errorFor } = props;
 
   const onChange = (newParcel) => {
     props.onChange({ ...parcel, ...newParcel });
-  }
-
-  const handleChange = (name) => (event) => {
-    const { value } = event.target;
-    onChange({ [name]: value });
   }
 
   const renderTextbox = (name, suffix, tabindex = 0) => {

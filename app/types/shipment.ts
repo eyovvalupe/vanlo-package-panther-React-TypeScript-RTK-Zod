@@ -50,7 +50,6 @@ export interface ShipmentOptions {
   specialRatesEligibility?: string;
   carrierInsuranceAmount?: string;
   deliveryConfirmation?: string;
-  [key: string]: any;
 }
 
 export interface Shipment {

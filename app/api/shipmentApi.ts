@@ -33,7 +33,6 @@ export interface CustomsInfoDto {
 export interface AddressDto {
   country: string;
   zip: string;
-  [key: string]: any; // Allow additional address fields
 }
 
 // Types for Parcel
@@ -53,7 +52,6 @@ export interface ShipmentOptionsDto {
   special_rates_eligibility?: string;
   carrier_insurance_amount?: string;
   delivery_confirmation?: string;
-  [key: string]: any;
 }
 
 export interface ShipmentPayloadDto {

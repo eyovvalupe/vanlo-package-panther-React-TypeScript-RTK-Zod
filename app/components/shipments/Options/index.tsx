@@ -31,8 +31,14 @@ const HAZMAT = {
   "SMALL_QUANTITY_PROVISION":       "Small Quantity Provision Package",
 }
 
+type Context = {
+  options: ShipmentOptions;
+  onChange: (options: ShipmentOptions) => void;
+  errorFor?: (field: string) => string | null;
+}
+
 // Context for Options state and handlers
-const OptionsContext = createContext<any>(null);
+const OptionsContext = createContext<Context | null>(null);
 
 // Moved to module scope, uses context for dependencies
 const Textbox = React.memo(function Textbox({
@@ -77,10 +83,12 @@ export default function Options(props: Props) {
     props.onChange({ ...options, ...newOptions });
   }
 
+  /*
   const handleChange = (name) => (event) => {
     const { value } = event.target;
     onChange({[name]: value});
   }
+   */
 
   const toggleHazmat = () => {
     if (!hazmat) {
@@ -140,7 +148,7 @@ export default function Options(props: Props) {
           />
         )}
 
-        { false && <>
+        {/* <>
         <Textbox name="printCustom1" />
         <Textbox name="printCustom2" />
         <Select
@@ -173,7 +181,7 @@ export default function Options(props: Props) {
           ]}
           onChange={handleChange('labelFormat')}
         />
-        </>}
+        </>*/}
       </Flex>
     </OptionsContext.Provider>
   );

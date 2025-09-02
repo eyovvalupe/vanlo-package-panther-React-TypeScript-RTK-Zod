@@ -1,6 +1,6 @@
 import { title } from 'radash';
 
-import { Input, Checkbox, Select, Flex, Alert } from 'components';
+import { Checkbox, Select, Flex } from 'components';
 import type { ShipmentOptions } from 'types/shipment';
 
 const MEDIA_MAIL = "USPS.MEDIAMAIL,USPS.LIBRARYMAIL"
@@ -23,7 +23,7 @@ type Props = {
 }
 
 const Extra = (props: Props) => {
-  const { options, errorFor } = props;
+  const { options } = props;
 
   const deliveryConfirmation        = options.deliveryConfirmation || 'NO_SIGNATURE';
   const { specialRatesEligibility } = options;

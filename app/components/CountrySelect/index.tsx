@@ -9,4 +9,3 @@ const CountrySelect = (props: SelectProps) => {
 }
 
 export default CountrySelect;
-

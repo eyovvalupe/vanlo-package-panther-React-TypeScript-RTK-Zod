@@ -1,5 +1,5 @@
 // Recursively convert camelCase keys to snake_case
-export function deepCamelToSnake(obj: any): any {
+export function deepCamelToSnake<F, T>(obj: F): T {
   if (Array.isArray(obj)) {
     return obj.map(deepCamelToSnake);
   } else if (obj && typeof obj === 'object') {
@@ -14,7 +14,7 @@ export function deepCamelToSnake(obj: any): any {
 }
 
 // Recursively convert snake_case keys to camelCase
-export function deepSnakeToCamel(obj: any): any {
+export function deepSnakeToCamel<F, T>(obj: F): T {
   if (Array.isArray(obj)) {
     return obj.map(deepSnakeToCamel);
   } else if (obj && typeof obj === 'object') {
