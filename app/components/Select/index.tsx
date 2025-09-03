@@ -26,7 +26,7 @@ const Select = <T extends Option = Option>(props: Props<T>) => {
   const valueOption = options.find((option) => option.value === value);
 
   return (
-    <ReactSelect
+    <ReactSelect<T>
       options={options}
       name={name}
       value={valueOption}
