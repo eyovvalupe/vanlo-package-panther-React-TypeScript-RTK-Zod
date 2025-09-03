@@ -1,4 +1,3 @@
-import React from "react";
 import logo from "./logo.svg";
 import logoText from "./logo-text.svg";
 import { Link, useLocation } from "react-router";
