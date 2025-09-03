@@ -77,7 +77,7 @@ export const shipmentApi = createApi({
           shipment: {
             from_address: shipmentPayload.fromAddress,
             to_address: shipmentPayload.toAddress,
-            return_address: shipmentPayload.returnAddress,
+            return_address: shipmentPayload.returnAddress || shipmentPayload.fromAddress,
             parcel: deepCamelToSnake(shipmentPayload.parcel),
             customs_info: deepCamelToSnake(shipmentPayload.customsInfo),
             options: deepCamelToSnake(shipmentPayload.options),

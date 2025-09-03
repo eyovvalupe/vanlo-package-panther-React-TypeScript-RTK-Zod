@@ -1,5 +1,6 @@
 import ReactSelect from 'react-select';
 import type { ActionMeta, StylesConfig } from 'react-select';
+import clsx from 'clsx';
 
 export type Option = {
   value: string | number;
@@ -34,7 +35,21 @@ const Select = <T extends Option = Option>(props: Props<T>) => {
       tabIndex={tabIndex}
       styles={props.styles}
       isClearable={props.isClearable}
-      components={props.components}
+      components={{
+        IndicatorSeparator: () => null,
+          ...(props.components || {})
+      }}
+      className={clsx('custom-select')}
+      classNames={{
+        control: () => clsx('custom-select__control'),
+        placeholder: () => 'custom-select__placeholder',
+        input: () => 'custom-select__input',
+        singleValue: () => 'custom-select__single-value',
+        menu: () => 'custom-select__menu',
+        option: () => 'custom-select__option',
+        dropdownIndicator: () => 'custom-select__dropdown-indicator',
+        clearIndicator: () => 'custom-select__clear-indicator',
+      }}
       {...rest}
     />
   );

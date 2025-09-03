@@ -41,7 +41,7 @@ type Error = {};
 const New = () => {
   const [fromAddress, setFromAddress] = useState<Address>(EMPTY_ADDRESS);
   const [toAddress, setToAddress] = useState<Address>(EMPTY_ADDRESS);
-  const [returnAddress] = useState<Address>(EMPTY_ADDRESS);
+  const [returnAddress] = useState<Address | undefined>(undefined);
   const [parcel, setParcel] = useState<Parcel>({ id: undefined, predefinedPackage: '', weight: undefined, width: undefined, length: undefined, height: undefined });
   const [customsInfo, setCustomsInfo] = useState<CustomsInfo>(DEFAULT_CUSTOMS_INFO);
   const [options, setOptions] = useState<ShipmentOptions>({});
