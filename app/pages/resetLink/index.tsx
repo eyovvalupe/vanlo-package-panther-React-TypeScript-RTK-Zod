@@ -1,6 +1,6 @@
 import React from "react";
 import Button from "components/Button";
-import AuthFrame from "container/AuthFrame";
+import AuthLayout from "app/layout/auth";
 import { useNavigate } from "react-router";
 import "./ResetLink.scss";
 
@@ -17,7 +17,7 @@ const ResetLinkPage = () => {
   }
 
   return (
-    <AuthFrame>
+    <AuthLayout>
       <div className="reset-link-card">
         <h2 className="reset-link-title">Reset link sent</h2>
 
@@ -28,7 +28,7 @@ const ResetLinkPage = () => {
         <div className="reset-link-detail">This link will be expired in <strong>1 hour</strong></div>
         <div className="reset-link-detail">Email not received? <span>Resend</span> or contact the <span>&lt;email&gt;</span></div>
       </div>
-    </AuthFrame>
+    </AuthLayout>
   );
 };
 

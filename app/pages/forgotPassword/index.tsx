@@ -1,7 +1,7 @@
 import React from "react";
 import Input from "components/Input";
 import Button from "components/Button";
-import AuthFrame from "container/AuthFrame";
+import AuthLayout from "app/layout/auth";
 import { Link, useNavigate } from "react-router";
 import "./ForgotPassword.scss";
 
@@ -18,7 +18,7 @@ const ForgotPasswordPage = () => {
   }
 
   return (
-    <AuthFrame>
+    <AuthLayout>
       <div className="forgot-password-card">
         <h2 className="forgot-password-title">Forgot Password?</h2>
 
@@ -28,7 +28,7 @@ const ForgotPasswordPage = () => {
           <Link to="/login" className="forgot-password-login">or Sign in</Link>
         </form>
       </div>
-    </AuthFrame>
+    </AuthLayout>
   );
 };
 

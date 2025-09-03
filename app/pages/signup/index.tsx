@@ -2,7 +2,7 @@ import React from "react";
 import Input from "components/Input";
 import Button from "components/Button";
 import GoogleButton from "components/GoogleButton";
-import AuthFrame from "container/AuthFrame";
+import AuthLayout from "app/layout/auth";
 import { Checkbox } from "components";
 import { useNavigate } from 'react-router'
 import "./Signup.scss";
@@ -19,7 +19,7 @@ const SignupPage = () => {
   }
 
   return (
-    <AuthFrame>
+    <AuthLayout>
       <div className="signup-card">
         <h2 className="signup-title">Sign Up</h2>
 
@@ -35,7 +35,7 @@ const SignupPage = () => {
           <Button onClick={onSignup}>Sign Up</Button>
         </form>
       </div>
-    </AuthFrame>
+    </AuthLayout>
   );
 };
 

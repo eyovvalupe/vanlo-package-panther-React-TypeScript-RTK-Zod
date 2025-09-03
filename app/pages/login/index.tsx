@@ -2,7 +2,7 @@ import React from "react";
 import Input from "components/Input";
 import Button from "components/Button";
 import GoogleButton from "components/GoogleButton";
-import AuthFrame from "container/AuthFrame";
+import AuthLayout from "app/layout/auth";
 import { Link } from "react-router";
 import "./Login.scss";
 
@@ -13,7 +13,7 @@ const LoginPage = () => {
   };
 
   return (
-    <AuthFrame>
+    <AuthLayout>
       <div className="login-card">
         <h2 className="login-title">Welcome back</h2>
 
@@ -28,7 +28,7 @@ const LoginPage = () => {
           <Button type="submit">Log In</Button>
         </form>
       </div>
-    </AuthFrame>
+    </AuthLayout>
   );
 };
 

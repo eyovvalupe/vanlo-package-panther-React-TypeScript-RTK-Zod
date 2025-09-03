@@ -1,4 +1,4 @@
-import { Outlet, Links, Meta, NavLink, useLocation } from "react-router";
+import { Outlet, Links, Meta, NavLink } from "react-router";
 
 import support from './support.svg';
 import shipments from './shipments.svg';
@@ -9,11 +9,9 @@ import logo from './logo.svg';
 import logoText from './logo-text.svg';
 import arrowLeft from './arrow-left.svg';
 
-import './Layout.scss';
+import './MainLayout.scss';
 
-const Layout = () => {
-  const location = useLocation();
-  const isAuthRoute = location.pathname.startsWith('/login') || location.pathname.startsWith('/signup') || location.pathname.startsWith('/forgot') || location.pathname.startsWith('/reset');
+const MainLayout = () => {
   return <html lang="en">
     <head>
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap"/>
@@ -23,9 +21,7 @@ const Layout = () => {
       <Links />
     </head>
     <body>
-      {isAuthRoute ? (
-        <Outlet />
-      ) : (
+
       <div className="layout">
         <div className="m-nav-sidebar">
           <div className="container">
@@ -103,9 +99,8 @@ const Layout = () => {
           </div>
         </div>
       </div>
-      )}
     </body>
   </html>;
 };
 
-export default Layout;
+export default MainLayout;

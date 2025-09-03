@@ -1,7 +1,7 @@
 import React from "react";
 import Input from "components/Input";
 import Button from "components/Button";
-import AuthFrame from "container/AuthFrame";
+import AuthLayout from "app/layout/auth";
 import { Checkbox, Flex } from "components";
 import { useNavigate } from 'react-router'
 import services from 'data/services';
@@ -23,7 +23,7 @@ const SignupDetailPage = () => {
   }
 
   return (
-    <AuthFrame>
+    <AuthLayout>
       <div className="signup-detail-card">
         <div className="signup-side-wrapper">
           <h2 className="signup-detail-title">Let's Get Started</h2>
@@ -57,7 +57,7 @@ const SignupDetailPage = () => {
           </div>
         </div>
       </div>
-    </AuthFrame>
+    </AuthLayout>
   );
 };
 

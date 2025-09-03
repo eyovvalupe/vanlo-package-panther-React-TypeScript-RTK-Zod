@@ -1,7 +1,7 @@
 import React from "react";
 import Input from "components/Input";
 import Button from "components/Button";
-import AuthFrame from "container/AuthFrame";
+import AuthLayout from "app/layout/auth";
 import "./ResetPassword.scss";
 
 const ResetPasswordPage = () => {
@@ -11,7 +11,7 @@ const ResetPasswordPage = () => {
   };
 
   return (
-    <AuthFrame>
+    <AuthLayout>
       <div className="reset-password-card">
         <h2 className="reset-password-title">Set new password</h2>
 
@@ -21,7 +21,7 @@ const ResetPasswordPage = () => {
           <Button type="submit">Set new password</Button>
         </form>
       </div>
-    </AuthFrame>
+    </AuthLayout>
   );
 };
 

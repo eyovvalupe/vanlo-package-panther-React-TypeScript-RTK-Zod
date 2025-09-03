@@ -1,10 +1,10 @@
-import Layout from './layout/Layout';
+import MainLayout from './layout/main';
 import { Provider } from 'react-redux';
 import { store } from './store';
 
 const Root = () => (
   <Provider store={store}>
-    <Layout />
+    <MainLayout />
   </Provider>
 );
 
