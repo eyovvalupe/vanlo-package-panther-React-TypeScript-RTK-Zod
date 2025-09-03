@@ -76,14 +76,6 @@ input, textarea, select, button {
   font-size: inherit;
 }
 
-button:focus,
-input:focus,
-textarea:focus,
-select:focus {
-  outline: 2px solid #007dfe;
-  outline-offset: 2px;
-}
-
 /* Smooth scrolling */
 html {
   scroll-behavior: smooth;
