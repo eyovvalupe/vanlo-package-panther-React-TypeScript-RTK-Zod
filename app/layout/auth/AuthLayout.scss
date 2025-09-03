@@ -1,0 +1,67 @@
+.auth-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  background-color: #f9fafb;
+  overflow: hidden;
+}
+
+.auth-content {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+  padding: 2rem 1rem;
+}
+
+.paw-decorations {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: -1;
+
+  img {
+    position: absolute;
+    opacity: 1;
+  }
+
+  .paw-left {
+    top: -20px;
+    left: 40px;
+    transform: rotate(-15deg);
+  }
+
+  .paw-right {
+    top: -40px;
+    right: 31px;
+    transform: rotate(5deg);
+  }
+}
+
+// Responsive adjustments
+@media (max-width: 768px) {
+  .paw-decorations {
+    opacity: 0.05;
+    
+    img {
+      width: 20px;
+      height: 20px;
+    }
+  }
+
+  .auth-content {
+    padding: 1rem 0.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .paw-decorations {
+    display: none; // Hide on very small screens to avoid clutter
+  }
+}

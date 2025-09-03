@@ -1,6 +1,9 @@
 import { Outlet, Links, Meta } from "react-router";
 import Header from "./Header";
 import Footer from "./Footer";
+import pawLeft from "./paw-left.svg";
+import pawRight from "./paw-right.svg";
+import "./AuthLayout.scss";
 
 const AuthLayout = () => {
   return (
@@ -13,10 +16,14 @@ const AuthLayout = () => {
         <Links />
       </head>
       <body>
-        <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
+        <div className="auth-layout">
           <Header />
 
-          <div style={{ flex: 1, display: "flex", justifyContent: "center", alignItems: "center" }}>
+          <div className="auth-content">
+            <div className="paw-decorations">
+              <img src={pawLeft} alt="" className="paw-left" />
+              <img src={pawRight} alt="" className="paw-right" />
+            </div>
             <Outlet />
           </div>
 

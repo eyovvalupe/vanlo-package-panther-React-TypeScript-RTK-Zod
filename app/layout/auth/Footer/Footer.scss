@@ -1,10 +1,17 @@
 .auth-footer {
-  display: flex;
-  align-items: center;
-  padding: 24px 72px;
+  position: relative;
   background: #0f172a;
   color: #e5e7eb;
   font-size: 12px;
+  overflow: hidden;
+
+  .footer-content {
+    display: flex;
+    align-items: center;
+    padding: 24px 72px;
+    position: relative;
+    z-index: 2;
+  }
 
   .links {
     display: flex;
@@ -16,6 +23,46 @@
     a {
       color: #e5e7eb;
       text-decoration: none;
+      transition: color 0.2s ease;
+
+      &:hover {
+        color: #ffffff;
+      }
+    }
+  }
+
+  .footer-paw-decoration {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    pointer-events: none;
+    z-index: 1;
+    transform: translateX(-113%);
+  }
+}
+
+// Responsive adjustments
+@media (max-width: 768px) {
+  .auth-footer {
+    .footer-content {
+      padding: 16px 24px;
+      flex-direction: column;
+      gap: 12px;
+      text-align: center;
+    }
+
+    .links {
+      margin-right: 0;
+      justify-content: center;
+    }
+
+    .footer-paw-decoration {
+      .paw-bottom {
+        width: 32px;
+        height: 32px;
+        margin-right: 10px;
+        margin-bottom: 5px;
+      }
     }
   }
 }
