@@ -12,7 +12,7 @@ interface Props {
   id?: string;
   className?: string;
   name?: string;
-  // Add any other props as needed
+  extra?: React.ReactNode;
 }
 
 const Checkbox = ({
@@ -23,6 +23,7 @@ const Checkbox = ({
   id,
   className = '',
   name,
+  extra,
   ...rest
 }: Props) => {
   // Generate a unique ID if not provided for accessibility
@@ -33,8 +34,8 @@ const Checkbox = ({
     onChange(event.target.checked, event);
   };
 
-  return (
-    <label className={`checkbox ${className} ${disabled ? 'checkbox--disabled' : ''}`.trim()}>
+  return (<div className="checkbox">
+    <label className={`${className} ${disabled ? 'checkbox--disabled' : ''}`.trim()}>
       <input
         type="checkbox"
         id={checkboxId}
@@ -50,8 +51,8 @@ const Checkbox = ({
       </span>
       {label && ( <span className="checkbox__label"> {label} </span>)}
     </label>
-  );
+    { extra && <small> {extra} </small> }
+  </div>);
 };
 
 export default Checkbox;
-

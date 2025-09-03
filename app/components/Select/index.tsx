@@ -1,5 +1,6 @@
 import ReactSelect from 'react-select';
-import type { ActionMeta } from 'react-select';
+import type { ActionMeta, StylesConfig } from 'react-select';
+
 
 import clsx from 'clsx';
 
@@ -19,9 +20,9 @@ export type Props<T extends Option = Option> = {
   options:      T[],
   error?:       string,
   placeholder?: string,
-  components?:  any,
-  styles?:      any, // Pass-through for react-select styles
+  styles?:      StylesConfig<T>, // Pass-through for react-select styles
   isClearable?: boolean, // Pass-through for react-select isClearable
+  components?: React.ComponentProps<typeof ReactSelect>['components']; // Pass-through for react-select custom components
 };
 
 const Select = <T extends Option = Option>(props: Props<T>) => {
@@ -41,6 +42,7 @@ const Select = <T extends Option = Option>(props: Props<T>) => {
         tabIndex={tabIndex}
         styles={props.styles}
         isClearable={props.isClearable}
+        components={props.components}
         {...rest}
       />
     </label>

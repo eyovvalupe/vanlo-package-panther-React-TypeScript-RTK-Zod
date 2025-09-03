@@ -10,8 +10,8 @@ import Input from 'components/Input';
 
 // import { usePlacesWidget } from "react-google-autocomplete";
 
-const GOOGLE_API_KEY = 'AIzaSyC53Tl8aukL_Utr2eEtSmPaphQv9gWNPpA';
-
+// const GOOGLE_API_KEY = 'AIzaSyC53Tl8aukL_Utr2eEtSmPaphQv9gWNPpA';
+/*
 const parseGoogleAutocompleteAddress = (address_components) => {
   const componentForm = {
     street_number:               '',
@@ -62,6 +62,7 @@ const parseGoogleAutocompleteAddress = (address_components) => {
 
   return { street1, street2, city, zip, state, country };
 }
+*/
 
 type AddressType = {
   name: string;
@@ -76,7 +77,6 @@ type AddressType = {
 }
 
 type AddressKey = keyof AddressType;
-type AddressValue<K extends AddressKey> = AddressType[K];
 
 type Props = {
   address: AddressType;
@@ -91,7 +91,7 @@ type ContextType = {
   onChange: (newAddress: Partial<AddressType>) => void;
   tabIndexStart?: number;
   errorFor?: (fieldName: string) => string | null;
-  ref?: React.Ref<any>;
+  ref?: React.Ref<HTMLInputElement>;
   required?: boolean;
 }
 const Context = createContext<ContextType | null>(null);

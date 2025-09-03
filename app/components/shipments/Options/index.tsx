@@ -1,20 +1,9 @@
 import React, { createContext, useContext } from 'react';
-
 import { title } from 'radash';
-import { Input, Checkbox, Select, Flex } from 'components';
 
-const DELIVERY_CONFIRMATIONS = [
-  'NO_SIGNATURE',
-  'SIGNATURE',
-  'ADULT_SIGNATURE',
-  'SIGNATURE_RESTRICTED',
-  'ADULT_SIGNATURE_RESTRICTED',
-].map((type) => ({
-  label: title(type.toLowerCase()),
-  value: type,
-}));
+import { Input, Checkbox, Select, Flex, Alert } from 'components';
 
-const MEDIA_MAIL = "USPS.MEDIAMAIL,USPS.LIBRARYMAIL"
+import type { ShipmentOptions } from 'types/shipment';
 
 const HAZMAT = {
   "LIMITED_QUANTITY":               "Limited Quantity Ground Package",
@@ -42,8 +31,14 @@ const HAZMAT = {
   "SMALL_QUANTITY_PROVISION":       "Small Quantity Provision Package",
 }
 
+type Context = {
+  options: ShipmentOptions;
+  onChange: (options: ShipmentOptions) => void;
+  errorFor?: (field: string) => string | null;
+}
+
 // Context for Options state and handlers
-const OptionsContext = createContext<any>(null);
+const OptionsContext = createContext<Context | null>(null);
 
 // Moved to module scope, uses context for dependencies
 const Textbox = React.memo(function Textbox({
@@ -71,13 +66,16 @@ const Textbox = React.memo(function Textbox({
   );
 });
 
-const Options = (props) => {
+type Props = {
+  options: ShipmentOptions;
+  onChange: (options: ShipmentOptions) => void;
+  errorFor?: (field: string) => string | null;
+}
+
+export default function Options(props: Props) {
   const { options, errorFor } = props;
 
   const { hazmat } = options;
-
-  const deliveryConfirmation        = options.deliveryConfirmation || 'NO_SIGNATURE';
-  const { specialRatesEligibility } = options;
 
   const { carrierInsuranceAmount } = options;
 
@@ -85,16 +83,12 @@ const Options = (props) => {
     props.onChange({ ...options, ...newOptions });
   }
 
+  /*
   const handleChange = (name) => (event) => {
     const { value } = event.target;
     onChange({[name]: value});
   }
-
-  const toggleSpecialRatesEligibility = (event) => {
-    const checked  = event.target.value;
-    const newValue = checked ? MEDIA_MAIL : "";
-    onChange({ specialRatesEligibility: newValue });
-  }
+   */
 
   const toggleHazmat = () => {
     if (!hazmat) {
@@ -116,29 +110,36 @@ const Options = (props) => {
     <OptionsContext.Provider value={{ options, onChange, errorFor }}>
       <Flex column>
 
-        <Flex gap="8px">
-          <Checkbox
-            checked={carrierInsuranceAmount !== undefined}
-            onChange={toggleInsurance}
-            label="Insurance"
-          />
-          <small>Enter the total value of your shipment to add coverage by InsureShield</small>
-          <a href="#">View Pricing, Excluded Items, and Terms</a>
-        </Flex>
+        <Checkbox
+          checked={carrierInsuranceAmount !== undefined}
+          onChange={toggleInsurance}
+          label="Insurance"
+          extra={<>
+            Enter the total value of your shipment to add coverage by InsureShield
+            <a href="#">View Pricing, Excluded Items, and Terms</a>
+          </>}
+        />
+
         { carrierInsuranceAmount !== undefined && (
           <Textbox name="carrierInsuranceAmount" label="Declared Package Value ($)" />
         )}
 
-        <Flex gap="8px">
-          <Checkbox
-            checked={!!hazmat}
-            onChange={toggleHazmat}
-            className="v-no-margin v-no-padding"
-            label="Hazardous Materials"
-          />
-          <small>Perfume, nail polish, hair spray, dry ice, lithium batteries, firearms, lighters, fuels, etc.</small>
-          <a href="#">Learn how to ship Hazardous Materials</a>
-        </Flex>
+        <Checkbox
+          checked={!!hazmat}
+          onChange={toggleHazmat}
+          className="v-no-margin v-no-padding"
+          label="Hazardous Materials"
+          extra={<>
+            Perfume, nail polish, hair spray, dry ice, lithium batteries, firearms, lighters, fuels, etc.
+            <a href="#">Learn how to ship Hazardous Materials</a>
+          </>}
+        />
+
+        { hazmat && (
+          <Alert>
+            By using Package Panther, you certify that your shipment does not contain any undeclared <a href="">hazardous materials</a> or any matter <a href="">prohibited by law or postal regulation</a>.
+          </Alert>
+        )}
         { hazmat && (
           <Select
             value={hazmat}
@@ -147,6 +148,7 @@ const Options = (props) => {
           />
         )}
 
+        {/* <>
         <Textbox name="printCustom1" />
         <Textbox name="printCustom2" />
         <Select
@@ -179,23 +181,8 @@ const Options = (props) => {
           ]}
           onChange={handleChange('labelFormat')}
         />
-        <Checkbox
-          checked={specialRatesEligibility === MEDIA_MAIL}
-          onChange={toggleSpecialRatesEligibility}
-          className="v-no-margin v-no-padding"
-          label="Qualifies for Media Mail"
-        />
-        <p className="v-text-label">Educational material only: books, music, or films (other products or any advertising prohibited)</p>
-        <Select
-          label="Delivery Confirmation"
-          value={deliveryConfirmation}
-          className="v-select-small-no-border v-margin-bottom-3 v-margin-top-2"
-          options={DELIVERY_CONFIRMATIONS}
-          onChange={handleChange('deliveryConfirmation')}
-        />
+        </>*/}
       </Flex>
     </OptionsContext.Provider>
   );
 };
-
-export default Options;

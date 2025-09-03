@@ -4,6 +4,17 @@
   gap: 0.5em;
   cursor: pointer;
   align-items: flex-start;
+  
+  label {
+    display: flex;
+    gap: 0.5em;
+  }
+
+  small {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+  }
 }
 
 .checkbox__input {
