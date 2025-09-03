@@ -1,6 +1,6 @@
 import React from "react";
-import Button from "../../components/Button";
-import AuthFrame from "../../container/AuthFrame";
+import Button from "components/Button";
+import AuthFrame from "container/AuthFrame";
 import { useNavigate } from "react-router";
 import "./ResetLink.scss";
 

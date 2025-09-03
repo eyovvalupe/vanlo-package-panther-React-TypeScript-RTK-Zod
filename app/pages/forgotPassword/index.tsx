@@ -1,7 +1,7 @@
 import React from "react";
-import Input from "../../components/Input";
-import Button from "../../components/Button";
-import AuthFrame from "../../container/AuthFrame";
+import Input from "components/Input";
+import Button from "components/Button";
+import AuthFrame from "container/AuthFrame";
 import { Link, useNavigate } from "react-router";
 import "./ForgotPassword.scss";
 

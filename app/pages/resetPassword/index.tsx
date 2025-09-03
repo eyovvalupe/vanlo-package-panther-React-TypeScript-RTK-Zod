@@ -1,9 +1,7 @@
 import React from "react";
-import Input from "../../components/Input";
-import Button from "../../components/Button";
-import GoogleButton from "../../components/GoogleButton";
-import AuthFrame from "../../container/AuthFrame";
-import { Link } from "react-router";
+import Input from "components/Input";
+import Button from "components/Button";
+import AuthFrame from "container/AuthFrame";
 import "./ResetPassword.scss";
 
 const ResetPasswordPage = () => {

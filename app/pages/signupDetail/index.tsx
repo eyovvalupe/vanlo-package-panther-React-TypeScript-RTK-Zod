@@ -1,10 +1,10 @@
 import React from "react";
-import Input from "../../components/Input";
-import Button from "../../components/Button";
-import AuthFrame from "../../container/AuthFrame";
+import Input from "components/Input";
+import Button from "components/Button";
+import AuthFrame from "container/AuthFrame";
 import { Checkbox, Flex } from "components";
 import { useNavigate } from 'react-router'
-import services from '../../data/services';
+import services from 'data/services';
 import "./SignupDetail.scss";
 
 const SignupDetailPage = () => {
