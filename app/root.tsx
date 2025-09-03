@@ -1,10 +1,11 @@
-import MainLayout from './layout/main';
+import { Outlet } from 'react-router';
 import { Provider } from 'react-redux';
 import { store } from './store';
+import './styles/global.css';
 
 const Root = () => (
   <Provider store={store}>
-    <MainLayout />
+    <Outlet />
   </Provider>
 );
 

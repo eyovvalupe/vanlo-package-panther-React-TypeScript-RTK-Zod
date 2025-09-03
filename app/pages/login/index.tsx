@@ -2,7 +2,6 @@ import React from "react";
 import Input from "components/Input";
 import Button from "components/Button";
 import GoogleButton from "components/GoogleButton";
-import AuthLayout from "app/layout/auth";
 import { Link } from "react-router";
 import "./Login.scss";
 
@@ -13,22 +12,20 @@ const LoginPage = () => {
   };
 
   return (
-    <AuthLayout>
-      <div className="login-card">
-        <h2 className="login-title">Welcome back</h2>
+    <div className="login-card">
+      <h2 className="login-title">Welcome back</h2>
 
-        <GoogleButton className="login-google" />
+      <GoogleButton className="login-google" />
 
-        <div className="login-divider"><span>or</span></div>
+      <div className="login-divider"><span>or</span></div>
 
-        <form onSubmit={handleSubmit} className="login-form">
-          <Input label="Email" type="email" required placeholder="Enter your email" />
-          <Input label="Password" type="password" required placeholder="Password" />
-          <Link to="/forgot-password" className="login-forgot">Forgot password?</Link>
-          <Button type="submit">Log In</Button>
-        </form>
-      </div>
-    </AuthLayout>
+      <form onSubmit={handleSubmit} className="login-form">
+        <Input label="Email" type="email" required placeholder="Enter your email" />
+        <Input label="Password" type="password" required placeholder="Password" />
+        <Link to="/forgot-password" className="login-forgot">Forgot password?</Link>
+        <Button type="submit">Log In</Button>
+      </form>
+    </div>
   );
 };
 
