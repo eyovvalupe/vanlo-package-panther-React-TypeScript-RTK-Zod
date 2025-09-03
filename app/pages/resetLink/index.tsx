@@ -33,5 +33,3 @@ const ResetLinkPage = () => {
 };
 
 export default ResetLinkPage;
-
-

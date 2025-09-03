@@ -62,5 +62,3 @@ const SignupDetailPage = () => {
 };
 
 export default SignupDetailPage;
-
-

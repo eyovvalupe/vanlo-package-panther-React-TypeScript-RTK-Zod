@@ -21,5 +21,3 @@ const AuthFrame = ({ children }: Props) => {
 };
 
 export default AuthFrame;
-
-
