@@ -29,7 +29,7 @@
     "paths": {
       "components": ["app/components/index"],
       "components/*": ["app/components/*"],
-      "container/*": ["app/container/*"],
+      "layout/*": ["app/layout/*"],
       "types/*": ["app/types/*"],
       "data/*": ["app/data/*"],
       "api/*": ["app/api/*"]
