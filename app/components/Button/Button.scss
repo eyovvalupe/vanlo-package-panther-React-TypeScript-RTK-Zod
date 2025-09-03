@@ -70,6 +70,23 @@ button {
     box-shadow: 0 0 0 3px rgba(0, 125, 254, 0.3);
   }
 
+  // Loading state
+  &.loading {
+    cursor: not-allowed;
+    opacity: 0.8;
+  }
+
+  .button-text {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .button-spinner {
+    flex-shrink: 0;
+  }
+
   &.white {
     background-color: #ffffff;
     border: 1px solid #007dfe;
