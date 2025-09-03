@@ -26,9 +26,9 @@ const SignupPage = () => {
       <div className="signup-divider"><span>or</span></div>
 
       <form onSubmit={handleSubmit} className="signup-form">
-        <Input label="Full name" type="text" required placeholder="Enter your full name" />
-        <Input label="Email" type="email" required placeholder="Enter your email" />
-        <Input label="Password" type="password" required placeholder="Password" />
+        <Input size="large" label="Full name" type="text" required placeholder="Enter your full name" />
+        <Input size="large" label="Email" type="email" required placeholder="Enter your email" />
+        <Input size="large" label="Password" type="password" required placeholder="Password" />
         <Checkbox label="Accept our Terms of Service and Privacy Policy" className="checkbox" checked={false} onChange={() => {}}></Checkbox>
         <Button onClick={onSignup}>Sign Up</Button>
       </form>

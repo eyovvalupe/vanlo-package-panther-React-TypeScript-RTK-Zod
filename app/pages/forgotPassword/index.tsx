@@ -21,7 +21,7 @@ const ForgotPasswordPage = () => {
       <h2 className="forgot-password-title">Forgot Password?</h2>
 
       <form onSubmit={handleSubmit} className="forgot-password-form">
-        <Input label="Email" type="email" required placeholder="Enter your email" />
+        <Input size="large" label="Email" type="email" required placeholder="Enter your email" />
         <Button type="submit" onClick={onSendLink}>Send me a link</Button>
         <Link to="/login" className="forgot-password-login">or Sign in</Link>
       </form>

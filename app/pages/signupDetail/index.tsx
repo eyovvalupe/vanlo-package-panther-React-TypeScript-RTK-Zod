@@ -27,15 +27,15 @@ const SignupDetailPage = () => {
         <h2 className="signup-detail-title">Let's Get Started</h2>
 
         <form onSubmit={handleSubmit} className="signup-detail-form">
-          <Input label="Address" type="text" required placeholder="Address" />
-          <Input type="text" placeholder="App/ Unit/ Suit/ etc (optional)" />
+          <Input size="large" label="Address" type="text" required placeholder="Address" />
+          <Input size="large" type="text" placeholder="App/ Unit/ Suit/ etc (optional)" />
           <Flex row gap={10} style={{ marginBottom: 24 }}>
-            <Input type="text" placeholder="City" />
-            <Input type="text" placeholder="State" />
-            <Input type="text" placeholder="Zipcode" />
+            <Input size="large" type="text" placeholder="City" />
+            <Input size="large" type="text" placeholder="State" />
+            <Input size="large" type="text" placeholder="Zipcode" />
           </Flex>
           <Checkbox label="Use this address as the return address" className="checkbox" checked={false} onChange={() => {}} />
-          <Input label="Phone Number" type="text" placeholder="+1 (XXX) XXX XXXX" />
+          <Input size="large" label="Phone Number" type="text" placeholder="+1 (XXX) XXX XXXX" />
           <Flex style={{width: '100%'}}>
             <Button onClick={onGoBack} className="outline" style={{flex: 0.7}}>Back</Button>
             <Button onClick={onSignup} style={{flex: 1}}>Get Started</Button>

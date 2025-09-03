@@ -14,8 +14,8 @@ const ResetPasswordPage = () => {
       <h2 className="reset-password-title">Set new password</h2>
 
       <form onSubmit={handleSubmit} className="reset-password-form">
-        <Input label="Email" type="email" required placeholder="Enter your email" />
-        <Input label="Password" type="password" required placeholder="Password" />
+        <Input size="large" label="Email" type="email" required placeholder="Enter your email" />
+        <Input size="large" label="Password" type="password" required placeholder="Password" />
         <Button type="submit">Set new password</Button>
       </form>
     </div>
