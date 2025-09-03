@@ -20,8 +20,8 @@ const LoginPage = () => {
       <div className="login-divider"><span>or</span></div>
 
       <form onSubmit={handleSubmit} className="login-form">
-        <Input label="Email" type="email" required placeholder="Enter your email" />
-        <Input label="Password" type="password" required placeholder="Password" />
+        <Input size="large" label="Email" type="email" required placeholder="Enter your email" />
+        <Input size="large" label="Password" type="password" required placeholder="Password" />
         <Link to="/forgot-password" className="login-forgot">Forgot password?</Link>
         <Button type="submit">Log In</Button>
       </form>
