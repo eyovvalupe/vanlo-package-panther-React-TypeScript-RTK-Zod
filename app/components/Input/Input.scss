@@ -20,6 +20,21 @@ label {
     color: #ff6f00;
     text-align: left;
   }
+
+  .error-message {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    line-height: 16px;
+    color: #ef4444;
+    font-weight: 400;
+  }
+
+  &.has-error {
+    .asterisk {
+      color: #ef4444;
+    }
+  }
 }
 
 input {
@@ -61,6 +76,20 @@ input {
     border-color: #e5e7ea;
     color: #9ca3af;
     cursor: not-allowed;
+  }
+
+  &.error {
+    border-color: #ef4444;
+    background-color: #fef2f2;
+
+    &:focus {
+      border-color: #ef4444;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+    }
+
+    &:hover:not(:focus) {
+      border-color: #dc2626;
+    }
   }
 
   &.small {
