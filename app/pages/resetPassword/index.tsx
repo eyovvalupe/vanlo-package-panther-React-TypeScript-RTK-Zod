@@ -30,7 +30,6 @@ const ResetPasswordPage = () => {
       <Form
         onSubmit={onSubmit as any}
         schema={resetPasswordSchema}
-        className="reset-password-form"
       >
         <FormItem
           label="Email"
