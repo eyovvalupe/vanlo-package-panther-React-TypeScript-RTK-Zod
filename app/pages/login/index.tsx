@@ -1,29 +1,44 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useDispatch } from "react-redux";
+import toast from "react-hot-toast";
 import Input from "components/Input";
 import Button from "components/Button";
 import GoogleButton from "components/GoogleButton";
 import { Link } from "react-router";
+import { useLoginMutation } from "../../api/authApi";
+import { saveApiToken } from "../../api/tokenSlice";
 import { loginSchema, type LoginFormData } from "../../utils/validation";
+import type { AppDispatch } from "../../store";
 import "./Login.scss";
 
 const LoginPage = () => {
+  const dispatch = useDispatch<AppDispatch>();
+  const [login, { isLoading }] = useLoginMutation();
+
   const {
     register,
     handleSubmit,
-    formState: { errors, isSubmitting },
+    formState: { errors },
   } = useForm<LoginFormData>({
     resolver: zodResolver(loginSchema),
   });
 
   const onSubmit = async (data: LoginFormData) => {
     try {
-      console.log('Login data:', data);
-      // TODO: wire up authentication flow
-      // Example: await login(data.email, data.password);
-    } catch (error) {
-      console.error('Login failed:', error);
-      // TODO: Handle login error (show toast, etc.)
+      const result = await login({
+        email: data.email,
+        password: data.password,
+      }).unwrap();
+
+      if (result.success !== false) {
+        if (result.token) {
+          dispatch(saveApiToken(result.token));
+        }
+        toast.success('Welcome back! You have been logged in successfully.');
+      }
+    } catch {
+      // Network errors and other exceptions are handled by baseQuery
     }
   };
 
@@ -60,8 +75,8 @@ const LoginPage = () => {
           error={errors.password?.message}
         />
         <Link to="/forgot-password" className="login-forgot">Forgot password?</Link>
-        <Button type="submit" loading={true}>
-          {isSubmitting ? 'Logging in...' : 'Log In'}
+        <Button type="submit" loading={isLoading}>
+          {isLoading ? 'Logging in...' : 'Log In'}
         </Button>
       </form>
     </div>
