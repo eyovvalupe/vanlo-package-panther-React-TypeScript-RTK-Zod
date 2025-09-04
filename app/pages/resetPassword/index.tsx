@@ -3,7 +3,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useNavigate } from "react-router";
 import Input from "components/Input";
 import Button from "components/Button";
-import { resetPasswordSchema, type ResetPasswordFormData } from "../../utils/validation";
+import { resetPasswordSchema, type ResetPasswordFormData } from "utils/validation";
 import "./ResetPassword.scss";
 
 const ResetPasswordPage = () => {

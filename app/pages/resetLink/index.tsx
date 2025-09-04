@@ -2,7 +2,7 @@ import React from "react";
 import toast from "react-hot-toast";
 import Button from "components/Button";
 import { useNavigate, useSearchParams } from "react-router";
-import { useForgotPasswordMutation } from "../../api/authApi";
+import { useForgotPasswordMutation } from "api/authApi";
 import "./ResetLink.scss";
 
 const ResetLinkPage = () => {

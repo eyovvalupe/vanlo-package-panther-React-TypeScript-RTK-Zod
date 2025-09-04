@@ -17,7 +17,7 @@
 import { fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import toast from 'react-hot-toast';
 import { removeApiToken } from './tokenSlice';
-import type { RootState } from '../store';
+import type { RootState } from 'store';
 
 /**
  * Shared baseQuery for all RTK Query APIs.

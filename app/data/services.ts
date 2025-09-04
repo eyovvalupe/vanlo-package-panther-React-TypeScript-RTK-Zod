@@ -1,6 +1,6 @@
-import deliveryIcon from '../assets/images/delivery.svg'
-import languageIcon from '../assets/images/language.svg'
-import searchIcon from '../assets/images/search.svg'
+import deliveryIcon from 'assets/images/delivery.svg'
+import languageIcon from 'assets/images/language.svg'
+import searchIcon from 'assets/images/search.svg'
 
 export default [
     {

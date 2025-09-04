@@ -4,8 +4,8 @@ import toast from "react-hot-toast";
 import Input from "components/Input";
 import Button from "components/Button";
 import { Link, useNavigate } from "react-router";
-import { useForgotPasswordMutation } from "../../api/authApi";
-import { forgotPasswordSchema, type ForgotPasswordFormData } from "../../utils/validation";
+import { useForgotPasswordMutation } from "api/authApi";
+import { forgotPasswordSchema, type ForgotPasswordFormData } from "utils/validation";
 import "./ForgotPassword.scss";
 
 const ForgotPasswordPage = () => {

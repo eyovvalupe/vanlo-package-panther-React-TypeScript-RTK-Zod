@@ -5,7 +5,7 @@ import Input from "components/Input";
 import Button from "components/Button";
 import { Checkbox, Flex } from "components";
 import { useNavigate } from 'react-router'
-import { signupDetailSchema } from "../../utils/validation";
+import { signupDetailSchema } from "utils/validation";
 import services from 'data/services';
 import "./SignupDetail.scss";
 
