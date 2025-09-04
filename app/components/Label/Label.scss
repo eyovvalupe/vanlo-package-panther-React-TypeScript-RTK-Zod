@@ -1,0 +1,26 @@
+label {
+  position: relative;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+  font-family: Inter;
+  color: #131927;
+  text-align: left;
+  display: block;
+
+  span {
+    position: relative;
+    font-size: inherit;
+    line-height: inherit;
+    font-weight: 500;
+    font-family: Inter;
+    color: #ff6f00;
+    text-align: left;
+  }
+
+  &.has-error {
+    span {
+      color: #ef4444;
+    }
+  }
+}
