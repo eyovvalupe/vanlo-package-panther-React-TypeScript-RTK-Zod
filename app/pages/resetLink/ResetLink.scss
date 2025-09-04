@@ -19,7 +19,7 @@
   }
 
   .reset-link-description {
-    margin-bottom: 32px;
+    margin-bottom: 40px;
     color: var(--text_color-text-primary-black, #131927);
     font-family: Inter;
     font-size: 16px;
@@ -28,19 +28,9 @@
     line-height: 24px;
   }
 
-  .reset-link-form {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    margin-bottom: 24px;
-
-    >label {
-      width: 100%;
-      margin-bottom: 40px;
-    }
-  }
-
   .reset-link-footer {
+    margin-top: 40px;
+
     .reset-link-detail {
       color: var(--text_color-text-primary-black, #131927);
       font-family: Inter;

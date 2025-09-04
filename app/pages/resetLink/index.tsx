@@ -11,11 +11,6 @@ const ResetLinkPage = () => {
   const email = searchParams.get('email');
   const [forgotPassword] = useForgotPasswordMutation();
 
-  const handleSubmit: React.FormEventHandler<HTMLFormElement> = (event) => {
-    event.preventDefault();
-    // TODO: wire up authentication flow
-  };
-
   const onBackToLogin = () => {
     navigate("/login");
   };
@@ -47,9 +42,7 @@ const ResetLinkPage = () => {
         An email containing a password reset link has been sent to you. If you don't see the email, check your spam/junk folder.
       </div>
 
-      <form onSubmit={handleSubmit} className="reset-link-form">
-        <Button type="submit" onClick={onBackToLogin}>Back to login</Button>
-      </form>
+      <Button type="submit" onClick={onBackToLogin}>Back to login</Button>
 
       <div className="reset-link-footer">
         <div className="reset-link-detail">This link will be expired in <strong>1 hour</strong></div>
