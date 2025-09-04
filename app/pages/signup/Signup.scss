@@ -40,24 +40,6 @@
     }
   }
 
-  .signup-form {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-
-    >label {
-      width: 100%;
-    }
-
-    >label {
-      margin-bottom: 24px;
-    }
-
-    >label:last-of-type {
-      margin-bottom: 40px;
-    }
-  }
-
   .signup-forgot {
     text-align: right;
     font-size: 14px;
