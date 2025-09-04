@@ -1,8 +1,8 @@
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
 import toast from "react-hot-toast";
 import Input from "components/Input";
 import Button from "components/Button";
+import Form from "components/Form";
+import FormItem from "components/FormItem";
 import { Link, useNavigate } from "react-router";
 import { useForgotPasswordMutation } from "api/authApi";
 import { forgotPasswordSchema, type ForgotPasswordFormData } from "utils/validation";
@@ -12,14 +12,6 @@ const ForgotPasswordPage = () => {
   const navigate = useNavigate();
   const [forgotPassword, { isLoading }] = useForgotPasswordMutation();
 
-  const {
-    register,
-    handleSubmit,
-    formState: { errors },
-  } = useForm<ForgotPasswordFormData>({
-    resolver: zodResolver(forgotPasswordSchema),
-  });
-
   const onSubmit = async (data: ForgotPasswordFormData) => {
     try {
       const result = await forgotPassword({
@@ -27,7 +19,6 @@ const ForgotPasswordPage = () => {
       }).unwrap();
 
       if (result.success !== false) {
-        toast.success('Reset password email sent.');
         navigate(`/reset-link?email=${encodeURIComponent(data.email)}`);
       }
     } catch {
@@ -39,21 +30,27 @@ const ForgotPasswordPage = () => {
     <div className="forgot-password-card">
       <h2 className="forgot-password-title">Forgot Password?</h2>
 
-      <form onSubmit={handleSubmit(onSubmit)} className="forgot-password-form">
-        <Input
-          size="large"
+      <Form
+        onSubmit={onSubmit as any}
+        schema={forgotPasswordSchema}
+      >
+        <FormItem
           label="Email"
-          type="email"
           required
-          placeholder="Enter your email"
-          {...register('email')}
-          error={errors.email?.message}
-        />
+          name="email"
+        >
+          <Input
+            size="large"
+            type="email"
+            placeholder="Enter your email"
+          />
+        </FormItem>
+
         <Button type="submit" loading={isLoading}>
-          {isLoading ? 'Sending...' : 'Send me a link'}
+          Send me a link
         </Button>
         <Link to="/login" className="forgot-password-login">or Sign in</Link>
-      </form>
+      </Form>
     </div>
   );
 };
