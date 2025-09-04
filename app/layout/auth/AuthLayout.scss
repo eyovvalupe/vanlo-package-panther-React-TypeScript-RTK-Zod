@@ -11,10 +11,10 @@
   flex: 1;
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: flex-start;
   position: relative;
   z-index: 2;
-  padding: 2rem 1rem;
+  padding: 64px 32px;
 }
 
 .paw-decorations {
