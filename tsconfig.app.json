@@ -21,10 +21,9 @@
     "noUnusedParameters": true,
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true,
-    "noUncheckedSideEffectImports": true
-  },
-  "include": ["app"],
-  "compilerOptions": {
+    "noUncheckedSideEffectImports": true,
+
+    /* Path mapping */
     "baseUrl": ".",
     "paths": {
       "components": ["app/components/index"],
@@ -32,7 +31,11 @@
       "layout/*": ["app/layout/*"],
       "types/*": ["app/types/*"],
       "data/*": ["app/data/*"],
-      "api/*": ["app/api/*"]
+      "api/*": ["app/api/*"],
+      "utils/*": ["app/utils/*"],
+      "store": ["app/store"],
+      "assets/*": ["app/assets/*"]
     }
-  }
+  },
+  "include": ["app"]
 }
