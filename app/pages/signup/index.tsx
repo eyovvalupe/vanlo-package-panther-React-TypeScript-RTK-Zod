@@ -3,12 +3,10 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useNavigate } from "react-router";
 import toast from "react-hot-toast";
-import Input from "components/Input";
-import Button from "components/Button";
+import { Input, Button, FormItem, Checkbox } from "components";
 import GoogleButton from "components/GoogleButton";
-import { Checkbox } from "components";
-import { useSignupMutation } from "../../api/authApi";
-import { signupSchema } from "../../utils/validation";
+import { useSignupMutation } from "api/authApi";
+import { signupSchema } from "utils/validation";
 import "./Signup.scss";
 
 // Extended schema for signup form with terms acceptance
@@ -73,33 +71,53 @@ const SignupPage = () => {
       <div className="signup-divider"><span>or</span></div>
 
       <form onSubmit={handleSubmit(onSubmit)} className="signup-form">
-        <Input
-          size="large"
+        <FormItem
           label="Full name"
-          type="text"
           required
-          placeholder="Enter your full name"
-          {...register('fullName')}
           error={errors.fullName?.message}
-        />
-        <Input
-          size="large"
+          htmlFor="fullName"
+        >
+          <Input
+            id="fullName"
+            size="large"
+            type="text"
+            placeholder="Enter your full name"
+            {...register('fullName')}
+            error={errors.fullName?.message}
+          />
+        </FormItem>
+
+        <FormItem
           label="Email"
-          type="email"
           required
-          placeholder="Enter your email"
-          {...register('email')}
           error={errors.email?.message}
-        />
-        <Input
-          size="large"
+          htmlFor="email"
+        >
+          <Input
+            id="email"
+            size="large"
+            type="email"
+            placeholder="Enter your email"
+            {...register('email')}
+            error={errors.email?.message}
+          />
+        </FormItem>
+
+        <FormItem
           label="Password"
-          type="password"
           required
-          placeholder="Enter your password"
-          {...register('password')}
           error={errors.password?.message}
-        />
+          htmlFor="password"
+        >
+          <Input
+            id="password"
+            size="large"
+            type="password"
+            placeholder="Enter your password"
+            {...register('password')}
+            error={errors.password?.message}
+          />
+        </FormItem>
         <div className="checkbox-wrapper">
           <Checkbox
             label="Accept our Terms of Service and Privacy Policy"
