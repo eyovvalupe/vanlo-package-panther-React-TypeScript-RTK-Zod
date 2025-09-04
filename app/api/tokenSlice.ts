@@ -1,7 +1,7 @@
 import { createSlice } from '@reduxjs/toolkit';
 
 import type { PayloadAction } from '@reduxjs/toolkit';
-import type { AppDispatch } from '../store';
+import type { AppDispatch } from 'store';
 
 const TOKEN_KEY = 'PACKAGE-PANTHER-X-API-TOKEN';
 
