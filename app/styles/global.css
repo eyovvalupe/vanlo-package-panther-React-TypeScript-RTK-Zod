@@ -91,3 +91,7 @@ html {
   background-color: #007dfe;
   color: white;
 }
+
+.mb-24 {
+  margin-bottom: 24px;
+}
