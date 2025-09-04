@@ -15,7 +15,7 @@
  * The API hook (e.g. useGetWarehouseAddressesQuery) will always have the correct header.
  */
 import { fetchBaseQuery } from '@reduxjs/toolkit/query/react';
-import { toast } from 'react-toastify';
+import toast from 'react-hot-toast';
 import { removeApiToken } from './tokenSlice';
 import type { RootState } from '../store';
 
@@ -65,11 +65,11 @@ export const baseQuery: typeof rawBaseQuery = async (args, api, extraOptions) =>
         break;
 
       case 403:
-        toast.warn('Access denied. You do not have permission to perform this action.');
+        toast.error('Access denied. You do not have permission to perform this action.');
         break;
 
       case 404:
-        toast.warn('Resource not found. Please try again.');
+        toast.error('Resource not found. Please try again.');
         break;
 
       case 422:
@@ -78,16 +78,16 @@ export const baseQuery: typeof rawBaseQuery = async (args, api, extraOptions) =>
           const errorMessage = Array.isArray(data.errors)
             ? data.errors.join(', ')
             : data.errors;
-          toast.warn(errorMessage);
+          toast.error(errorMessage);
         } else if (data?.message) {
-          toast.warn(data.message);
+          toast.error(data.message);
         } else {
-          toast.warn('Validation failed. Please check your input.');
+          toast.error('Validation failed. Please check your input.');
         }
         break;
 
       case 429:
-        toast.warn('Too many requests. Please wait a moment and try again.');
+        toast.error('Too many requests. Please wait a moment and try again.');
         break;
 
       case 500:
@@ -109,14 +109,14 @@ export const baseQuery: typeof rawBaseQuery = async (args, api, extraOptions) =>
         } else {
           // Handle API response errors with messages
           if (data?.message) {
-            toast.warn(data.message);
+            toast.error(data.message);
           } else if (data?.errors) {
             const errorMessage = Array.isArray(data.errors)
               ? data.errors.join(', ')
               : data.errors;
-            toast.warn(errorMessage);
+            toast.error(errorMessage);
           } else {
-            toast.warn('Something went wrong. Please try again.');
+            toast.error('Something went wrong. Please try again.');
           }
         }
         break;
