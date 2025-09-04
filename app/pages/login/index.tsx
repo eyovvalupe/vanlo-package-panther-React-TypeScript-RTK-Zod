@@ -14,7 +14,6 @@ const LoginPage = () => {
   const [login, { isLoading }] = useLoginMutation();
 
   const onSubmit = async (data: LoginFormData) => {
-    console.log(data)
     try {
       const result = await login({
         email: data.email,
