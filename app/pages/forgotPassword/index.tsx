@@ -1,32 +1,37 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import toast from "react-hot-toast";
 import Input from "components/Input";
 import Button from "components/Button";
 import { Link, useNavigate } from "react-router";
+import { useForgotPasswordMutation } from "../../api/authApi";
 import { forgotPasswordSchema, type ForgotPasswordFormData } from "../../utils/validation";
 import "./ForgotPassword.scss";
 
 const ForgotPasswordPage = () => {
   const navigate = useNavigate();
+  const [forgotPassword, { isLoading }] = useForgotPasswordMutation();
+
   const {
     register,
     handleSubmit,
-    formState: { errors, isSubmitting },
+    formState: { errors },
   } = useForm<ForgotPasswordFormData>({
     resolver: zodResolver(forgotPasswordSchema),
   });
 
   const onSubmit = async (data: ForgotPasswordFormData) => {
     try {
-      console.log('Forgot password data:', data);
-      // TODO: wire up forgot password flow
-      // Example: await sendResetLink(data.email);
+      const result = await forgotPassword({
+        email: data.email,
+      }).unwrap();
 
-      // Navigate to reset link sent page
-      navigate("/reset-link");
-    } catch (error) {
-      console.error('Send reset link failed:', error);
-      // TODO: Handle error (show toast, etc.)
+      if (result.success !== false) {
+        toast.success('Reset password email sent.');
+        navigate(`/reset-link?email=${encodeURIComponent(data.email)}`);
+      }
+    } catch {
+      // Errors are automatically handled by baseQuery
     }
   };
 
@@ -44,8 +49,8 @@ const ForgotPasswordPage = () => {
           {...register('email')}
           error={errors.email?.message}
         />
-        <Button type="submit" loading={isSubmitting}>
-          {isSubmitting ? 'Sending...' : 'Send me a link'}
+        <Button type="submit" loading={isLoading}>
+          {isLoading ? 'Sending...' : 'Send me a link'}
         </Button>
         <Link to="/login" className="forgot-password-login">or Sign in</Link>
       </form>

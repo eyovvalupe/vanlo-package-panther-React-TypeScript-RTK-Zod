@@ -1,11 +1,13 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
+import { useNavigate } from "react-router";
+import toast from "react-hot-toast";
 import Input from "components/Input";
 import Button from "components/Button";
 import GoogleButton from "components/GoogleButton";
 import { Checkbox } from "components";
-import { useNavigate } from 'react-router'
+import { useSignupMutation } from "../../api/authApi";
 import { signupSchema } from "../../utils/validation";
 import "./Signup.scss";
 
@@ -20,10 +22,12 @@ type SignupFormWithTerms = z.infer<typeof signupFormSchema>;
 
 const SignupPage = () => {
   const navigate = useNavigate();
+  const [signup, { isLoading }] = useSignupMutation();
+
   const {
     register,
     handleSubmit,
-    formState: { errors, isSubmitting },
+    formState: { errors },
     watch,
     setValue,
   } = useForm<SignupFormWithTerms>({
@@ -32,15 +36,20 @@ const SignupPage = () => {
 
   const onSubmit = async (data: SignupFormWithTerms) => {
     try {
-      console.log('Signup data:', data);
-      // TODO: wire up authentication flow
-      // Example: await signup(data.fullName, data.email, data.password);
+      const result = await signup({
+        email: data.email,
+        password: data.password,
+        full_name: data.fullName,
+      }).unwrap();
 
-      // Navigate to signup detail page on success
-      navigate('/signup-detail');
-    } catch (error) {
-      console.error('Signup failed:', error);
-      // TODO: Handle signup error (show toast, etc.)
+      // Handle success - only if API call succeeds
+      if (result.success !== false) {
+        // Show success message and navigate
+        toast.success('Account created successfully! Please complete your profile.');
+        navigate('/signup-detail');
+      }
+    } catch {
+      // Errors are automatically handled by baseQuery
     }
   };
 
@@ -104,8 +113,8 @@ const SignupPage = () => {
             </span>
           )}
         </div>
-        <Button type="submit" loading={isSubmitting}>
-          {isSubmitting ? 'Creating Account...' : 'Sign Up'}
+        <Button type="submit" loading={isLoading}>
+          {isLoading ? 'Creating Account...' : 'Sign Up'}
         </Button>
       </form>
     </div>
