@@ -15,6 +15,8 @@
  * The API hook (e.g. useGetWarehouseAddressesQuery) will always have the correct header.
  */
 import { fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import { toast } from 'react-toastify';
+import { removeApiToken } from './tokenSlice';
 import type { RootState } from '../store';
 
 /**
@@ -24,7 +26,7 @@ import type { RootState } from '../store';
  * - Injects X-API-Token header from Redux or localStorage.
  * - Can be extended with more global headers or logic.
  */
-export const baseQuery = fetchBaseQuery({
+const rawBaseQuery = fetchBaseQuery({
   baseUrl: import.meta.env.VITE_API_URL || '/',
   prepareHeaders: (headers, { getState }) => {
     const state = getState() as RootState;
@@ -35,3 +37,91 @@ export const baseQuery = fetchBaseQuery({
     return headers;
   },
 });
+
+/**
+ * Enhanced base query with global error handling
+ * Handles all API errors automatically with appropriate user feedback
+ */
+export const baseQuery: typeof rawBaseQuery = async (args, api, extraOptions) => {
+  const result = await rawBaseQuery(args, api, extraOptions);
+
+  if (result.error) {
+    const { status, data } = result.error as {
+      status?: number;
+      data?: {
+        message?: string;
+        errors?: string[] | string;
+        error?: string;
+      };
+    };
+
+    // Handle different HTTP status codes
+    switch (status) {
+      case 401:
+        // Unauthorized → logout globally and redirect
+        api.dispatch(removeApiToken());
+        toast.error('Session expired. Please log in again.');
+        window.location.href = '/login';
+        break;
+
+      case 403:
+        toast.warn('Access denied. You do not have permission to perform this action.');
+        break;
+
+      case 404:
+        toast.warn('Resource not found. Please try again.');
+        break;
+
+      case 422:
+        // Validation errors - handle in component or show generic message
+        if (data?.errors) {
+          const errorMessage = Array.isArray(data.errors)
+            ? data.errors.join(', ')
+            : data.errors;
+          toast.warn(errorMessage);
+        } else if (data?.message) {
+          toast.warn(data.message);
+        } else {
+          toast.warn('Validation failed. Please check your input.');
+        }
+        break;
+
+      case 429:
+        toast.warn('Too many requests. Please wait a moment and try again.');
+        break;
+
+      case 500:
+        toast.error('Server error. Please try again later.');
+        break;
+
+      case 502:
+      case 503:
+      case 504:
+        toast.error('Service temporarily unavailable. Please try again later.');
+        break;
+
+      default:
+        // Handle network errors and other cases
+        if (status === undefined) {
+          toast.error('Network error. Please check your connection and try again.');
+        } else if (status >= 500) {
+          toast.error('Server error. Please try again later.');
+        } else {
+          // Handle API response errors with messages
+          if (data?.message) {
+            toast.warn(data.message);
+          } else if (data?.errors) {
+            const errorMessage = Array.isArray(data.errors)
+              ? data.errors.join(', ')
+              : data.errors;
+            toast.warn(errorMessage);
+          } else {
+            toast.warn('Something went wrong. Please try again.');
+          }
+        }
+        break;
+    }
+  }
+
+  return result;
+};
