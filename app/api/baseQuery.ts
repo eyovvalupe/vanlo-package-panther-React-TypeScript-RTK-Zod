@@ -27,7 +27,7 @@ import type { RootState } from '../store';
  * - Can be extended with more global headers or logic.
  */
 const rawBaseQuery = fetchBaseQuery({
-  baseUrl: import.meta.env.VITE_API_URL || '/',
+  baseUrl: import.meta.env.VITE_BACKEND_HOST || '/',
   prepareHeaders: (headers, { getState }) => {
     const state = getState() as RootState;
     const token = state.apiToken?.token;
@@ -44,6 +44,25 @@ const rawBaseQuery = fetchBaseQuery({
  */
 export const baseQuery: typeof rawBaseQuery = async (args, api, extraOptions) => {
   const result = await rawBaseQuery(args, api, extraOptions);
+
+  // Handle successful HTTP responses with success: false
+  if (result.data && typeof result.data === 'object' && 'success' in result.data && result.data.success === false) {
+    const data = result.data as { success: false; message?: string; errors?: string[] | string };
+
+    if (data.message) {
+      toast.error(data.message);
+    } else if (data.errors) {
+      const errorMessage = Array.isArray(data.errors)
+        ? data.errors.join(', ')
+        : data.errors;
+      toast.error(errorMessage);
+    } else {
+      toast.error('Operation failed. Please try again.');
+    }
+
+    // Return the result as-is, the toast has already shown the error
+    // Components can check result.success === false to handle the error
+  }
 
   if (result.error) {
     const { status, data } = result.error as {
