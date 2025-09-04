@@ -40,22 +40,8 @@
     }
   }
 
-  .login-form {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-
-    >label {
-      width: 100%;
-    }
-
-    >label:first-of-type {
-      margin-bottom: 24px;
-    }
-  }
-
   .login-forgot {
-    text-align: right;
+    text-align: left;
     font-size: 14px;
     color: #007DFE;
     text-decoration: none;
