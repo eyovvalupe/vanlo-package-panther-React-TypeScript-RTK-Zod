@@ -1,0 +1,28 @@
+.form-item {
+  margin-bottom: 24px;
+  
+  &:last-of-type {
+    margin-bottom: 0;
+  }
+  
+  &.keep-layout {
+    margin-bottom: 24px;
+  }
+
+  >label {
+    margin-bottom: 5px;
+  }
+
+  .form-item-control {
+    position: relative;
+  }
+
+  .error-message {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    line-height: 16px;
+    color: #ef4444;
+    font-weight: 400;
+  }
+}

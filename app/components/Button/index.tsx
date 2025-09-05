@@ -1,4 +1,5 @@
 import clsx from 'clsx';
+import LoadingSpinner from '../LoadingSpinner';
 
 import './Button.scss';
 
@@ -8,12 +9,21 @@ type Props = React.DetailedHTMLProps<React.ButtonHTMLAttributes<HTMLButtonElemen
   submit?: boolean;
   plain?: boolean;
   red?: boolean;
+  loading?: boolean;
 }
 
-export default function Button({children, white, red, plain, submit, ...props}: Props) {
+export default function Button({children, white, red, plain, submit, loading, ...props}: Props) {
   return (
-    <button {...props} className={clsx(props.className, white && 'white', red && 'red', plain && 'plain')} type={submit ? 'submit' : undefined}>
-      {children}
+    <button
+      {...props}
+      className={clsx(props.className, white && 'white', red && 'red', plain && 'plain', loading && 'loading')}
+      type={submit ? 'submit' : undefined}
+      disabled={props.disabled || loading}
+    >
+      {loading && <LoadingSpinner size={16} className="button-spinner" />}
+      <span className={loading ? 'button-text loading' : 'button-text'}>
+        {children}
+      </span>
     </button>
   );
 }

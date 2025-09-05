@@ -1,0 +1,50 @@
+.login-card {
+  width: 430px;
+  background: #ffffff;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+  padding: 40px;
+
+  .login-title {
+    margin: 0;
+    margin-bottom: 40px;
+    text-align: center;
+    color: var(--text_color-text-primary-black, #131927);
+    text-align: center;
+    font-family: Inter;
+    font-size: 32px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 38px;
+  }
+
+  .login-google {
+    margin-bottom: 40px;
+  }
+
+  .login-divider {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 16px;
+    color: #d1d5db;
+    margin-bottom: 40px;
+    font-size: 12px;
+
+    &::before,
+    &::after {
+      content: "";
+      height: 1px;
+      background: #e5e7eb;
+      display: block;
+    }
+  }
+
+  .login-forgot {
+    text-align: left;
+    font-size: 14px;
+    color: #007DFE;
+    text-decoration: none;
+    margin-top: 10px;
+  }
+}

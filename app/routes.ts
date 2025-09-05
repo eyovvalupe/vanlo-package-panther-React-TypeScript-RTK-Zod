@@ -3,22 +3,32 @@ import {
   route,
   index,
   prefix,
+  layout,
 } from "@react-router/dev/routes";
 
 export default [
-  index("./pages/index/index.tsx"),
-  ...prefix("shipments", [
-    index("./pages/shipments/index.tsx"),
-    route("new", "./pages/shipments/new.tsx"),
-    route(":id", "./pages/shipments/edit.tsx"),
+  // Auth routes with auth layout
+  layout("./layout/auth/index.tsx", [
+    route("login", "./pages/login/index.tsx"),
+    route("signup", "./pages/signup/index.tsx"),
+    route("signup-detail", "./pages/signupDetail/index.tsx"),
+    route("forgot-password", "./pages/forgotPassword/index.tsx"),
+    route("reset-link", "./pages/resetLink/index.tsx"),
+    route("reset-password", "./pages/resetPassword/index.tsx"),
   ]),
-  ...prefix("rates", [
-    index("./pages/rates/index.tsx"),
-    // route("new", "./pages/rates/new.tsx"),
-    // route(":id", "./pages/rates/edit.tsx"),
+
+  // Main app routes with main layout
+  layout("./layout/main/index.tsx", [
+    index("./pages/index/index.tsx"),
+    ...prefix("shipments", [
+      index("./pages/shipments/index.tsx"),
+      route("new", "./pages/shipments/new.tsx"),
+      route(":id", "./pages/shipments/edit.tsx"),
+    ]),
+    ...prefix("rates", [
+      index("./pages/rates/index.tsx"),
+      // route("new", "./pages/rates/new.tsx"),
+      // route(":id", "./pages/rates/edit.tsx"),
+    ]),
   ]),
-  // Add more routes here as needed
-  // The pattern is:
-  // route("some/path", "./some/file.tsx"),
-  // pattern ^           ^ module file
 ] satisfies RouteConfig;

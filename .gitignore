@@ -12,6 +12,8 @@ dist
 dist-ssr
 *.local
 .react-router
+.yarn
+.env
 
 # Editor directories and files
 .vscode/*
