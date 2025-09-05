@@ -63,9 +63,7 @@ export interface ShipmentPayloadDto {
   options?: ShipmentOptionsDto;
 }
 
-export type ShipmentResponse =
-  | { success: true }
-  | { success: false; message: object[] };
+export type ShipmentResponse = { success: true } | { success: false; message: object[] };
 
 export const shipmentApi = createApi({
   reducerPath: 'shipmentApi',

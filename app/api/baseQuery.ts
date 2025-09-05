@@ -47,14 +47,16 @@ export const baseQuery: typeof rawBaseQuery = async (args, api, extraOptions) =>
 
   // Handle successful HTTP responses with success: false
   if (result.data && typeof result.data === 'object' && 'success' in result.data && result.data.success === false) {
-    const data = result.data as { success: false; message?: string; errors?: string[] | string };
+    const data = result.data as {
+      success: false;
+      message?: string;
+      errors?: string[] | string;
+    };
 
     if (data.message) {
       toast.error(data.message);
     } else if (data.errors) {
-      const errorMessage = Array.isArray(data.errors)
-        ? data.errors.join(', ')
-        : data.errors;
+      const errorMessage = Array.isArray(data.errors) ? data.errors.join(', ') : data.errors;
       toast.error(errorMessage);
     } else {
       toast.error('Operation failed. Please try again.');
@@ -94,9 +96,7 @@ export const baseQuery: typeof rawBaseQuery = async (args, api, extraOptions) =>
       case 422:
         // Validation errors - handle in component or show generic message
         if (data?.errors) {
-          const errorMessage = Array.isArray(data.errors)
-            ? data.errors.join(', ')
-            : data.errors;
+          const errorMessage = Array.isArray(data.errors) ? data.errors.join(', ') : data.errors;
           toast.error(errorMessage);
         } else if (data?.message) {
           toast.error(data.message);
@@ -130,9 +130,7 @@ export const baseQuery: typeof rawBaseQuery = async (args, api, extraOptions) =>
           if (data?.message) {
             toast.error(data.message);
           } else if (data?.errors) {
-            const errorMessage = Array.isArray(data.errors)
-              ? data.errors.join(', ')
-              : data.errors;
+            const errorMessage = Array.isArray(data.errors) ? data.errors.join(', ') : data.errors;
             toast.error(errorMessage);
           } else {
             toast.error('Something went wrong. Please try again.');

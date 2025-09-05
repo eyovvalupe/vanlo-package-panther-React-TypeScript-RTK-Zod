@@ -7,12 +7,12 @@ const Parcel = (props) => {
 
   const onChange = (newParcel) => {
     props.onChange({ ...parcel, ...newParcel });
-  }
+  };
 
   const renderTextbox = (name, suffix, tabindex = 0) => {
     const onEditChange = ({ target: { value } }) => {
       onChange({ [name]: value });
-    }
+    };
 
     return (
       <Input
@@ -26,14 +26,16 @@ const Parcel = (props) => {
         suffix={suffix}
       />
     );
-  }
+  };
 
-  return <Flex>
-    {renderTextbox('length', 'in', 41)}
-    {renderTextbox('width', 'in', 42)}
-    {renderTextbox('height', 'in', 43)}
-    {renderTextbox('weight', 'oz', 44)}
-  </Flex>
+  return (
+    <Flex>
+      {renderTextbox('length', 'in', 41)}
+      {renderTextbox('width', 'in', 42)}
+      {renderTextbox('height', 'in', 43)}
+      {renderTextbox('weight', 'oz', 44)}
+    </Flex>
+  );
 };
 
 export default Parcel;

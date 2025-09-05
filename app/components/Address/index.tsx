@@ -74,7 +74,7 @@ type AddressType = {
   zip: string;
   country: string;
   phone: string;
-}
+};
 
 type AddressKey = keyof AddressType;
 
@@ -84,7 +84,7 @@ type Props = {
   errorFor?: (fieldName: string) => string | null;
   hideCountry?: boolean;
   tabIndexStart?: number;
-}
+};
 
 type ContextType = {
   address: AddressType;
@@ -93,7 +93,7 @@ type ContextType = {
   errorFor?: (fieldName: string) => string | null;
   ref?: React.Ref<HTMLInputElement>;
   required?: boolean;
-}
+};
 const Context = createContext<ContextType | null>(null);
 
 const Textbox = React.memo(function Textbox({
@@ -101,8 +101,12 @@ const Textbox = React.memo(function Textbox({
   tabIndex,
   ref,
   required,
-  label
-}: Partial<ContextType> & { name: AddressKey; tabIndex?: number, label?: string | boolean }) {
+  label,
+}: Partial<ContextType> & {
+  name: AddressKey;
+  tabIndex?: number;
+  label?: string | boolean;
+}) {
   const ctx = useContext(Context);
   if (!ctx) return null;
   const { address, onChange, tabIndexStart, errorFor } = ctx;
@@ -129,7 +133,7 @@ const Address = (props: Props) => {
 
   const onChange = (newAddress: Partial<AddressType>) => {
     props.onChange({ ...address, ...newAddress });
-  }
+  };
 
   const addressRef = null;
   /*
@@ -144,54 +148,53 @@ const Address = (props: Props) => {
   })
   */
 
-  return (<Context.Provider value={{ address, onChange, errorFor, tabIndexStart }}>
+  return (
+    <Context.Provider value={{ address, onChange, errorFor, tabIndexStart }}>
+      <Flex column>
+        <Flex>
+          <Textbox name="email" tabIndex={9} />
+          <Textbox name="phone" tabIndex={9} required />
+        </Flex>
 
-    <Flex column>
-      <Flex>
-        <Textbox name="email" tabIndex={9} />
-        <Textbox name="phone" tabIndex={9} required />
-      </Flex>
+        <Flex>
+          <Textbox name="name" tabIndex={9} required />
+          <Textbox name="company" tabIndex={9} required />
+        </Flex>
 
-      <Flex>
-        <Textbox name="name" tabIndex={9} required />
-        <Textbox name="company" tabIndex={9} required />
-      </Flex>
+        <Flex>
+          <Textbox name="street1" tabIndex={9} label="Address" ref={addressRef} required />
+          <Textbox name="street2" tabIndex={9} label="Address Line 2 (optional)" />
+        </Flex>
 
-      <Flex>
-        <Textbox name="street1" tabIndex={9} label="Address" ref={addressRef} required />
-        <Textbox name="street2" tabIndex={9} label="Address Line 2 (optional)" />
-      </Flex>
+        <Flex>
+          <Textbox name="city" tabIndex={9} />
 
-      <Flex>
-        <Textbox name="city" tabIndex={9} />
-
-        { 
-          address.country !== 'US' ? 
+          {address.country !== 'US' ? (
             <Textbox name="state" tabIndex={9} />
-            :
+          ) : (
             <UsStateSelect
               name="state"
               tabIndex={9}
               value={address.state}
-              onChange={(val) => onChange({state: String(val.value)})}
+              onChange={(val) => onChange({ state: String(val.value) })}
               error={errorFor && errorFor('state')}
             />
-        }
+          )}
 
-        <Textbox name="zip" tabIndex={9} />
-        {!hideCountry && (
-          <CountrySelect
-            name="country"
-            tabIndex={10}
-            value={address["country"]}
-            onChange={(val) => onChange({country: String(val && val.value)})}
-            label="Country"
-          />
-        )}
+          <Textbox name="zip" tabIndex={9} />
+          {!hideCountry && (
+            <CountrySelect
+              name="country"
+              tabIndex={10}
+              value={address['country']}
+              onChange={(val) => onChange({ country: String(val && val.value) })}
+              label="Country"
+            />
+          )}
+        </Flex>
       </Flex>
-
-    </Flex>
-  </Context.Provider>);
+    </Context.Provider>
+  );
 };
 
 export default Address;

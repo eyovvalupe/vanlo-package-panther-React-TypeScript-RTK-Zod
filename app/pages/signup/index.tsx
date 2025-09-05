@@ -1,19 +1,18 @@
-
-import { z } from "zod";
-import { useNavigate } from "react-router";
-import toast from "react-hot-toast";
-import { Input, Button, FormItem, Checkbox } from "components";
-import Form from "components/Form";
-import GoogleButton from "components/GoogleButton";
-import { useSignupMutation } from "api/authApi";
-import { signupSchema } from "utils/validation";
-import "./Signup.scss";
+import { z } from 'zod';
+import { useNavigate } from 'react-router';
+import toast from 'react-hot-toast';
+import { Input, Button, FormItem, Checkbox } from 'components';
+import Form from 'components/Form';
+import GoogleButton from 'components/GoogleButton';
+import { useSignupMutation } from 'api/authApi';
+import { signupSchema } from 'utils/validation';
+import './Signup.scss';
 
 // Extended schema for signup form with terms acceptance
 const signupFormSchema = signupSchema.extend({
   acceptTerms: z.boolean().refine((val: boolean) => val === true, {
-    message: "You must accept the Terms of Service and Privacy Policy"
-  })
+    message: 'You must accept the Terms of Service and Privacy Policy',
+  }),
 });
 
 type SignupFormWithTerms = z.infer<typeof signupFormSchema>;
@@ -52,56 +51,25 @@ const SignupPage = () => {
 
       <GoogleButton className="signup-google" onClick={handleGoogleSignup} />
 
-      <div className="signup-divider"><span>or</span></div>
+      <div className="signup-divider">
+        <span>or</span>
+      </div>
 
-      <Form
-        onSubmit={onSubmit}
-        schema={signupFormSchema}
-        className="signup-form"
-      >
-        <FormItem
-          label="Full name"
-          required
-          name="fullName"
-        >
-          <Input
-            size="large"
-            type="text"
-            placeholder="Enter your full name"
-          />
+      <Form onSubmit={onSubmit} schema={signupFormSchema} className="signup-form">
+        <FormItem label="Full name" required name="fullName">
+          <Input size="large" type="text" placeholder="Enter your full name" />
         </FormItem>
 
-        <FormItem
-          label="Email"
-          required
-          name="email"
-        >
-          <Input
-            size="large"
-            type="email"
-            placeholder="Enter your email"
-          />
+        <FormItem label="Email" required name="email">
+          <Input size="large" type="email" placeholder="Enter your email" />
         </FormItem>
 
-        <FormItem
-          label="Password"
-          required
-          name="password"
-        >
-          <Input
-            size="large"
-            type="password"
-            placeholder="Enter your password"
-          />
+        <FormItem label="Password" required name="password">
+          <Input size="large" type="password" placeholder="Enter your password" />
         </FormItem>
 
-        <FormItem
-          name="acceptTerms"
-        >
-          <Checkbox
-            label="Accept our Terms of Service and Privacy Policy"
-            className="checkbox"
-          />
+        <FormItem name="acceptTerms">
+          <Checkbox label="Accept our Terms of Service and Privacy Policy" className="checkbox" />
         </FormItem>
 
         <Button type="submit" loading={isLoading}>

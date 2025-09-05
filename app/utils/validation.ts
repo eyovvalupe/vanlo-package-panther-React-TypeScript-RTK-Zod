@@ -1,10 +1,7 @@
 import { z } from 'zod';
 
 // Common validation schemas
-export const emailSchema = z
-  .string()
-  .min(1, 'Email is required')
-  .email('Please enter a valid email address');
+export const emailSchema = z.string().min(1, 'Email is required').email('Please enter a valid email address');
 
 export const passwordSchema = z
   .string()
@@ -53,7 +50,10 @@ export const signupDetailSchema = z.object({
   apartment: z.string().optional(),
   city: z.string().min(1, 'City is required'),
   state: z.string().min(1, 'State is required'),
-  zipcode: z.string().min(1, 'Zipcode is required').regex(/^\d{5}(-\d{4})?$/, 'Please enter a valid zipcode'),
+  zipcode: z
+    .string()
+    .min(1, 'Zipcode is required')
+    .regex(/^\d{5}(-\d{4})?$/, 'Please enter a valid zipcode'),
   phoneNumber: phoneSchema,
 });
 
@@ -61,13 +61,15 @@ export const forgotPasswordSchema = z.object({
   email: emailSchema,
 });
 
-export const resetPasswordSchema = z.object({
-  password: strongPasswordSchema,
-  confirmPassword: confirmPasswordSchema,
-}).refine((data) => data.password === data.confirmPassword, {
-  message: "Password and confirm password should match",
-  path: ["confirmPassword"], // This will show the error on the confirmPassword field
-});
+export const resetPasswordSchema = z
+  .object({
+    password: strongPasswordSchema,
+    confirmPassword: confirmPasswordSchema,
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: 'Password and confirm password should match',
+    path: ['confirmPassword'], // This will show the error on the confirmPassword field
+  });
 
 // Type exports
 export type LoginFormData = z.infer<typeof loginSchema>;

@@ -10,7 +10,9 @@ input {
   align-items: center;
   justify-content: flex-start;
   font-family: Inter;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 
   // Default (medium) size
   padding: 8px 12px;

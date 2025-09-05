@@ -4,21 +4,21 @@ import { baseQuery } from './baseQuery';
 import type { WarehouseAddress } from 'types/warehouseAddress';
 
 export type WarehouseAddressDto = {
-  city?:          string;
-  company?:       string;
-  country?:       string;
-  email?:         string;
-  id:             number;
-  phone?:         string;
-  public_id:      string;
-  residential?:   string;
-  starred?:       boolean;
-  state?:         string;
-  street1?:       string;
-  street2?:       string;
+  city?: string;
+  company?: string;
+  country?: string;
+  email?: string;
+  id: number;
+  phone?: string;
+  public_id: string;
+  residential?: string;
+  starred?: boolean;
+  state?: string;
+  street1?: string;
+  street2?: string;
   verifications?: string;
-  zip?:           string;
-  name?:          string;
+  zip?: string;
+  name?: string;
 };
 
 export const warehouseApi = createApi({

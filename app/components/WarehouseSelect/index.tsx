@@ -21,11 +21,7 @@ type OptionProps = {
 
 const Option = ({ getStyles, data, innerRef, innerProps, ...props }: OptionProps) => {
   return (
-    <div
-      ref={innerRef}
-      className={css(getStyles('option', props))}
-      {...innerProps}
-    >
+    <div ref={innerRef} className={css(getStyles('option', props))} {...innerProps}>
       <div>{data.label}</div>
       <div>{data.fullAddress}</div>
     </div>
@@ -40,23 +36,21 @@ type WarehouseSelectProps = {
 };
 
 const customStyles: StylesConfig<OptionType> = {
-  control: (
-    base: CSSObjectWithLabel
-  ) => ({
+  control: (base: CSSObjectWithLabel) => ({
     ...base,
     height: 35,
-    minHeight: 35
-  })
+    minHeight: 35,
+  }),
 };
 
-const WarehouseSelect = ({onChange, label, ...rest}: WarehouseSelectProps) => {
+const WarehouseSelect = ({ onChange, label, ...rest }: WarehouseSelectProps) => {
   const { data: warehouseAddresses = [], isLoading } = useGetWarehouseAddressesQuery();
 
   const opts: OptionType[] = warehouseAddresses.map((address: WarehouseAddress) => ({
     value: address.publicId,
     label: (address.starred ? '★ ' : '') + (address.name + address.fullAddress),
-    fullAddress:      address.name ? address.fullAddress : undefined,
-    warehouseAddress: address
+    fullAddress: address.name ? address.fullAddress : undefined,
+    warehouseAddress: address,
   }));
 
   if (isLoading || opts.length === 0) {
@@ -68,17 +62,19 @@ const WarehouseSelect = ({onChange, label, ...rest}: WarehouseSelectProps) => {
     onChange(value);
   };
 
-  return <Select
-    options={opts}
-    onChange={(option) => handleChange(option)}
-    styles={customStyles}
-    placeholder="Select warehouse"
-    isClearable
-    // @ts-expect-error: Option component custom typing does not match react-select's internal type expectations
-        components={{ Option }}
-    label={label}
-    {...rest}
-  /> ;
-}
+  return (
+    <Select
+      options={opts}
+      onChange={(option) => handleChange(option)}
+      styles={customStyles}
+      placeholder="Select warehouse"
+      isClearable
+      // @ts-expect-error: Option component custom typing does not match react-select's internal type expectations
+      components={{ Option }}
+      label={label}
+      {...rest}
+    />
+  );
+};
 
 export default WarehouseSelect;

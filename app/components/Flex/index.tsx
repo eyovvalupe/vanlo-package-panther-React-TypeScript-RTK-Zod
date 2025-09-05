@@ -17,14 +17,17 @@ const Flex = (props: Props) => {
 
   let style = props.style || {};
   if (gap) {
-    style = { ...(props.style || {}), gap: typeof gap === 'number' ? `${gap}px` : gap };
+    style = {
+      ...(props.style || {}),
+      gap: typeof gap === 'number' ? `${gap}px` : gap,
+    };
   }
 
   return (
     <div className={clsx('flex', className, row && 'row', column && 'column')} {...props} style={style}>
       {children}
     </div>
-  )
-}
+  );
+};
 
 export default Flex;

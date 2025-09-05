@@ -1,10 +1,8 @@
 const Index = () => {
   return (
-    <div >
+    <div>
       <h1>Welcome to the Index Page</h1>
-      <p >
-        This is the main landing page of our application.
-      </p>
+      <p>This is the main landing page of our application.</p>
     </div>
   );
 };

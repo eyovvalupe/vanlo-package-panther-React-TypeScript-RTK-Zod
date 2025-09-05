@@ -9,18 +9,9 @@ export interface LabelProps {
   className?: string;
 }
 
-const Label: React.FC<LabelProps> = ({
-  children,
-  required,
-  error,
-  htmlFor,
-  className
-}) => {
+const Label: React.FC<LabelProps> = ({ children, required, error, htmlFor, className }) => {
   return (
-    <label
-      htmlFor={htmlFor}
-      className={`${error ? 'has-error' : ''} ${className || ''}`}
-    >
+    <label htmlFor={htmlFor} className={`${error ? 'has-error' : ''} ${className || ''}`}>
       {children} {required && <span>*</span>}
     </label>
   );

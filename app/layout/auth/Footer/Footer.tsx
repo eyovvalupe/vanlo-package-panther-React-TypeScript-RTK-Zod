@@ -1,5 +1,5 @@
-import "./Footer.scss";
-import pawBottom from "./paw-bottom.svg";
+import './Footer.scss';
+import pawBottom from './paw-bottom.svg';
 
 const Footer = () => {
   return (

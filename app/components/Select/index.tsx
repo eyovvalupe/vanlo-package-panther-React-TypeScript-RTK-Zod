@@ -2,25 +2,25 @@ import ReactSelect from 'react-select';
 import type { ActionMeta, StylesConfig } from 'react-select';
 
 export type Option = {
-  value: string | number,
-  label: string,
+  value: string | number;
+  label: string;
 };
 
 export type Props<T extends Option = Option> = {
-  onChange:     (newValue: T | null, actionMeta: ActionMeta<T>) => void,
-  name?:        string,
-  tabIndex?:    number,
-  value?:       string | number,
-  options:      T[],
-  error?:       string,
-  placeholder?: string,
-  styles?:      StylesConfig<T>, // Pass-through for react-select styles
-  isClearable?: boolean, // Pass-through for react-select isClearable
+  onChange: (newValue: T | null, actionMeta: ActionMeta<T>) => void;
+  name?: string;
+  tabIndex?: number;
+  value?: string | number;
+  options: T[];
+  error?: string;
+  placeholder?: string;
+  styles?: StylesConfig<T>; // Pass-through for react-select styles
+  isClearable?: boolean; // Pass-through for react-select isClearable
   components?: React.ComponentProps<typeof ReactSelect>['components']; // Pass-through for react-select custom components
 };
 
 const Select = <T extends Option = Option>(props: Props<T>) => {
-  const {onChange, name, tabIndex, value, options, placeholder, ...rest} = props;
+  const { onChange, name, tabIndex, value, options, placeholder, ...rest } = props;
 
   const valueOption = options.find((option) => option.value === value);
 

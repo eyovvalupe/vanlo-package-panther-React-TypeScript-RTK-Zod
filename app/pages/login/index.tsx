@@ -1,16 +1,15 @@
-import { useDispatch } from "react-redux";
-import toast from "react-hot-toast";
-import { Input, Button, Form, FormItem } from "components";
-import GoogleButton from "components/GoogleButton";
-import { Link } from "react-router";
-import { useLoginMutation } from "api/authApi";
-import { saveApiToken } from "api/tokenSlice";
-import { loginSchema, type LoginFormData } from "utils/validation";
-import type { AppDispatch } from "store";
-import "./Login.scss";
+import toast from 'react-hot-toast';
+import { Input, Button, Form, FormItem } from 'components';
+import GoogleButton from 'components/GoogleButton';
+import { Link } from 'react-router';
+import { useLoginMutation } from 'api/authApi';
+import { saveApiToken } from 'api/tokenSlice';
+import { loginSchema, type LoginFormData } from 'utils/validation';
+import { useAppDispatch } from 'store';
+import './Login.scss';
 
 const LoginPage = () => {
-  const dispatch = useDispatch<AppDispatch>();
+  const dispatch = useAppDispatch();
   const [login, { isLoading }] = useLoginMutation();
 
   const onSubmit = async (data: LoginFormData) => {
@@ -42,37 +41,22 @@ const LoginPage = () => {
 
       <GoogleButton className="login-google" onClick={handleGoogleLogin} />
 
-      <div className="login-divider"><span>or</span></div>
+      <div className="login-divider">
+        <span>or</span>
+      </div>
 
-      <Form
-        onSubmit={onSubmit}
-        schema={loginSchema}
-      >
-        <FormItem
-          label="Email"
-          required
-          name="email"
-        >
-          <Input
-            size="large"
-            type="email"
-            placeholder="Enter your email"
-          />
+      <Form onSubmit={onSubmit} schema={loginSchema}>
+        <FormItem label="Email" required name="email">
+          <Input size="large" type="email" placeholder="Enter your email" />
         </FormItem>
 
-        <FormItem
-          label="Password"
-          required
-          name="password"
-        >
-          <Input
-            size="large"
-            type="password"
-            placeholder="Enter your Password"
-          />
+        <FormItem label="Password" required name="password">
+          <Input size="large" type="password" placeholder="Enter your Password" />
         </FormItem>
 
-        <Link to="/forgot-password" className="login-forgot">Forgot password?</Link>
+        <Link to="/forgot-password" className="login-forgot">
+          Forgot password?
+        </Link>
         <Button type="submit" loading={isLoading}>
           Log In
         </Button>

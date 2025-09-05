@@ -1,17 +1,17 @@
-import { z } from "zod";
-import Input from "components/Input";
-import Button from "components/Button";
-import { Checkbox, Flex } from "components";
-import Form from "components/Form";
-import FormItem from "components/FormItem";
-import { useNavigate } from 'react-router'
-import { signupDetailSchema } from "utils/validation";
+import { z } from 'zod';
+import Input from 'components/Input';
+import Button from 'components/Button';
+import { Checkbox, Flex } from 'components';
+import Form from 'components/Form';
+import FormItem from 'components/FormItem';
+import { useNavigate } from 'react-router';
+import { signupDetailSchema } from 'utils/validation';
 import services from 'data/services';
-import "./SignupDetail.scss";
+import './SignupDetail.scss';
 
 // Extended schema for signup detail form with return address option
 const signupDetailFormSchema = signupDetailSchema.extend({
-  useReturnAddress: z.boolean().optional()
+  useReturnAddress: z.boolean().optional(),
 });
 
 type SignupDetailFormWithOptions = z.infer<typeof signupDetailFormSchema>;
@@ -34,7 +34,7 @@ const SignupDetailPage = () => {
   };
 
   const onGoBack = () => {
-    navigate('/signup')
+    navigate('/signup');
   };
 
   return (
@@ -42,78 +42,42 @@ const SignupDetailPage = () => {
       <div className="signup-side-wrapper">
         <h2 className="signup-detail-title">Let's Get Started</h2>
 
-        <Form
-          onSubmit={onSubmit}
-          schema={signupDetailFormSchema}
-        >
-          <FormItem
-            name="address"
-            label="Address"
-            required
-          >
-            <Input
-              size="large"
-              type="text"
-              placeholder="Address"
-            />
+        <Form onSubmit={onSubmit} schema={signupDetailFormSchema}>
+          <FormItem name="address" label="Address" required>
+            <Input size="large" type="text" placeholder="Address" />
           </FormItem>
 
           <FormItem name="apartment">
-            <Input
-              size="large"
-              type="text"
-              placeholder="App/ Unit/ Suit/ etc (optional)"
-            />
+            <Input size="large" type="text" placeholder="App/ Unit/ Suit/ etc (optional)" />
           </FormItem>
 
           <Flex row gap={10}>
             <FormItem name="city">
-              <Input
-                size="large"
-                type="text"
-                placeholder="City"
-              />
+              <Input size="large" type="text" placeholder="City" />
             </FormItem>
 
             <FormItem name="state">
-              <Input
-                size="large"
-                type="text"
-                placeholder="State"
-              />
+              <Input size="large" type="text" placeholder="State" />
             </FormItem>
 
             <FormItem name="zipcode" className="keep-layout">
-              <Input
-                size="large"
-                type="text"
-                placeholder="Zipcode"
-              />
+              <Input size="large" type="text" placeholder="Zipcode" />
             </FormItem>
           </Flex>
 
           <FormItem name="useReturnAddress">
-            <Checkbox
-              label="Use this address as the return address"
-              className="checkbox"
-            />
+            <Checkbox label="Use this address as the return address" className="checkbox" />
           </FormItem>
 
-          <FormItem
-            name="phoneNumber"
-            label="Phone Number"
-            required
-          >
-            <Input
-              size="large"
-              type="text"
-              placeholder="+1 (XXX) XXX XXXX"
-            />
+          <FormItem name="phoneNumber" label="Phone Number" required>
+            <Input size="large" type="text" placeholder="+1 (XXX) XXX XXXX" />
           </FormItem>
 
-          <Flex style={{width: '100%'}}>
-            <Button onClick={onGoBack} className="outline" style={{flex: 0.7}}>Back</Button>
-            <Button type="submit" style={{flex: 1}}>
+          <Flex style={{ width: '100%' }}>
+            <Button onClick={onGoBack} className="outline" style={{ flex: 0.7 }}>
+              Back
+            </Button>
+            <Button type="submit" style={{ flex: 1 }}>
               Get Started
             </Button>
           </Flex>
@@ -124,7 +88,7 @@ const SignupDetailPage = () => {
         <div className="service-detail-wrapper">
           {services.map((service, index) => (
             <div className="service-item-wrapper" key={index}>
-              <img src={service.icon} width={40} height={40} alt="icon"/>
+              <img src={service.icon} width={40} height={40} alt="icon" />
               <div className="service-title">{service.title}</div>
               <div className="service-description">{service.description}</div>
             </div>

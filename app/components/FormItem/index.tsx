@@ -22,7 +22,7 @@ const FormItem = <T extends FieldValues = FieldValues>({
   name,
   htmlFor,
   className,
-  error: manualError
+  error: manualError,
 }: FormItemProps<T>) => {
   let formMethods;
   let contextError;
@@ -65,17 +65,11 @@ const FormItem = <T extends FieldValues = FieldValues>({
   return (
     <div className={`form-item ${className || ''}`}>
       {label && (
-        <Label
-          required={required}
-          error={error}
-          htmlFor={htmlFor || name}
-        >
+        <Label required={required} error={error} htmlFor={htmlFor || name}>
           {label}
         </Label>
       )}
-      <div className="form-item-control">
-        {enhancedChildren}
-      </div>
+      <div className="form-item-control">{enhancedChildren}</div>
       {error && (
         <span className="error-message" role="alert">
           {error}

@@ -10,9 +10,9 @@ type Props = React.DetailedHTMLProps<React.ButtonHTMLAttributes<HTMLButtonElemen
   plain?: boolean;
   red?: boolean;
   loading?: boolean;
-}
+};
 
-export default function Button({children, white, red, plain, submit, loading, ...props}: Props) {
+export default function Button({ children, white, red, plain, submit, loading, ...props }: Props) {
   return (
     <button
       {...props}
@@ -21,9 +21,7 @@ export default function Button({children, white, red, plain, submit, loading, ..
       disabled={props.disabled || loading}
     >
       {loading && <LoadingSpinner size={16} className="button-spinner" />}
-      <span className={loading ? 'button-text loading' : 'button-text'}>
-        {children}
-      </span>
+      <span className={loading ? 'button-text loading' : 'button-text'}>{children}</span>
     </button>
   );
 }

@@ -1,9 +1,9 @@
-import React from "react";
-import toast from "react-hot-toast";
-import Button from "components/Button";
-import { useNavigate, useSearchParams } from "react-router";
-import { useForgotPasswordMutation } from "api/authApi";
-import "./ResetLink.scss";
+import React from 'react';
+import toast from 'react-hot-toast';
+import Button from 'components/Button';
+import { useNavigate, useSearchParams } from 'react-router';
+import { useForgotPasswordMutation } from 'api/authApi';
+import './ResetLink.scss';
 
 const ResetLinkPage = () => {
   const navigate = useNavigate();
@@ -12,7 +12,7 @@ const ResetLinkPage = () => {
   const [forgotPassword] = useForgotPasswordMutation();
 
   const onBackToLogin = () => {
-    navigate("/login");
+    navigate('/login');
   };
 
   const handleResend = async () => {
@@ -39,14 +39,24 @@ const ResetLinkPage = () => {
       <h2 className="reset-link-title">Reset link sent</h2>
 
       <div className="reset-link-description">
-        An email containing a password reset link has been sent to you. If you don't see the email, check your spam/junk folder.
+        An email containing a password reset link has been sent to you. If you don't see the email, check your spam/junk
+        folder.
       </div>
 
-      <Button type="submit" onClick={onBackToLogin}>Back to login</Button>
+      <Button type="submit" onClick={onBackToLogin}>
+        Back to login
+      </Button>
 
       <div className="reset-link-footer">
-        <div className="reset-link-detail">This link will be expired in <strong>1 hour</strong></div>
-        <div className="reset-link-detail">Email not received? <span onClick={handleResend} className="reset-link-resend">Resend</span> or contact the <span>&lt;email&gt;</span>
+        <div className="reset-link-detail">
+          This link will be expired in <strong>1 hour</strong>
+        </div>
+        <div className="reset-link-detail">
+          Email not received?{' '}
+          <span onClick={handleResend} className="reset-link-resend">
+            Resend
+          </span>{' '}
+          or contact the <span>&lt;email&gt;</span>
         </div>
       </div>
     </div>
