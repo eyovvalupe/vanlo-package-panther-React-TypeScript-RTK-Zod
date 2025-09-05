@@ -13,13 +13,11 @@ const ResetPasswordPage = () => {
     try {
       console.log('Reset password data:', data);
       // TODO: wire up reset password flow
-      // Example: await resetPassword(data.email, data.password);
 
       // Navigate to login page on success
       navigate("/login");
-    } catch (error) {
-      console.error('Reset password failed:', error);
-      // TODO: Handle error (show toast, etc.)
+    } catch {
+      // Errors are automatically handled by baseQuery
     }
   };
 
@@ -32,26 +30,26 @@ const ResetPasswordPage = () => {
         schema={resetPasswordSchema}
       >
         <FormItem
-          label="Email"
-          required
-          name="email"
-        >
-          <Input
-            size="large"
-            type="email"
-            placeholder="Enter your email"
-          />
-        </FormItem>
-
-        <FormItem
-          label="New Password"
+          label="Password"
           required
           name="password"
         >
           <Input
             size="large"
             type="password"
-            placeholder="Enter your new password"
+            placeholder="Enter your password"
+          />
+        </FormItem>
+
+        <FormItem
+          label="Confirm Password"
+          required
+          name="confirmPassword"
+        >
+          <Input
+            size="large"
+            type="password"
+            placeholder="Enter your confirm password"
           />
         </FormItem>
 

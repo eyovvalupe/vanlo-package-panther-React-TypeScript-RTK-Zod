@@ -11,6 +11,11 @@ export const passwordSchema = z
   .min(1, 'Password is required')
   .min(8, 'Password must be at least 8 characters long');
 
+export const confirmPasswordSchema = z
+  .string()
+  .min(1, 'Confirm password is required')
+  .min(8, 'Confirm password must be at least 8 characters long');
+
 export const strongPasswordSchema = z
   .string()
   .min(1, 'Password is required')
@@ -57,8 +62,11 @@ export const forgotPasswordSchema = z.object({
 });
 
 export const resetPasswordSchema = z.object({
-  email: emailSchema,
   password: strongPasswordSchema,
+  confirmPassword: confirmPasswordSchema,
+}).refine((data) => data.password === data.confirmPassword, {
+  message: "Password and confirm password should match",
+  path: ["confirmPassword"], // This will show the error on the confirmPassword field
 });
 
 // Type exports
