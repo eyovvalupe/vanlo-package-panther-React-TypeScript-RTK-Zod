@@ -28,3 +28,12 @@ yarn.lock
 # OS files
 .DS_Store
 Thumbs.db
+
+.github/
+.gitignore
+.eslintignore
+.eslintcache
+.prettierignore
+.prettiercache
+.react-router
+.yarn
