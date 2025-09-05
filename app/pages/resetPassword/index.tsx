@@ -26,7 +26,7 @@ const ResetPasswordPage = () => {
       <h2 className="reset-password-title">Set new password</h2>
 
       <Form
-        onSubmit={onSubmit as any}
+        onSubmit={onSubmit}
         schema={resetPasswordSchema}
       >
         <FormItem

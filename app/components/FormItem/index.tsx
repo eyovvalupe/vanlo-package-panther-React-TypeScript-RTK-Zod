@@ -56,7 +56,7 @@ const FormItem = <T extends FieldValues = FieldValues>({
           ...registrationProps, // Form registration overrides
           error,
           id: htmlFor || name,
-        } as any);
+        } as Record<string, unknown>);
       }
     }
     return child;

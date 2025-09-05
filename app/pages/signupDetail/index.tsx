@@ -43,7 +43,7 @@ const SignupDetailPage = () => {
         <h2 className="signup-detail-title">Let's Get Started</h2>
 
         <Form
-          onSubmit={onSubmit as any}
+          onSubmit={onSubmit}
           schema={signupDetailFormSchema}
         >
           <FormItem

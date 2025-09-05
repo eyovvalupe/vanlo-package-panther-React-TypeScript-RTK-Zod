@@ -55,7 +55,7 @@ const SignupPage = () => {
       <div className="signup-divider"><span>or</span></div>
 
       <Form
-        onSubmit={onSubmit as any}
+        onSubmit={onSubmit}
         schema={signupFormSchema}
         className="signup-form"
       >

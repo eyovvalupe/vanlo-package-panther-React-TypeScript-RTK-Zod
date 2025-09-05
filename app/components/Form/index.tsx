@@ -1,5 +1,6 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
+import type { ZodSchema } from 'zod';
 import { FormContext } from './FormContext';
 import type { FormProps } from './types';
 import './Form.scss';
@@ -13,12 +14,12 @@ function Form({
   id,
 }: FormProps) {
   const formMethods = useForm({
-    resolver: schema ? zodResolver(schema as any) : undefined,
+    resolver: schema ? zodResolver(schema as ZodSchema) : undefined,
     defaultValues: defaultValues || {},
     mode: 'onSubmit',
   });
 
-  const handleSubmit = formMethods.handleSubmit(onSubmit as any);
+  const handleSubmit = formMethods.handleSubmit(onSubmit);
 
   const contextValue = {
     formMethods,

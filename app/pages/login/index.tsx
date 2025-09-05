@@ -45,7 +45,7 @@ const LoginPage = () => {
       <div className="login-divider"><span>or</span></div>
 
       <Form
-        onSubmit={onSubmit as any}
+        onSubmit={onSubmit}
         schema={loginSchema}
       >
         <FormItem

@@ -1,4 +1,3 @@
-import toast from "react-hot-toast";
 import Input from "components/Input";
 import Button from "components/Button";
 import Form from "components/Form";
@@ -31,7 +30,7 @@ const ForgotPasswordPage = () => {
       <h2 className="forgot-password-title">Forgot Password?</h2>
 
       <Form
-        onSubmit={onSubmit as any}
+        onSubmit={onSubmit}
         schema={forgotPasswordSchema}
       >
         <FormItem
