@@ -4,7 +4,9 @@ import toast from 'react-hot-toast';
 import { Input, Button, FormItem, Checkbox } from 'components';
 import Form from 'components/Form';
 import GoogleButton from 'components/GoogleButton';
-import { useSignupMutation } from 'api/authApi';
+import { useSignupMutation, useGoogleLoginMutation } from 'api/authApi';
+import { saveApiToken } from 'api/tokenSlice';
+import { useAppDispatch } from 'store';
 import { signupSchema } from 'utils/validation';
 import './Signup.scss';
 
@@ -19,7 +21,9 @@ type SignupFormWithTerms = z.infer<typeof signupFormSchema>;
 
 const SignupPage = () => {
   const navigate = useNavigate();
+  const dispatch = useAppDispatch();
   const [signup, { isLoading }] = useSignupMutation();
+  const [googleLogin, { isLoading: isGoogleLoading }] = useGoogleLoginMutation();
 
   const onSubmit = async (data: SignupFormWithTerms) => {
     try {
@@ -40,16 +44,47 @@ const SignupPage = () => {
     }
   };
 
-  const handleGoogleSignup = () => {
-    console.log('Google signup clicked');
-    // TODO: wire up Google authentication
+  const handleGoogleSuccess = async (tokenResponse: { access_token: string }) => {
+    try {
+      // Get user info from Google using the access token
+      const userInfoResponse = await fetch(
+        `https://www.googleapis.com/oauth2/v2/userinfo?access_token=${tokenResponse.access_token}`
+      );
+      const userInfo = await userInfoResponse.json();
+
+      // Send access token and user info to backend
+      const result = await googleLogin({
+        credential: tokenResponse.access_token,
+        userInfo: userInfo,
+      }).unwrap();
+
+      if (result.success === true) {
+        if (result.data?.api_token) {
+          dispatch(saveApiToken(result.data.api_token));
+        } else {
+          toast.error('Login successful but no token received. Please try again.');
+        }
+      }
+    } catch {
+      // Errors are automatically handled by baseQuery
+    }
+  };
+
+  const handleGoogleError = () => {
+    console.error('Google signup error - check if Client ID is valid');
+    toast.error('Google signup failed. Please try again.');
   };
 
   return (
     <div className="signup-card">
       <h2 className="signup-title">Sign Up</h2>
 
-      <GoogleButton className="signup-google" onClick={handleGoogleSignup} />
+      <GoogleButton
+        className="signup-google"
+        onSuccess={handleGoogleSuccess}
+        onError={handleGoogleError}
+        loading={isGoogleLoading}
+      />
 
       <div className="signup-divider">
         <span>or</span>
