@@ -52,28 +52,9 @@ const LoginPage = () => {
         } else {
           toast.error('Login successful but no token received. Please try again.');
         }
-      } else {
-        toast.error(result.message || 'Google login failed. Please try again.');
       }
-    } catch (error: unknown) {
-      console.error('Google login error:', error);
-
-      // Handle different types of errors
-      if (error && typeof error === 'object' && 'data' in error) {
-        const apiError = error as { data?: { message?: string; errors?: string[] | string } };
-        if (apiError.data?.message) {
-          toast.error(apiError.data.message);
-        } else if (apiError.data?.errors) {
-          const errorMessage = Array.isArray(apiError.data.errors)
-            ? apiError.data.errors.join(', ')
-            : apiError.data.errors;
-          toast.error(errorMessage);
-        } else {
-          toast.error('Google login failed. Please try again.');
-        }
-      } else {
-        toast.error('Google login failed. Please try again.');
-      }
+    } catch {
+      // Errors are automatically handled by baseQuery
     }
   };
 
