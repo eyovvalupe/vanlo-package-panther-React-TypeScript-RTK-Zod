@@ -48,13 +48,35 @@ export interface ForgotPasswordResponse {
 }
 
 export interface ResetPasswordRequest {
-  email: string;
+  password_confirmation: string;
   password: string;
   token?: string; // Reset token from email link
 }
 
 export interface ResetPasswordResponse {
   success: boolean;
+  message?: string;
+  errors?: string[];
+}
+
+export interface GoogleLoginRequest {
+  credential: string; // Google access token
+  userInfo?: {
+    id: string;
+    email: string;
+    name: string;
+    picture?: string;
+  };
+}
+
+export interface GoogleLoginResponse {
+  success: boolean;
+  token?: string;
+  user?: {
+    id: number;
+    email: string;
+    name?: string;
+  };
   message?: string;
   errors?: string[];
 }
@@ -115,12 +137,25 @@ export const authApi = createApi({
         method: 'PUT',
         body: {
           user: {
-            email: data.email,
+            password_confirmation: data.password_confirmation,
             password: data.password,
             reset_password_token: data.token,
           },
         },
       }),
+    }),
+
+    // Google login endpoint
+    googleLogin: builder.mutation<GoogleLoginResponse, GoogleLoginRequest>({
+      query: (data) => ({
+        url: '/users/google_sign_in',
+        method: 'POST',
+        body: {
+          credential: data.credential,
+          user_info: data.userInfo,
+        },
+      }),
+      invalidatesTags: ['User'],
     }),
 
     // Logout endpoint (if needed)
@@ -145,6 +180,7 @@ export const {
   useSignupMutation,
   useForgotPasswordMutation,
   useResetPasswordMutation,
+  useGoogleLoginMutation,
   useLogoutMutation,
   useGetCurrentUserQuery,
 } = authApi;
