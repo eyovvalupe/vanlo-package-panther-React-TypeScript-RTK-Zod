@@ -30,14 +30,17 @@ const SignupPage = () => {
       const result = await signup({
         email: data.email,
         password: data.password,
-        full_name: data.fullName,
+        name: data.fullName,
+        accept_terms_and_conditions: data.acceptTerms,
       }).unwrap();
 
       // Handle success - only if API call succeeds
-      if (result.success !== false) {
-        // Show success message and navigate
-        toast.success('Account created successfully! Please complete your profile.');
-        navigate('/signup-detail');
+      if (result.success === true) {
+        if (result.api_token) {
+          dispatch(saveApiToken(result.api_token));
+          toast.success('Account created successfully! Please complete your profile.');
+          navigate(result.location || '/onboarding');
+        }
       }
     } catch {
       // Errors are automatically handled by baseQuery

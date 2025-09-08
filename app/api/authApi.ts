@@ -22,19 +22,38 @@ export interface LoginResponse {
 export interface SignupRequest {
   email: string;
   password: string;
-  full_name: string;
+  name: string;
+  accept_terms_and_conditions: boolean;
 }
 
 export interface SignupResponse {
   success: boolean;
-  token?: string;
-  user?: {
-    id: number;
-    email: string;
-    name?: string;
-  };
+  location?: string;
+  api_token?: string;
   message?: string;
-  errors?: string[];
+  errors?: {
+    [key: string]: string[];
+  };
+}
+
+export interface OnboardingRequest {
+  phone?: string;
+  address?: string;
+  address_2?: string;
+  city?: string;
+  state?: string;
+  zipcode?: string;
+  use_as_return_address?: boolean;
+}
+
+export interface OnboardingResponse {
+  success: boolean;
+  location?: string;
+  api_token?: string;
+  message?: string;
+  errors?: {
+    [key: string]: string[];
+  };
 }
 
 export interface ForgotPasswordRequest {
@@ -107,15 +126,19 @@ export const authApi = createApi({
     // Signup endpoint
     signup: builder.mutation<SignupResponse, SignupRequest>({
       query: (userData) => ({
-        url: '/users',
+        url: '/users/sign_up',
         method: 'POST',
-        body: {
-          user: {
-            email: userData.email,
-            password: userData.password,
-            full_name: userData.full_name,
-          },
-        },
+        body: userData,
+      }),
+      invalidatesTags: ['User'],
+    }),
+
+    // Onboarding endpoint
+    onboarding: builder.mutation<OnboardingResponse, OnboardingRequest>({
+      query: (data) => ({
+        url: '/users/onboarding',
+        method: 'POST',
+        body: data,
       }),
       invalidatesTags: ['User'],
     }),
@@ -181,6 +204,7 @@ export const authApi = createApi({
 export const {
   useLoginMutation,
   useSignupMutation,
+  useOnboardingMutation,
   useForgotPasswordMutation,
   useResetPasswordMutation,
   useGoogleLoginMutation,

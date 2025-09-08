@@ -1,11 +1,15 @@
 import { z } from 'zod';
 import { useState } from 'react';
+import toast from 'react-hot-toast';
 import Input from 'components/Input';
 import Button from 'components/Button';
 import { Checkbox, Flex, PhoneNumberInput } from 'components';
 import Form from 'components/Form';
 import FormItem from 'components/FormItem';
 import { useNavigate } from 'react-router';
+import { useOnboardingMutation } from 'api/authApi';
+import { saveApiToken } from 'api/tokenSlice';
+import { useAppDispatch } from 'store';
 import { signupDetailSchema } from 'utils/validation';
 import services from 'data/services';
 import './SignupDetail.scss';
@@ -17,19 +21,34 @@ const signupDetailFormSchema = signupDetailSchema.extend({
 
 const SignupDetailPage = () => {
   const navigate = useNavigate();
+  const dispatch = useAppDispatch();
   const [phoneNumber, setPhoneNumber] = useState('');
+  const [onboarding, { isLoading }] = useOnboardingMutation();
 
   const onSubmit = async (data: any) => {
     try {
       const formData = {
-        ...data,
-        phoneNumber: phoneNumber,
+        phone: phoneNumber,
+        address: data.address,
+        address_2: data.apartment,
+        city: data.city,
+        state: data.state,
+        zipcode: data.zipcode,
+        use_as_return_address: data.useReturnAddress,
       };
-      console.log('Signup detail data:', formData);
 
-      navigate('/dashboard'); // or wherever you want to redirect
+      const result = await onboarding(formData).unwrap();
+
+      if (result.success === true) {
+        if (result.api_token) {
+          dispatch(saveApiToken(result.api_token));
+        }
+        toast.success('Profile completed successfully! Welcome to your dashboard.');
+        navigate(result.location || '/dashboard');
+      }
     } catch (error) {
       console.error('Profile completion failed:', error);
+      // Errors are automatically handled by baseQuery
     }
   };
 
@@ -83,7 +102,7 @@ const SignupDetailPage = () => {
             <Button onClick={onGoBack} className="outline" style={{ flex: 0.7 }}>
               Back
             </Button>
-            <Button type="submit" style={{ flex: 1 }}>
+            <Button type="submit" loading={isLoading} style={{ flex: 1 }}>
               Get Started
             </Button>
           </Flex>
