@@ -31,7 +31,7 @@ export default tseslint.config([
     },
     rules: {
       // Prettier integration
-      'prettier/prettier': 'error',
+      'prettier/prettier': ["error", { "endOfLine": "auto" }],
 
       // Formatting rules that align with Prettier
       'eol-last': ['error', 'always'], // require exactly one newline at EOF
