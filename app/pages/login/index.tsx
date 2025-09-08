@@ -46,8 +46,8 @@ const LoginPage = () => {
       }).unwrap();
 
       if (result.success === true) {
-        if (result.token) {
-          dispatch(saveApiToken(result.token));
+        if (result.data?.api_token) {
+          dispatch(saveApiToken(result.data.api_token));
           toast.success('Welcome! You have been logged in successfully with Google.');
         } else {
           toast.error('Login successful but no token received. Please try again.');

@@ -71,13 +71,16 @@ export interface GoogleLoginRequest {
 
 export interface GoogleLoginResponse {
   success: boolean;
-  token?: string;
+  location?: string;
+  message?: string;
+  data?: {
+    api_token: string;
+  };
   user?: {
     id: number;
     email: string;
     name?: string;
   };
-  message?: string;
   errors?: string[];
 }
 
