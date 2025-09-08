@@ -11,6 +11,8 @@ import { useOnboardingMutation } from 'api/authApi';
 import { saveApiToken } from 'api/tokenSlice';
 import { useAppDispatch } from 'store';
 import { signupDetailSchema } from 'utils/validation';
+import type { SignupDetailFormData } from 'utils/validation';
+import type { SubmitHandler, FieldValues } from 'react-hook-form';
 import services from 'data/services';
 import './SignupDetail.scss';
 
@@ -25,7 +27,7 @@ const SignupDetailPage = () => {
   const [phoneNumber, setPhoneNumber] = useState('');
   const [onboarding, { isLoading }] = useOnboardingMutation();
 
-  const onSubmit = async (data: any) => {
+  const onSubmit = async (data: SignupDetailFormData) => {
     try {
       const formData = {
         phone: phoneNumber,
@@ -61,7 +63,7 @@ const SignupDetailPage = () => {
       <div className="signup-side-wrapper">
         <h2 className="signup-detail-title">Let's Get Started</h2>
 
-        <Form onSubmit={onSubmit} schema={signupDetailFormSchema}>
+        <Form onSubmit={onSubmit as SubmitHandler<FieldValues>} schema={signupDetailFormSchema}>
           <FormItem name="address" label="Address" required>
             <Input size="large" type="text" placeholder="Address" />
           </FormItem>

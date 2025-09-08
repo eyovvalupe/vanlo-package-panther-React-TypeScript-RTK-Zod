@@ -55,6 +55,7 @@ export const signupDetailSchema = z.object({
     .min(1, 'Zipcode is required')
     .regex(/^\d{5}(-\d{4})?$/, 'Please enter a valid zipcode'),
   phoneNumber: phoneSchema,
+  useReturnAddress: z.boolean().optional(),
 });
 
 export const forgotPasswordSchema = z.object({
