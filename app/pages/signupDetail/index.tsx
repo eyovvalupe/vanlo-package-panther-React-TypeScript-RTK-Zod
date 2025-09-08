@@ -1,7 +1,8 @@
 import { z } from 'zod';
+import { useState } from 'react';
 import Input from 'components/Input';
 import Button from 'components/Button';
-import { Checkbox, Flex } from 'components';
+import { Checkbox, Flex, PhoneNumberInput } from 'components';
 import Form from 'components/Form';
 import FormItem from 'components/FormItem';
 import { useNavigate } from 'react-router';
@@ -14,22 +15,21 @@ const signupDetailFormSchema = signupDetailSchema.extend({
   useReturnAddress: z.boolean().optional(),
 });
 
-type SignupDetailFormWithOptions = z.infer<typeof signupDetailFormSchema>;
-
 const SignupDetailPage = () => {
   const navigate = useNavigate();
+  const [phoneNumber, setPhoneNumber] = useState('');
 
-  const onSubmit = async (data: SignupDetailFormWithOptions) => {
+  const onSubmit = async (data: any) => {
     try {
-      console.log('Signup detail data:', data);
-      // TODO: wire up user profile completion
-      // Example: await completeProfile(data);
+      const formData = {
+        ...data,
+        phoneNumber: phoneNumber,
+      };
+      console.log('Signup detail data:', formData);
 
-      // Navigate to dashboard or success page
       navigate('/dashboard'); // or wherever you want to redirect
     } catch (error) {
       console.error('Profile completion failed:', error);
-      // TODO: Handle error (show toast, etc.)
     }
   };
 
@@ -70,7 +70,13 @@ const SignupDetailPage = () => {
           </FormItem>
 
           <FormItem name="phoneNumber" label="Phone Number" required>
-            <Input size="large" type="text" placeholder="+1 (XXX) XXX XXXX" />
+            <PhoneNumberInput
+              size="large"
+              value={phoneNumber}
+              onChange={setPhoneNumber}
+              placeholder="Enter phone number"
+              defaultCountry="us"
+            />
           </FormItem>
 
           <Flex style={{ width: '100%' }}>
