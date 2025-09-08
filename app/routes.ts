@@ -8,7 +8,7 @@ export default [
     route('signup-detail', './pages/signupDetail/index.tsx'),
     route('forgot-password', './pages/forgotPassword/index.tsx'),
     route('reset-link', './pages/resetLink/index.tsx'),
-    route('reset-password', './pages/resetPassword/index.tsx'),
+    route('users/password/edit', './pages/resetPassword/index.tsx'),
   ]),
 
   // Main app routes with main layout
