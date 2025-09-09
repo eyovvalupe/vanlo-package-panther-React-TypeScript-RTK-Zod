@@ -1,7 +1,5 @@
 import React from 'react';
-
 import clsx from 'clsx';
-
 import './Flex.scss';
 
 type Props = {
@@ -12,19 +10,17 @@ type Props = {
   gap?: string | number;
 } & React.HTMLAttributes<HTMLDivElement>;
 
-const Flex = (props: Props) => {
-  const { row, column, children, className, gap } = props;
-
-  let style = props.style || {};
-  if (gap) {
-    style = {
-      ...(props.style || {}),
-      gap: typeof gap === 'number' ? `${gap}px` : gap,
-    };
-  }
+const Flex = ({ row, column, children, className, gap, style, ...rest }: Props) => {
+  const mergedStyle = gap
+    ? { ...style, gap: typeof gap === 'number' ? `${gap}px` : gap }
+    : style;
 
   return (
-    <div className={clsx('flex', className, row && 'row', column && 'column')} {...props} style={style}>
+    <div
+      className={clsx('flex', className, row && 'row', column && 'column')}
+      style={mergedStyle}
+      {...rest} // rest now only contains valid HTML attributes
+    >
       {children}
     </div>
   );
