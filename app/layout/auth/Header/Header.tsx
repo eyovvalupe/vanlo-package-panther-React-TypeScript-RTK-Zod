@@ -2,10 +2,18 @@ import logo from './logo.svg';
 import logoText from './logo-text.svg';
 import { Link, useLocation } from 'react-router';
 import './Header.scss';
+import type { AppDispatch } from 'store';
+import { useDispatch } from 'react-redux';
+import { reset } from 'features/auth/authSlice';
 
 const Header = () => {
   const location = useLocation();
   const isLoginRoute = location.pathname.startsWith('/login');
+  const dispatch = useDispatch<AppDispatch>();
+
+  const clear = () => {
+    dispatch(reset());
+  }
 
   return (
     <div className="auth-header">
@@ -24,7 +32,7 @@ const Header = () => {
         ) : (
           <>
             <span>Already have an account?</span>
-            <Link to="/login">
+            <Link onClick={clear} to=''>
               <button className="create-btn">Log in</button>
             </Link>
           </>

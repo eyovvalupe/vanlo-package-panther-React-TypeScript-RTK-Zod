@@ -25,31 +25,13 @@ const authSlice = createSlice({
         reset: (state) => {
             state.token = null;
             state.isOnboarded = false;
-        },
-        setToken: (state, action: PayloadAction<string>) => {
-            state.token = action.payload;
-            if (typeof window !== 'undefined') {
-                localStorage.setItem(TOKEN_KEY, action.payload);
-            }
-        },
-        clearToken(state) {
-            state.token = null;
             if (typeof window !== 'undefined') {
                 localStorage.removeItem(TOKEN_KEY);
             }
-        },
-        setOnboarded(state, action: PayloadAction<boolean>) {
-            state.isOnboarded = action.payload;
-            if (typeof window !== 'undefined') {
-                localStorage.setItem(ISONBOARDED, JSON.stringify(action.payload));
-            }
-        },
-        clearOnboarded(state) {
-            state.isOnboarded = false;
             if (typeof window !== 'undefined') {
                 localStorage.removeItem(ISONBOARDED);
             }
-        },
+        }
     },
     extraReducers: (builder) => {
         builder.addMatcher(
@@ -84,10 +66,6 @@ const authSlice = createSlice({
 
 export const {
     reset,
-    setToken,
-    clearToken,
-    setOnboarded,
-    clearOnboarded
 } = authSlice.actions
 
 export default authSlice.reducer
