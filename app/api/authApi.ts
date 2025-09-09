@@ -95,13 +95,14 @@ export interface GoogleLoginResponse {
   success: boolean;
   location?: string;
   message?: string;
-  data?: {
+  data: {
     api_token: string;
-  };
-  user?: {
-    id: number;
-    email: string;
-    name?: string;
+    user?: {
+      id: number;
+      email: string;
+      name?: string;
+    };
+    isOnboarded: boolean;
   };
   errors?: string[];
 }

@@ -38,10 +38,36 @@ const authSlice = createSlice({
                 localStorage.removeItem(TOKEN_KEY);
             }
         },
+        setOnboarded(state, action: PayloadAction<boolean>) {
+            state.isOnboarded = action.payload;
+            if (typeof window !== 'undefined') {
+                localStorage.setItem(ISONBOARDED, JSON.stringify(action.payload));
+            }
+        },
+        clearOnboarded(state) {
+            state.isOnboarded = false;
+            if (typeof window !== 'undefined') {
+                localStorage.removeItem(ISONBOARDED);
+            }
+        },
     },
     extraReducers: (builder) => {
         builder.addMatcher(
             authApi.endpoints.signup.matchFulfilled,
+            (state, { payload }) => {
+                // Directly update the state instead of dispatching
+                state.token = payload.data.api_token ?? null;        // fallback to null if undefined
+                state.isOnboarded = payload.data.isOnboarded ?? false; // fallback to false if undefined
+
+                if (typeof window !== 'undefined' && state.token !== null) {
+                    localStorage.setItem(TOKEN_KEY, state.token);
+                    localStorage.setItem(ISONBOARDED, JSON.stringify(state.isOnboarded));
+                }
+            }
+        );
+
+        builder.addMatcher(
+            authApi.endpoints.googleLogin.matchFulfilled,
             (state, { payload }) => {
                 // Directly update the state instead of dispatching
                 state.token = payload.data.api_token ?? null;        // fallback to null if undefined
@@ -60,6 +86,8 @@ export const {
     reset,
     setToken,
     clearToken,
+    setOnboarded,
+    clearOnboarded
 } = authSlice.actions
 
 export default authSlice.reducer
