@@ -1,6 +1,5 @@
 import { z } from 'zod';
 import { useState } from 'react';
-import toast from 'react-hot-toast';
 import Input from 'components/Input';
 import Button from 'components/Button';
 import { Checkbox, Flex, PhoneNumberInput } from 'components';
@@ -8,8 +7,6 @@ import Form from 'components/Form';
 import FormItem from 'components/FormItem';
 import { useNavigate } from 'react-router';
 import { useOnboardingMutation } from 'api/authApi';
-import { saveApiToken } from 'api/tokenSlice';
-import { useAppDispatch } from 'store';
 import { signupDetailSchema } from 'utils/validation';
 import type { SignupDetailFormData } from 'utils/validation';
 import type { SubmitHandler, FieldValues } from 'react-hook-form';
@@ -23,9 +20,17 @@ const signupDetailFormSchema = signupDetailSchema.extend({
 
 const SignupDetailPage = () => {
   const navigate = useNavigate();
-  const dispatch = useAppDispatch();
   const [phoneNumber, setPhoneNumber] = useState('');
   const [onboarding, { isLoading }] = useOnboardingMutation();
+  const defaultValues = {
+    address: '',          // default empty string
+    apartment: '',        // optional
+    city: '',
+    state: '',
+    zipcode: '',
+    useReturnAddress: false, // checkbox default false
+    phoneNumber: '',      // default empty string for PhoneNumberInput
+  };
 
   const onSubmit = async (data: SignupDetailFormData) => {
     try {
@@ -39,15 +44,8 @@ const SignupDetailPage = () => {
         use_as_return_address: data.useReturnAddress,
       };
 
-      const result = await onboarding(formData).unwrap();
+      await onboarding(formData).unwrap();
 
-      if (result.success === true) {
-        if (result.api_token) {
-          dispatch(saveApiToken(result.api_token));
-        }
-        toast.success('Profile completed successfully! Welcome to your dashboard.');
-        navigate(result.location || '/dashboard');
-      }
     } catch (error) {
       console.error('Profile completion failed:', error);
       // Errors are automatically handled by baseQuery
@@ -63,7 +61,7 @@ const SignupDetailPage = () => {
       <div className="signup-side-wrapper">
         <h2 className="signup-detail-title">Let's Get Started</h2>
 
-        <Form onSubmit={onSubmit as SubmitHandler<FieldValues>} schema={signupDetailFormSchema}>
+        <Form onSubmit={onSubmit as SubmitHandler<FieldValues>} schema={signupDetailFormSchema} defaultValues={defaultValues}>
           <FormItem name="address" label="Address" required>
             <Input size="large" type="text" placeholder="Address" />
           </FormItem>
