@@ -21,10 +21,11 @@ const Checkbox = forwardRef<HTMLInputElement, Props>(
   ({ label, checked, onChange, disabled = false, id, className = '', name, extra, onBlur, value, ...rest }, ref) => {
     const checkboxId = id || `checkbox-${Math.random().toString(36).substring(2, 9)}`;
 
-    const isChecked = checked !== undefined ? Boolean(checked) : Boolean(value);
-
+    const [localChecked, setLocalChecked] = React.useState(Boolean(value));
+    const isChecked = checked !== undefined ? Boolean(checked) : localChecked;
     const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
       if (disabled) return;
+      if (checked === undefined) setLocalChecked(event.target.checked);
       onChange?.(event);
     };
 
