@@ -28,12 +28,15 @@ export interface SignupRequest {
 
 export interface SignupResponse {
   success: boolean;
-  location?: string;
-  api_token?: string;
   message?: string;
   errors?: {
     [key: string]: string[];
   };
+  data: {
+    api_token?: string;
+    isOnboarded?: boolean;
+    user?: object;
+  }
 }
 
 export interface OnboardingRequest {

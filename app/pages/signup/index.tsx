@@ -1,12 +1,9 @@
 import { z } from 'zod';
-import { useNavigate } from 'react-router';
 import toast from 'react-hot-toast';
 import { Input, Button, FormItem, Checkbox } from 'components';
 import Form from 'components/Form';
 import GoogleButton from 'components/GoogleButton';
 import { useSignupMutation, useGoogleLoginMutation } from 'api/authApi';
-import { saveApiToken } from 'api/tokenSlice';
-import { useAppDispatch } from 'store';
 import { signupSchema } from 'utils/validation';
 import './Signup.scss';
 
@@ -20,28 +17,17 @@ const signupFormSchema = signupSchema.extend({
 type SignupFormWithTerms = z.infer<typeof signupFormSchema>;
 
 const SignupPage = () => {
-  const navigate = useNavigate();
-  const dispatch = useAppDispatch();
   const [signup, { isLoading }] = useSignupMutation();
   const [googleLogin, { isLoading: isGoogleLoading }] = useGoogleLoginMutation();
 
   const onSubmit = async (data: SignupFormWithTerms) => {
     try {
-      const result = await signup({
+      await signup({
         email: data.email,
         password: data.password,
         name: data.fullName,
         accept_terms_and_conditions: data.acceptTerms,
       }).unwrap();
-
-      // Handle success - only if API call succeeds
-      if (result.success === true) {
-        if (result.api_token) {
-          dispatch(saveApiToken(result.api_token));
-          toast.success('Account created successfully! Please complete your profile.');
-          navigate(result.location || '/onboarding');
-        }
-      }
     } catch {
       // Errors are automatically handled by baseQuery
     }
@@ -56,18 +42,10 @@ const SignupPage = () => {
       const userInfo = await userInfoResponse.json();
 
       // Send access token and user info to backend
-      const result = await googleLogin({
+      await googleLogin({
         credential: tokenResponse.access_token,
         userInfo: userInfo,
       }).unwrap();
-
-      if (result.success === true) {
-        if (result.data?.api_token) {
-          dispatch(saveApiToken(result.data.api_token));
-        } else {
-          toast.error('Login successful but no token received. Please try again.');
-        }
-      }
     } catch {
       // Errors are automatically handled by baseQuery
     }

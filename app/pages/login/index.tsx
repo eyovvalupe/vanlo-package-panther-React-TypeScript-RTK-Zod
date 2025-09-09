@@ -3,29 +3,19 @@ import { Input, Button, Form, FormItem } from 'components';
 import GoogleButton from 'components/GoogleButton';
 import { Link } from 'react-router';
 import { useLoginMutation, useGoogleLoginMutation } from 'api/authApi';
-import { saveApiToken } from 'api/tokenSlice';
 import { loginSchema, type LoginFormData } from 'utils/validation';
-import { useAppDispatch } from 'store';
 import './Login.scss';
 
 const LoginPage = () => {
-  const dispatch = useAppDispatch();
   const [login, { isLoading }] = useLoginMutation();
   const [googleLogin, { isLoading: isGoogleLoading }] = useGoogleLoginMutation();
 
   const onSubmit = async (data: LoginFormData) => {
     try {
-      const result = await login({
+      await login({
         email: data.email,
         password: data.password,
       }).unwrap();
-
-      if (result.success === true) {
-        if (result.token) {
-          dispatch(saveApiToken(result.token));
-          toast.success('Welcome back! You have been logged in successfully.');
-        }
-      }
     } catch {
       // Network errors and other exceptions are handled by baseQuery
     }
@@ -40,18 +30,10 @@ const LoginPage = () => {
       const userInfo = await userInfoResponse.json();
 
       // Send access token and user info to backend
-      const result = await googleLogin({
+      await googleLogin({
         credential: tokenResponse.access_token,
         userInfo: userInfo,
       }).unwrap();
-
-      if (result.success === true) {
-        if (result.data?.api_token) {
-          dispatch(saveApiToken(result.data.api_token));
-        } else {
-          toast.error('Login successful but no token received. Please try again.');
-        }
-      }
     } catch {
       // Errors are automatically handled by baseQuery
     }
