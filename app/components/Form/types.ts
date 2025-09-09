@@ -1,9 +1,7 @@
-import type { SubmitHandler, FieldValues } from 'react-hook-form';
-
 // Form component props
 export interface FormProps {
   children: React.ReactNode;
-  onSubmit: SubmitHandler<FieldValues>;
+  onSubmit: (data: any) => void | Promise<void>;
   schema?: unknown;
   defaultValues?: Record<string, unknown>;
   className?: string;
