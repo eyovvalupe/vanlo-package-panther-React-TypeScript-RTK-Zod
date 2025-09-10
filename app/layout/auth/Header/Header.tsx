@@ -30,7 +30,7 @@ const Header = () => {
           <>
             <span>Don't have an account?</span>
             <Link to="/signup">
-              <button className="create-btn">Create Account</button>
+              <button className="create-btn"><span className='login'>Create Account</span></button>
             </Link>
           </>
         ) : (
