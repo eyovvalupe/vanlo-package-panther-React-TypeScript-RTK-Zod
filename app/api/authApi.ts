@@ -52,7 +52,11 @@ export interface OnboardingRequest {
 export interface OnboardingResponse {
   success: boolean;
   location?: string;
-  api_token?: string;
+  data: {
+    api_token?: string;
+    isOnboarded?: boolean;
+    user?: object;
+  };
   message?: string;
   errors?: {
     [key: string]: string[];
