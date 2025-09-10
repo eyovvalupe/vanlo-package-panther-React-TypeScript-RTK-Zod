@@ -10,24 +10,20 @@ export default [
       route('reset-link', './pages/resetLink/index.tsx'),
       route('users/password/edit', './pages/resetPassword/index.tsx'),
     ]),
-    layout('./Router/onboardingRouter/index.tsx', [
-      route('signup-detail', './pages/signupDetail/index.tsx')
-    ]),
+    layout('./Router/onboardingRouter/index.tsx', [route('signup-detail', './pages/signupDetail/index.tsx')]),
   ]),
 
-
-
   // Protected routes with ProtectedLayout
-  layout("./layout/main/index.tsx", [
-    layout("./Router/protectedRouter/index.tsx", [
-      index("./pages/index/index.tsx"),
-      ...prefix("shipments", [
-        index("./pages/shipments/index.tsx"),
-        route("new", "./pages/shipments/new.tsx"),
-        route(":id", "./pages/shipments/edit.tsx"),
+  layout('./layout/main/index.tsx', [
+    layout('./Router/protectedRouter/index.tsx', [
+      index('./pages/index/index.tsx'),
+      ...prefix('shipments', [
+        index('./pages/shipments/index.tsx'),
+        route('new', './pages/shipments/new.tsx'),
+        route(':id', './pages/shipments/edit.tsx'),
       ]),
-      ...prefix("rates", [
-        index("./pages/rates/index.tsx"),
+      ...prefix('rates', [
+        index('./pages/rates/index.tsx'),
         // route("new", "./pages/rates/new.tsx"),
         // route(":id", "./pages/rates/edit.tsx"),
       ]),

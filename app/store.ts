@@ -11,10 +11,7 @@ export const store = configureStore({
     auth: authReducer,
   },
   middleware: (getDefaultMiddleware) => {
-    const middlewares = getDefaultMiddleware().concat(
-      warehouseApi.middleware,
-      authApi.middleware
-    );
+    const middlewares = getDefaultMiddleware().concat(warehouseApi.middleware, authApi.middleware);
 
     return middlewares;
   },

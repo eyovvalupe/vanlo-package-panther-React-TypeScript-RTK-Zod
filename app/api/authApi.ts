@@ -14,7 +14,7 @@ export interface LoginResponse {
     api_token?: string;
     isOnboarded?: boolean;
     user?: object;
-  }
+  };
   message?: string;
   errors?: string[];
 }
@@ -36,7 +36,7 @@ export interface SignupResponse {
     api_token?: string;
     isOnboarded?: boolean;
     user?: object;
-  }
+  };
 }
 
 export interface OnboardingRequest {

@@ -23,17 +23,16 @@ const SignupDetailPage = () => {
   const dispatch = useDispatch<AppDispatch>();
   const [onboarding, { isLoading }] = useOnboardingMutation();
   const defaultValues = {
-    address: '',          // default empty string
-    apartment: '',        // optional
+    address: '', // default empty string
+    apartment: '', // optional
     city: '',
     state: '',
     zipcode: '',
     useReturnAddress: false, // checkbox default false
-    phoneNumber: '',      // default empty string for PhoneNumberInput
+    phoneNumber: '', // default empty string for PhoneNumberInput
   };
 
   const onSubmit = async (data: SignupDetailFormData) => {
-
     try {
       const formData = {
         phone_number: data.phoneNumber,
@@ -45,7 +44,7 @@ const SignupDetailPage = () => {
         use_as_return_address: data.useReturnAddress,
       };
 
-      console.log(formData)
+      console.log(formData);
       await onboarding(formData).unwrap();
     } catch (error) {
       console.error('Profile completion failed:', error);
@@ -62,7 +61,11 @@ const SignupDetailPage = () => {
       <div className="signup-side-wrapper">
         <h2 className="signup-detail-title">Let's Get Started</h2>
 
-        <Form onSubmit={onSubmit as SubmitHandler<FieldValues>} schema={signupDetailFormSchema} defaultValues={defaultValues}>
+        <Form
+          onSubmit={onSubmit as SubmitHandler<FieldValues>}
+          schema={signupDetailFormSchema}
+          defaultValues={defaultValues}
+        >
           <FormItem name="address" label="Address" required>
             <Input size="large" type="text" placeholder="Address" />
           </FormItem>
@@ -90,18 +93,14 @@ const SignupDetailPage = () => {
           </FormItem>
 
           <FormItem name="phoneNumber" label="Phone Number" required>
-            <PhoneNumberInput
-              size="large"
-              placeholder="Enter phone number"
-              defaultCountry="us"
-            />
+            <PhoneNumberInput size="large" placeholder="Enter phone number" defaultCountry="us" />
           </FormItem>
 
           <Flex style={{ width: '100%' }}>
             <Button onClick={onGoBack} className="outline signup" style={{ flex: 0.7 }}>
               Back
             </Button>
-            <Button type="submit" className='signup' loading={isLoading} style={{ flex: 1 }}>
+            <Button type="submit" className="signup" loading={isLoading} style={{ flex: 1 }}>
               Get Started
             </Button>
           </Flex>

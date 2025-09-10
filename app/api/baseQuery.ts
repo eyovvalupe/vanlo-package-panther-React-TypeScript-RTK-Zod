@@ -77,13 +77,14 @@ export const baseQuery: typeof rawBaseQuery = async (args, api, extraOptions) =>
 
     // Handle different HTTP status codes
     switch (status) {
-      case 401:
+      case 401: {
         // Unauthorized → logout globally and redirect
         const { reset } = await import('features/auth/authSlice');
         api.dispatch(reset());
         toast.error('Session expired. Please log in again.');
         window.location.href = '/login';
         break;
+      }
 
       case 403:
         toast.error('Access denied. You do not have permission to perform this action.');

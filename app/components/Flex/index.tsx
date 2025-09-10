@@ -11,9 +11,7 @@ type Props = {
 } & React.HTMLAttributes<HTMLDivElement>;
 
 const Flex = ({ row, column, children, className, gap, style, ...rest }: Props) => {
-  const mergedStyle = gap
-    ? { ...style, gap: typeof gap === 'number' ? `${gap}px` : gap }
-    : style;
+  const mergedStyle = gap ? { ...style, gap: typeof gap === 'number' ? `${gap}px` : gap } : style;
 
   return (
     <div

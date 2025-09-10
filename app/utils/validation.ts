@@ -28,10 +28,8 @@ export const nameSchema = z
   .min(2, 'Name must be at least 2 characters long')
   .max(50, 'Name must be less than 50 characters');
 
-export const phoneSchema = z
-  .string()
-  .min(1, 'Phone number is required')
-  // .regex(/^\+?[1-9]\d{1,14}$/, 'Please enter a valid phone number');
+export const phoneSchema = z.string().min(1, 'Phone number is required');
+// .regex(/^\+?[1-9]\d{1,14}$/, 'Please enter a valid phone number');
 
 // Form schemas
 export const loginSchema = z.object({

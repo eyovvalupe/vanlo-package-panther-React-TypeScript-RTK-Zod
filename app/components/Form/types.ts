@@ -1,9 +1,8 @@
-// Form component props
-export interface FormProps {
+export interface FormProps<T = Record<string, unknown>> {
   children: React.ReactNode;
-  onSubmit: (data: any) => void | Promise<void>;
+  onSubmit: (data: T) => void | Promise<void>;
   schema?: unknown;
-  defaultValues?: Record<string, unknown>;
+  defaultValues?: T;
   className?: string;
   id?: string;
 }

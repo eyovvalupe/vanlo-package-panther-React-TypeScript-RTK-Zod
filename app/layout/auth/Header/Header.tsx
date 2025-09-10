@@ -1,6 +1,6 @@
 import logo from './logo.svg';
 import logoText from './logo-text.svg';
-import { Link, useLocation } from 'react-router';
+import { useLocation } from 'react-router';
 import './Header.scss';
 import type { AppDispatch } from 'store';
 import { useDispatch } from 'react-redux';
@@ -14,10 +14,15 @@ const Header = () => {
   const isLoginRoute = location.pathname.startsWith('/login');
   const dispatch = useDispatch<AppDispatch>();
 
-  const clear = () => {
+  const jumpLogin = () => {
     dispatch(reset());
-    navigate('/login')
-  }
+    navigate('/login');
+  };
+
+  const jumpRegister = () => {
+    dispatch(reset());
+    navigate('/signup');
+  };
 
   return (
     <div className="auth-header">
@@ -29,14 +34,16 @@ const Header = () => {
         {isLoginRoute ? (
           <>
             <span>Don't have an account?</span>
-            <Link to="/signup">
-              <button className="create-btn"><span className='login'>Create Account</span></button>
-            </Link>
+            <button onClick={jumpRegister} className="create-btn">
+              <span className="login">Create Account</span>
+            </button>
           </>
         ) : (
           <>
             <span>Already have an account?</span>
-            <button onClick={clear} className="create-btn"><span className='login'>Log in</span></button>
+            <button onClick={jumpLogin} className="create-btn">
+              <span className="login">Log in</span>
+            </button>
           </>
         )}
       </div>
