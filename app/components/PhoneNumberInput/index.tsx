@@ -68,7 +68,7 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, Props>(
           disabled={disabled}
           name={name}
           inputProps={{
-            ref: ref,
+            ref,
           }}
           inputStyle={{
             width: '100%',

@@ -1,16 +1,17 @@
 import { z } from 'zod';
-import { useState } from 'react';
 import Input from 'components/Input';
 import Button from 'components/Button';
 import { Checkbox, Flex, PhoneNumberInput } from 'components';
 import Form from 'components/Form';
 import FormItem from 'components/FormItem';
-import { useNavigate } from 'react-router';
 import { useOnboardingMutation } from 'api/authApi';
 import { signupDetailSchema } from 'utils/validation';
 import type { SignupDetailFormData } from 'utils/validation';
 import type { SubmitHandler, FieldValues } from 'react-hook-form';
 import services from 'data/services';
+import type { AppDispatch } from 'store';
+import { useDispatch } from 'react-redux';
+import { reset } from 'features/auth/authSlice';
 import './SignupDetail.scss';
 
 // Extended schema for signup detail form with return address option
@@ -19,8 +20,7 @@ const signupDetailFormSchema = signupDetailSchema.extend({
 });
 
 const SignupDetailPage = () => {
-  const navigate = useNavigate();
-  const [phoneNumber, setPhoneNumber] = useState('');
+  const dispatch = useDispatch<AppDispatch>();
   const [onboarding, { isLoading }] = useOnboardingMutation();
   const defaultValues = {
     address: '',          // default empty string
@@ -33,9 +33,10 @@ const SignupDetailPage = () => {
   };
 
   const onSubmit = async (data: SignupDetailFormData) => {
+
     try {
       const formData = {
-        phone: phoneNumber,
+        phone_number: data.phoneNumber,
         address: data.address,
         address_2: data.apartment,
         city: data.city,
@@ -44,8 +45,8 @@ const SignupDetailPage = () => {
         use_as_return_address: data.useReturnAddress,
       };
 
+      console.log(formData)
       await onboarding(formData).unwrap();
-
     } catch (error) {
       console.error('Profile completion failed:', error);
       // Errors are automatically handled by baseQuery
@@ -53,7 +54,7 @@ const SignupDetailPage = () => {
   };
 
   const onGoBack = () => {
-    navigate('/signup');
+    dispatch(reset());
   };
 
   return (
@@ -91,18 +92,16 @@ const SignupDetailPage = () => {
           <FormItem name="phoneNumber" label="Phone Number" required>
             <PhoneNumberInput
               size="large"
-              value={phoneNumber}
-              onChange={setPhoneNumber}
               placeholder="Enter phone number"
               defaultCountry="us"
             />
           </FormItem>
 
           <Flex style={{ width: '100%' }}>
-            <Button onClick={onGoBack} className="outline" style={{ flex: 0.7 }}>
+            <Button onClick={onGoBack} className="outline signup" style={{ flex: 0.7 }}>
               Back
             </Button>
-            <Button type="submit" loading={isLoading} style={{ flex: 1 }}>
+            <Button type="submit" className='signup' loading={isLoading} style={{ flex: 1 }}>
               Get Started
             </Button>
           </Flex>

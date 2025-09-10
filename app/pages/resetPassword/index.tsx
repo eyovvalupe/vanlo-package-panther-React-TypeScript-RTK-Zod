@@ -14,7 +14,7 @@ const ResetPasswordPage = () => {
   const [searchParams] = useSearchParams();
   const [resetPassword, { isLoading }] = useResetPasswordMutation();
 
-  const token = searchParams.get('token');
+  const token = searchParams.get('reset_password_token');
 
   useEffect(() => {
     if (!token) {
