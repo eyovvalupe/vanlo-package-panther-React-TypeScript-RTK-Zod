@@ -10,11 +10,11 @@ export interface LoginRequest {
 export interface LoginResponse {
   success: boolean;
   token?: string;
-  user?: {
-    id: number;
-    email: string;
-    name?: string;
-  };
+  data: {
+    api_token?: string;
+    isOnboarded?: boolean;
+    user?: object;
+  }
   message?: string;
   errors?: string[];
 }
@@ -198,7 +198,7 @@ export const authApi = createApi({
     }),
 
     // Get current user (if needed)
-    getCurrentUser: builder.query<{ user: LoginResponse['user'] }, void>({
+    getCurrentUser: builder.query<{ user: LoginResponse['data']['user'] }, void>({
       query: () => '/users/me',
       providesTags: ['User'],
     }),
