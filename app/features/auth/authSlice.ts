@@ -1,5 +1,4 @@
 import { createSlice } from '@reduxjs/toolkit';
-import type { PayloadAction } from '@reduxjs/toolkit';
 import { authApi } from 'api/authApi';
 
 const TOKEN_KEY = 'PACKAGE-PANTHER-X-API-TOKEN';

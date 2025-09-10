@@ -5,14 +5,18 @@ import './Header.scss';
 import type { AppDispatch } from 'store';
 import { useDispatch } from 'react-redux';
 import { reset } from 'features/auth/authSlice';
+import { useNavigate } from 'react-router';
 
 const Header = () => {
   const location = useLocation();
+  const navigate = useNavigate();
+
   const isLoginRoute = location.pathname.startsWith('/login');
   const dispatch = useDispatch<AppDispatch>();
 
   const clear = () => {
     dispatch(reset());
+    navigate('/login')
   }
 
   return (
@@ -32,9 +36,7 @@ const Header = () => {
         ) : (
           <>
             <span>Already have an account?</span>
-            <Link onClick={clear} to=''>
-              <button className="create-btn">Log in</button>
-            </Link>
+            <button onClick={clear} className="create-btn"><span className='login'>Log in</span></button>
           </>
         )}
       </div>
