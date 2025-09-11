@@ -22,12 +22,13 @@ const SignupPage = () => {
 
   const onSubmit = async (data: SignupFormWithTerms) => {
     try {
-      await signup({
+      const result = await signup({
         email: data.email,
         password: data.password,
         name: data.fullName,
         accept_terms_and_conditions: data.acceptTerms,
-      }).unwrap();
+      }).unwrap()
+      toast.success(result.message)
     } catch {
       // Errors are automatically handled by baseQuery
     }

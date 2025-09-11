@@ -1,14 +1,41 @@
+import { useEffect, useRef } from 'react';
 import toast from 'react-hot-toast';
 import { Input, Button, Form, FormItem } from 'components';
 import GoogleButton from 'components/GoogleButton';
 import { Link } from 'react-router';
-import { useLoginMutation, useGoogleLoginMutation } from 'api/authApi';
+import { useLoginMutation, useGoogleLoginMutation, useVerifyEmailMutation } from 'api/authApi';
 import { loginSchema, type LoginFormData } from 'utils/validation';
 import './Login.scss';
 
 const LoginPage = () => {
   const [login, { isLoading }] = useLoginMutation();
+  const [verifyEmail, { isVerifyingLoading }] = useVerifyEmailMutation();
   const [googleLogin, { isLoading: isGoogleLoading }] = useGoogleLoginMutation();
+
+  const params = new URLSearchParams(window.location.search);
+  const token = params.get('token');
+  const toastShown = useRef(false);
+
+  useEffect(() => {
+    if (token && !toastShown.current) {
+      toastShown.current = true;
+      const verify = async () => {
+        try {
+          await verifyEmail({ api_token: token }).unwrap().then(data => {
+            if (data.success) {
+              toast.success(data.message)
+            } else if (data.success) {
+              toast.error(data.message)
+            } else toast.error("Email verification failed with Network Error")
+          })
+        } catch (err) {
+          console.error("Email verification failed:", err);
+        }
+      };
+
+      verify();
+    }
+  }, []);
 
   const onSubmit = async (data: LoginFormData) => {
     try {

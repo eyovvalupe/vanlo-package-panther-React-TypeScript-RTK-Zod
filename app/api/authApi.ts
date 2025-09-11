@@ -28,14 +28,9 @@ export interface SignupRequest {
 
 export interface SignupResponse {
   success: boolean;
-  message?: string;
+  message: string;
   errors?: {
     [key: string]: string[];
-  };
-  data: {
-    api_token?: string;
-    isOnboarded?: boolean;
-    user?: object;
   };
 }
 
@@ -111,6 +106,15 @@ export interface GoogleLoginResponse {
   errors?: string[];
 }
 
+export interface VerifyEmailRequest {
+  api_token: string
+}
+
+export interface VerifyEmailResponse {
+  success: boolean;
+  message: string;
+}
+
 export const authApi = createApi({
   reducerPath: 'authApi',
   baseQuery,
@@ -121,6 +125,10 @@ export const authApi = createApi({
       query: (credentials) => ({
         url: '/users/sign_in',
         method: 'POST',
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
         body: {
           user: {
             email: credentials.email,
@@ -192,6 +200,18 @@ export const authApi = createApi({
       invalidatesTags: ['User'],
     }),
 
+    //Verify Email registerd
+    verifyEmail: builder.mutation<VerifyEmailResponse, VerifyEmailRequest>({
+      query: (data) => ({
+        url: '/users/verify_email',
+        method: 'PUT',
+        body: {
+          api_token: data.api_token
+        }
+      }),
+      invalidatesTags: ['User'],
+    }),
+
     // Logout endpoint (if needed)
     logout: builder.mutation<{ success: boolean }, void>({
       query: () => ({
@@ -216,6 +236,7 @@ export const {
   useForgotPasswordMutation,
   useResetPasswordMutation,
   useGoogleLoginMutation,
+  useVerifyEmailMutation,
   useLogoutMutation,
   useGetCurrentUserQuery,
 } = authApi;

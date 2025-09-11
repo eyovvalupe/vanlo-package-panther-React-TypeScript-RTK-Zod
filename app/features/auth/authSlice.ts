@@ -7,6 +7,7 @@ const ISONBOARDED = 'ISONBOARDED';
 interface InitialState {
   token: string | null;
   isOnboarded: boolean;
+  messages: {[key: string]: string};
 }
 
 const initialState: InitialState = {
@@ -15,6 +16,7 @@ const initialState: InitialState = {
     typeof window !== 'undefined' && localStorage.getItem(ISONBOARDED) !== null
       ? JSON.parse(localStorage.getItem(ISONBOARDED)!)
       : false,
+  messages: {},
 };
 
 const authSlice = createSlice({
@@ -34,14 +36,7 @@ const authSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder.addMatcher(authApi.endpoints.signup.matchFulfilled, (state, { payload }) => {
-      // Directly update the state instead of dispatching
-      state.token = payload.data.api_token ?? null; // fallback to null if undefined
-      state.isOnboarded = payload.data.isOnboarded ?? false; // fallback to false if undefined
-
-      if (typeof window !== 'undefined' && state.token !== null) {
-        localStorage.setItem(TOKEN_KEY, state.token);
-        localStorage.setItem(ISONBOARDED, JSON.stringify(state.isOnboarded));
-      }
+      state.messages['register'] = payload.message 
     });
 
     builder.addMatcher(authApi.endpoints.login.matchFulfilled, (state, { payload }) => {
