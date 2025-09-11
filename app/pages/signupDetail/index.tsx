@@ -28,7 +28,7 @@ const SignupDetailPage = () => {
     city: '',
     state: '',
     zipcode: '',
-    useReturnAddress: false, // checkbox default false
+    useReturnAddress: true, // checkbox default false
     phoneNumber: '', // default empty string for PhoneNumberInput
   };
 
@@ -89,7 +89,7 @@ const SignupDetailPage = () => {
           </Flex>
 
           <FormItem name="useReturnAddress">
-            <Checkbox label="Use this address as the return address" className="checkbox" />
+            <Checkbox label="Save this for my From Shipping Address" className="checkbox"/>
           </FormItem>
 
           <FormItem name="phoneNumber" label="Phone Number" required>
