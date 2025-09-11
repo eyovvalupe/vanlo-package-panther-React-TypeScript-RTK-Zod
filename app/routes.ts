@@ -3,19 +3,19 @@ import { type RouteConfig, route, index, prefix, layout } from '@react-router/de
 export default [
   // Auth routes with auth layout
   layout('./layout/auth/index.tsx', [
-    layout('./Router/authRouter/index.tsx', [
+    layout('./routers/authRouter/index.tsx', [
       route('login', './pages/login/index.tsx'),
       route('signup', './pages/signup/index.tsx'),
       route('forgot-password', './pages/forgotPassword/index.tsx'),
       route('reset-link', './pages/resetLink/index.tsx'),
       route('users/password/edit', './pages/resetPassword/index.tsx'),
     ]),
-    layout('./Router/onboardingRouter/index.tsx', [route('signup-detail', './pages/signupDetail/index.tsx')]),
+    layout('./routers/onboardingRouter/index.tsx', [route('signup-detail', './pages/signupDetail/index.tsx')]),
   ]),
 
   // Protected routes with ProtectedLayout
   layout('./layout/main/index.tsx', [
-    layout('./Router/protectedRouter/index.tsx', [
+    layout('./routers/protectedRouter/index.tsx', [
       index('./pages/index/index.tsx'),
       ...prefix('shipments', [
         index('./pages/shipments/index.tsx'),
