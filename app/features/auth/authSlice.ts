@@ -42,7 +42,7 @@ const authSlice = createSlice({
     builder.addMatcher(authApi.endpoints.login.matchFulfilled, (state, { payload }) => {
       // Directly update the state instead of dispatching
       state.token = payload.data.api_token ?? null; // fallback to null if undefined
-      state.isOnboarded = payload.data.isOnboarded ?? false; // fallback to false if undefined
+      state.isOnboarded = payload.data.is_onboard ?? false; // fallback to false if undefined
 
       if (typeof window !== 'undefined' && state.token !== null) {
         localStorage.setItem(TOKEN_KEY, state.token);
@@ -53,7 +53,7 @@ const authSlice = createSlice({
     builder.addMatcher(authApi.endpoints.googleLogin.matchFulfilled, (state, { payload }) => {
       // Directly update the state instead of dispatching
       state.token = payload.data.api_token ?? null; // fallback to null if undefined
-      state.isOnboarded = payload.data.isOnboarded ?? false; // fallback to false if undefined
+      state.isOnboarded = payload.data.is_onboard ?? false; // fallback to false if undefined
 
       if (typeof window !== 'undefined' && state.token !== null) {
         localStorage.setItem(TOKEN_KEY, state.token);
@@ -64,7 +64,7 @@ const authSlice = createSlice({
     builder.addMatcher(authApi.endpoints.onboarding.matchFulfilled, (state, { payload }) => {
       // Directly update the state instead of dispatching
       state.token = payload.data.api_token ?? null; // fallback to null if undefined
-      state.isOnboarded = payload.data.isOnboarded ?? false; // fallback to false if undefined
+      state.isOnboarded = payload.data.is_onboard ?? false; // fallback to false if undefined
 
       if (typeof window !== 'undefined' && state.token !== null) {
         localStorage.setItem(TOKEN_KEY, state.token);

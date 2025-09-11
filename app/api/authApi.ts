@@ -12,7 +12,7 @@ export interface LoginResponse {
   token?: string;
   data: {
     api_token?: string;
-    isOnboarded?: boolean;
+    is_onboard?: boolean;
     user?: object;
   };
   message?: string;
@@ -49,7 +49,7 @@ export interface OnboardingResponse {
   location?: string;
   data: {
     api_token?: string;
-    isOnboarded?: boolean;
+    is_onboard?: boolean;
     user?: object;
   };
   message?: string;
@@ -101,7 +101,7 @@ export interface GoogleLoginResponse {
       email: string;
       name?: string;
     };
-    isOnboarded: boolean;
+    is_onboard: boolean;
   };
   errors?: string[];
 }
