@@ -7,7 +7,7 @@ const ISONBOARDED = 'ISONBOARDED';
 interface InitialState {
   token: string | null;
   isOnboarded: boolean;
-  messages: {[key: string]: string};
+  messages: { [key: string]: string };
 }
 
 const initialState: InitialState = {
@@ -36,7 +36,7 @@ const authSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder.addMatcher(authApi.endpoints.signup.matchFulfilled, (state, { payload }) => {
-      state.messages['register'] = payload.message 
+      state.messages['register'] = payload.message;
     });
 
     builder.addMatcher(authApi.endpoints.login.matchFulfilled, (state, { payload }) => {

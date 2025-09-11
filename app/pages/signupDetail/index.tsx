@@ -89,7 +89,7 @@ const SignupDetailPage = () => {
           </Flex>
 
           <FormItem name="useReturnAddress">
-            <Checkbox label="Save this for my From Shipping Address" className="checkbox"/>
+            <Checkbox label="Save this for my From Shipping Address" className="checkbox" />
           </FormItem>
 
           <FormItem name="phoneNumber" label="Phone Number" required>

@@ -27,8 +27,8 @@ const SignupPage = () => {
         password: data.password,
         name: data.fullName,
         accept_terms_and_conditions: data.acceptTerms,
-      }).unwrap()
-      toast.success(result.message)
+      }).unwrap();
+      toast.success(result.message);
     } catch {
       // Errors are automatically handled by baseQuery
     }

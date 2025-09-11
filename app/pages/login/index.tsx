@@ -21,15 +21,17 @@ const LoginPage = () => {
       toastShown.current = true;
       const verify = async () => {
         try {
-          await verifyEmail({ api_token: token }).unwrap().then(data => {
-            if (data.success) {
-              toast.success(data.message)
-            } else if (data.success) {
-              toast.error(data.message)
-            } else toast.error("Email verification failed with Network Error")
-          })
+          await verifyEmail({ api_token: token })
+            .unwrap()
+            .then((data) => {
+              if (data.success) {
+                toast.success(data.message);
+              } else if (data.success) {
+                toast.error(data.message);
+              } else toast.error('Email verification failed with Network Error');
+            });
         } catch (err) {
-          console.error("Email verification failed:", err);
+          console.error('Email verification failed:', err);
         }
       };
 
