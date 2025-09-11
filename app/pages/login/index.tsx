@@ -9,7 +9,7 @@ import './Login.scss';
 
 const LoginPage = () => {
   const [login, { isLoading }] = useLoginMutation();
-  const [verifyEmail, { isVerifyingLoading }] = useVerifyEmailMutation();
+  const [verifyEmail] = useVerifyEmailMutation();
   const [googleLogin, { isLoading: isGoogleLoading }] = useGoogleLoginMutation();
 
   const params = new URLSearchParams(window.location.search);
@@ -26,7 +26,7 @@ const LoginPage = () => {
             .then((data) => {
               if (data.success) {
                 toast.success(data.message);
-              } else if (data.success) {
+              } else if (!data.success) {
                 toast.error(data.message);
               } else toast.error('Email verification failed with Network Error');
             });
@@ -37,7 +37,7 @@ const LoginPage = () => {
 
       verify();
     }
-  }, []);
+  }, [token, verifyEmail]);
 
   const onSubmit = async (data: LoginFormData) => {
     try {
