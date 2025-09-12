@@ -63,6 +63,13 @@ export const baseQuery: typeof rawBaseQuery = async (args, api, extraOptions) =>
 
     // Return the result as-is, the toast has already shown the error
     // Components can check result.success === false to handle the error
+
+    return {
+      error: {
+        status: 400,
+        data
+      }
+    }
   }
 
   if (result.error) {
