@@ -107,7 +107,7 @@ export interface GoogleLoginResponse {
 }
 
 export interface VerifyEmailRequest {
-  api_token: string;
+  confirmation_token: string;
 }
 
 export interface VerifyEmailResponse {
@@ -206,7 +206,7 @@ export const authApi = createApi({
         url: '/users/verify_email',
         method: 'PUT',
         body: {
-          api_token: data.api_token,
+          confirmation_token: data.confirmation_token,
         },
       }),
       invalidatesTags: ['User'],

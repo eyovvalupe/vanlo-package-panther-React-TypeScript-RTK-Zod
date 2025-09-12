@@ -21,7 +21,7 @@ const LoginPage = () => {
       toastShown.current = true;
       const verify = async () => {
         try {
-          await verifyEmail({ api_token: token })
+          await verifyEmail({ confirmation_token: token })
             .unwrap()
             .then((data) => {
               if (data.success) {
