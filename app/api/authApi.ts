@@ -203,8 +203,8 @@ export const authApi = createApi({
     //Verify Email registerd
     verifyEmail: builder.mutation<VerifyEmailResponse, VerifyEmailRequest>({
       query: (data) => ({
-        url: '/users/verify_email',
-        method: 'PUT',
+        url: '/users/confirmation',
+        method: 'POST',
         body: {
           confirmation_token: data.confirmation_token,
         },

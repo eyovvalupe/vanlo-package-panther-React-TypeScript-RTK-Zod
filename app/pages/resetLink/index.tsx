@@ -49,7 +49,7 @@ const ResetLinkPage = () => {
 
       <div className="reset-link-footer">
         <div className="reset-link-detail">
-          This link will be expired in <strong>1 hour</strong>
+          This link will be expired in <strong>6 hours</strong>
         </div>
         <div className="reset-link-detail">
           Email not received?{' '}
