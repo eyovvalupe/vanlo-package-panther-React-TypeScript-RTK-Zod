@@ -67,9 +67,9 @@ export const baseQuery: typeof rawBaseQuery = async (args, api, extraOptions) =>
     return {
       error: {
         status: 400,
-        data
-      }
-    }
+        data,
+      },
+    };
   }
 
   if (result.error) {
