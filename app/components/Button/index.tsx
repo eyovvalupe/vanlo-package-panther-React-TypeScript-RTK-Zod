@@ -17,7 +17,7 @@ export default function Button({ children, white, red, plain, submit, loading, .
     <button
       {...props}
       className={clsx(props.className, white && 'white', red && 'red', plain && 'plain', loading && 'loading')}
-      type={submit ? 'submit' : undefined}
+      type={props.type || (submit ? 'submit' : 'button')}
       disabled={props.disabled || loading}
     >
       {loading && <LoadingSpinner size={16} className="button-spinner" />}

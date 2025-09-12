@@ -34,7 +34,8 @@
       "api/*": ["app/api/*"],
       "utils/*": ["app/utils/*"],
       "store": ["app/store"],
-      "assets/*": ["app/assets/*"]
+      "assets/*": ["app/assets/*"],
+      "features/*": ["app/features/*"]
     }
   },
   "include": ["app"]

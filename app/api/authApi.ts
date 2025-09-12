@@ -10,10 +10,10 @@ export interface LoginRequest {
 export interface LoginResponse {
   success: boolean;
   token?: string;
-  user?: {
-    id: number;
-    email: string;
-    name?: string;
+  data: {
+    api_token?: string;
+    is_onboard?: boolean;
+    user?: object;
   };
   message?: string;
   errors?: string[];
@@ -22,19 +22,40 @@ export interface LoginResponse {
 export interface SignupRequest {
   email: string;
   password: string;
-  full_name: string;
+  name: string;
+  accept_terms_and_conditions: boolean;
 }
 
 export interface SignupResponse {
   success: boolean;
-  token?: string;
-  user?: {
-    id: number;
-    email: string;
-    name?: string;
+  message: string;
+  errors?: {
+    [key: string]: string[];
+  };
+}
+
+export interface OnboardingRequest {
+  phone?: string;
+  address?: string;
+  address_2?: string;
+  city?: string;
+  state?: string;
+  zipcode?: string;
+  use_as_return_address?: boolean;
+}
+
+export interface OnboardingResponse {
+  success: boolean;
+  location?: string;
+  data: {
+    api_token?: string;
+    is_onboard?: boolean;
+    user?: object;
   };
   message?: string;
-  errors?: string[];
+  errors?: {
+    [key: string]: string[];
+  };
 }
 
 export interface ForgotPasswordRequest {
@@ -48,7 +69,7 @@ export interface ForgotPasswordResponse {
 }
 
 export interface ResetPasswordRequest {
-  email: string;
+  password_confirmation: string;
   password: string;
   token?: string; // Reset token from email link
 }
@@ -57,6 +78,41 @@ export interface ResetPasswordResponse {
   success: boolean;
   message?: string;
   errors?: string[];
+}
+
+export interface GoogleLoginRequest {
+  credential: string; // Google access token
+  userInfo?: {
+    id: string;
+    email: string;
+    name: string;
+    picture?: string;
+  };
+}
+
+export interface GoogleLoginResponse {
+  success: boolean;
+  location?: string;
+  message?: string;
+  data: {
+    api_token: string;
+    user?: {
+      id: number;
+      email: string;
+      name?: string;
+    };
+    is_onboard: boolean;
+  };
+  errors?: string[];
+}
+
+export interface VerifyEmailRequest {
+  confirmation_token: string;
+}
+
+export interface VerifyEmailResponse {
+  success: boolean;
+  message: string;
 }
 
 export const authApi = createApi({
@@ -69,6 +125,10 @@ export const authApi = createApi({
       query: (credentials) => ({
         url: '/users/sign_in',
         method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
         body: {
           user: {
             email: credentials.email,
@@ -82,15 +142,19 @@ export const authApi = createApi({
     // Signup endpoint
     signup: builder.mutation<SignupResponse, SignupRequest>({
       query: (userData) => ({
-        url: '/users',
+        url: '/users/sign_up',
         method: 'POST',
-        body: {
-          user: {
-            email: userData.email,
-            password: userData.password,
-            full_name: userData.full_name,
-          },
-        },
+        body: userData,
+      }),
+      invalidatesTags: ['User'],
+    }),
+
+    // Onboarding endpoint
+    onboarding: builder.mutation<OnboardingResponse, OnboardingRequest>({
+      query: (data) => ({
+        url: '/users/onboarding',
+        method: 'POST',
+        body: data,
       }),
       invalidatesTags: ['User'],
     }),
@@ -115,12 +179,37 @@ export const authApi = createApi({
         method: 'PUT',
         body: {
           user: {
-            email: data.email,
+            password_confirmation: data.password_confirmation,
             password: data.password,
             reset_password_token: data.token,
           },
         },
       }),
+    }),
+
+    // Google login endpoint
+    googleLogin: builder.mutation<GoogleLoginResponse, GoogleLoginRequest>({
+      query: (data) => ({
+        url: '/users/google_sign_in',
+        method: 'POST',
+        body: {
+          credential: data.credential,
+          user_info: data.userInfo,
+        },
+      }),
+      invalidatesTags: ['User'],
+    }),
+
+    //Verify Email registerd
+    verifyEmail: builder.mutation<VerifyEmailResponse, VerifyEmailRequest>({
+      query: (data) => ({
+        url: '/users/confirmation',
+        method: 'POST',
+        body: {
+          confirmation_token: data.confirmation_token,
+        },
+      }),
+      invalidatesTags: ['User'],
     }),
 
     // Logout endpoint (if needed)
@@ -133,7 +222,7 @@ export const authApi = createApi({
     }),
 
     // Get current user (if needed)
-    getCurrentUser: builder.query<{ user: LoginResponse['user'] }, void>({
+    getCurrentUser: builder.query<{ user: LoginResponse['data']['user'] }, void>({
       query: () => '/users/me',
       providesTags: ['User'],
     }),
@@ -143,8 +232,11 @@ export const authApi = createApi({
 export const {
   useLoginMutation,
   useSignupMutation,
+  useOnboardingMutation,
   useForgotPasswordMutation,
   useResetPasswordMutation,
+  useGoogleLoginMutation,
+  useVerifyEmailMutation,
   useLogoutMutation,
   useGetCurrentUserQuery,
 } = authApi;

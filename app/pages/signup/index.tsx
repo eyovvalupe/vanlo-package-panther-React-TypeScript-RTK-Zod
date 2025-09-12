@@ -1,10 +1,9 @@
 import { z } from 'zod';
-import { useNavigate } from 'react-router';
 import toast from 'react-hot-toast';
 import { Input, Button, FormItem, Checkbox } from 'components';
 import Form from 'components/Form';
 import GoogleButton from 'components/GoogleButton';
-import { useSignupMutation } from 'api/authApi';
+import { useSignupMutation, useGoogleLoginMutation } from 'api/authApi';
 import { signupSchema } from 'utils/validation';
 import './Signup.scss';
 
@@ -18,38 +17,56 @@ const signupFormSchema = signupSchema.extend({
 type SignupFormWithTerms = z.infer<typeof signupFormSchema>;
 
 const SignupPage = () => {
-  const navigate = useNavigate();
   const [signup, { isLoading }] = useSignupMutation();
+  const [googleLogin, { isLoading: isGoogleLoading }] = useGoogleLoginMutation();
 
   const onSubmit = async (data: SignupFormWithTerms) => {
     try {
       const result = await signup({
         email: data.email,
         password: data.password,
-        full_name: data.fullName,
+        name: data.fullName,
+        accept_terms_and_conditions: data.acceptTerms,
       }).unwrap();
-
-      // Handle success - only if API call succeeds
-      if (result.success !== false) {
-        // Show success message and navigate
-        toast.success('Account created successfully! Please complete your profile.');
-        navigate('/signup-detail');
-      }
+      toast.success(result.message);
     } catch {
       // Errors are automatically handled by baseQuery
     }
   };
 
-  const handleGoogleSignup = () => {
-    console.log('Google signup clicked');
-    // TODO: wire up Google authentication
+  const handleGoogleSuccess = async (tokenResponse: { access_token: string }) => {
+    try {
+      // Get user info from Google using the access token
+      const userInfoResponse = await fetch(
+        `https://www.googleapis.com/oauth2/v2/userinfo?access_token=${tokenResponse.access_token}`
+      );
+      const userInfo = await userInfoResponse.json();
+
+      // Send access token and user info to backend
+      await googleLogin({
+        credential: tokenResponse.access_token,
+        userInfo: userInfo,
+      }).unwrap();
+    } catch {
+      // Errors are automatically handled by baseQuery
+    }
+  };
+
+  const handleGoogleError = () => {
+    console.error('Google signup error - check if Client ID is valid');
+    toast.error('Google signup failed. Please try again.');
   };
 
   return (
     <div className="signup-card">
       <h2 className="signup-title">Sign Up</h2>
 
-      <GoogleButton className="signup-google" onClick={handleGoogleSignup} />
+      <GoogleButton
+        className="signup-google"
+        onSuccess={handleGoogleSuccess}
+        onError={handleGoogleError}
+        loading={isGoogleLoading}
+      />
 
       <div className="signup-divider">
         <span>or</span>

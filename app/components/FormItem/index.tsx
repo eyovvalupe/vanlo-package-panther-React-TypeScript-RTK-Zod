@@ -51,9 +51,13 @@ const FormItem = <T extends FieldValues = FieldValues>({
       // Handle both regular components and forwardRef components
       if (child.type && (typeof child.type === 'function' || typeof child.type === 'object')) {
         const registrationProps = formMethods.register(name);
+        const currentValue = formMethods.watch(name);
+
         return cloneElement(child, {
           ...(child.props || {}), // Child props first
           ...registrationProps, // Form registration overrides
+          checked: currentValue, // For checkbox components
+          value: currentValue, // For other input components
           error,
           id: htmlFor || name,
         } as Record<string, unknown>);

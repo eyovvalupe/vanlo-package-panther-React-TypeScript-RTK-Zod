@@ -17,7 +17,7 @@ const ForgotPasswordPage = () => {
         email: data.email,
       }).unwrap();
 
-      if (result.success !== false) {
+      if (result.success === true) {
         navigate(`/reset-link?email=${encodeURIComponent(data.email)}`);
       }
     } catch {
