@@ -24,5 +24,8 @@ export default [
       // route("new", "./pages/rates/new.tsx"),
       // route(":id", "./pages/rates/edit.tsx"),
     ]),
+    ...prefix('settings', [
+      index('./pages/settings/index.tsx'),
+    ])
   ]),
 ] satisfies RouteConfig;

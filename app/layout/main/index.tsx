@@ -71,14 +71,19 @@ const MainLayout = () => {
                     </div>
                   </div>
                 </div>
-                <div className="m-nav-sidebar-sidebar-navigation-items">
+                <NavLink
+                  className={({ isActive }) =>
+                    isActive ? 'sidebar-navigation-items' : 'm-nav-sidebar-sidebar-navigation-items'
+                  }
+                  to="/settings"
+                >
                   <div className="list-left-item">
                     <div className="left-content">
                       <img className="icon" alt="" src={settings} />
                       <div className="title">Settings</div>
                     </div>
                   </div>
-                </div>
+                </NavLink>
                 <div className="m-nav-sidebar-sidebar-navigation-items">
                   <div className="list-left-item">
                     <div className="left-content">
