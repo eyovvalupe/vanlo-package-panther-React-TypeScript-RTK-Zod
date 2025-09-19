@@ -8,61 +8,61 @@ import PackageIcon from 'assets/icons/PackageIcon.svg';
 import AddressIcon from 'assets/icons/AddressIcon.svg';
 import EmailIcon from 'assets/icons/EmailIcon.svg';
 import NotificationIcon from 'assets/icons/NotificationIcon.svg';
-import Avatar from 'components/Avatar'
+import Avatar from 'components/Avatar';
 import { useNavigate } from 'react-router';
 import './Settings.scss';
 
 const Settings = () => {
   const navigate = useNavigate();
-  
+
   const settingsItems = [
     {
       icon: <img src={PersonIcon} alt="" />,
       title: 'Account Settings',
       description: 'Update your login, password, 2FA',
-      onClick: () => navigate('/settings/account')
+      onClick: () => navigate('/settings/account'),
     },
     {
       icon: <img src={SettingsIcon} alt="" />,
       title: 'General Settings',
       description: 'Adjust label settings and export file formats',
-      onClick: () => navigate('/settings/general')
+      onClick: () => navigate('/settings/general'),
     },
     {
       icon: <img src={IntegrationIcon} alt="" />,
       title: 'Integrations',
       description: 'Connect ecommerce platforms and synchronize orders',
-      onClick: () => console.log('Integrations clicked')
+      onClick: () => console.log('Integrations clicked'),
     },
     {
-      icon: <img src={PaymentIcon} alt='' />,
+      icon: <img src={PaymentIcon} alt="" />,
       title: 'Payment Method',
-      description: 'Choose how you\'ll pay for the postage',
-      onClick: () => console.log('Payment Method clicked')
+      description: "Choose how you'll pay for the postage",
+      onClick: () => console.log('Payment Method clicked'),
     },
     {
-      icon: <img src={PackageIcon} alt='' />,
+      icon: <img src={PackageIcon} alt="" />,
       title: 'Saved Packages',
       description: 'Create and modify your most commonly shipped packages',
-      onClick: () => console.log('Saved Packages clicked')
+      onClick: () => console.log('Saved Packages clicked'),
     },
     {
-      icon: <img src={AddressIcon} alt='' />,
+      icon: <img src={AddressIcon} alt="" />,
       title: 'Ship From Addresses',
       description: 'Set your physical and return addresses',
-      onClick: () => console.log('Saved Packages clicked')
+      onClick: () => console.log('Saved Packages clicked'),
     },
     {
-      icon: <img src={EmailIcon} alt='' />,
+      icon: <img src={EmailIcon} alt="" />,
       title: 'Email Settings',
       description: 'Create shipment notification emails to send to your recipients',
-      onClick: () => console.log('Saved Packages clicked')
+      onClick: () => console.log('Saved Packages clicked'),
     },
     {
-      icon: <img src={NotificationIcon} alt='' />,
+      icon: <img src={NotificationIcon} alt="" />,
       title: 'Notifications',
       description: 'Choose which emails you want to receive from Package Panther',
-      onClick: () => console.log('Saved Packages clicked')
+      onClick: () => console.log('Saved Packages clicked'),
     },
   ];
 
@@ -78,14 +78,8 @@ const Settings = () => {
       <Paper className="settings-container">
         <List className="settings-list">
           {settingsItems.map((item, index) => (
-            <ListItem 
-              key={index}
-              className="settings-item"
-              onClick={item.onClick}
-            >
-              <ListItemIcon className="settings-icon">
-                {item.icon}
-              </ListItemIcon>
+            <ListItem key={index} className="settings-item" onClick={item.onClick}>
+              <ListItemIcon className="settings-icon">{item.icon}</ListItemIcon>
               <ListItemText
                 primary={
                   <Typography variant="h6" className="settings-item-title">

@@ -9,7 +9,7 @@ import {
   IconButton,
   Box,
   Typography,
-  Alert
+  Alert,
 } from '@mui/material';
 import { Close } from '@mui/icons-material';
 import './ChangePasswordModal.scss';
@@ -29,7 +29,7 @@ const ChangePasswordModal = ({ open, onClose, onSubmit }: ChangePasswordModalPro
       setError('Please enter your current password');
       return;
     }
-    
+
     onSubmit(currentPassword);
     setCurrentPassword('');
     setError('');
@@ -42,13 +42,7 @@ const ChangePasswordModal = ({ open, onClose, onSubmit }: ChangePasswordModalPro
   };
 
   return (
-    <Dialog 
-      open={open} 
-      onClose={handleClose}
-      className="change-password-modal"
-      maxWidth="sm"
-      fullWidth
-    >
+    <Dialog open={open} onClose={handleClose} className="change-password-modal" maxWidth="sm" fullWidth>
       <DialogTitle className="modal-header">
         <Typography variant="h6" className="modal-title">
           Update Email
@@ -65,7 +59,7 @@ const ChangePasswordModal = ({ open, onClose, onSubmit }: ChangePasswordModalPro
               To save this change, enter your password
             </Typography>
           </Box>
-          
+
           <Box className="input-label-2">
             <Typography variant="body2" className="label-text-2">
               Current Password
@@ -81,7 +75,7 @@ const ChangePasswordModal = ({ open, onClose, onSubmit }: ChangePasswordModalPro
             className="password-input"
             error={!!error}
           />
-          
+
           {error && (
             <Alert severity="error" className="error-alert">
               {error}
@@ -91,18 +85,10 @@ const ChangePasswordModal = ({ open, onClose, onSubmit }: ChangePasswordModalPro
       </DialogContent>
 
       <DialogActions className="modal-actions">
-        <Button 
-          onClick={handleClose}
-          variant="text"
-          className="cancel-button"
-        >
+        <Button onClick={handleClose} variant="text" className="cancel-button">
           Cancel
         </Button>
-        <Button 
-          onClick={handleSubmit}
-          variant="contained"
-          className="submit-button"
-        >
+        <Button onClick={handleSubmit} variant="contained" className="submit-button">
           Update
         </Button>
       </DialogActions>

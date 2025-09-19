@@ -6,19 +6,17 @@ import {
   TextField,
   Button,
   Switch,
-  FormControlLabel,
   Select,
   MenuItem,
   FormControl,
-  InputLabel,
   Chip,
-  IconButton
+  IconButton,
 } from '@mui/material';
-import { ArrowBack, Info } from '@mui/icons-material';
+import { ArrowBack } from '@mui/icons-material';
 import { useNavigate } from 'react-router';
 import ChangePasswordModal from 'components/ChangePasswordModal';
 import Avatar from 'components/Avatar';
-import ImportantIcon from 'assets/icons/ImportantIcon.svg'
+import ImportantIcon from 'assets/icons/ImportantIcon.svg';
 import './Account.scss';
 
 const AccountSettings = () => {
@@ -29,21 +27,21 @@ const AccountSettings = () => {
     email: 'bill.sanders@example.com',
     firstName: 'Bill',
     lastName: 'Sanders',
-    timezone: 'Eastern Time - New York'
+    timezone: 'Eastern Time - New York',
   });
 
   const [securitySettings, setSecuritySettings] = useState({
     emailVerification: true,
     authenticationApp: false,
-    newLoginVerification: true
+    newLoginVerification: true,
   });
 
   const handleInputChange = (field: string, value: string) => {
-    setFormData(prev => ({ ...prev, [field]: value }));
+    setFormData((prev) => ({ ...prev, [field]: value }));
   };
 
   const handleSecurityChange = (field: string, value: boolean) => {
-    setSecuritySettings(prev => ({ ...prev, [field]: value }));
+    setSecuritySettings((prev) => ({ ...prev, [field]: value }));
   };
 
   const handleSaveChanges = () => {
@@ -113,12 +111,7 @@ const AccountSettings = () => {
                   <Typography variant="body1" className="email-value">
                     {formData.email}
                   </Typography>
-                  <Button
-                    variant="contained"
-                    size="small"
-                    onClick={handleEditEmail}
-                    className="edit-email-button"
-                  >
+                  <Button variant="contained" size="small" onClick={handleEditEmail} className="edit-email-button">
                     ✏️
                   </Button>
                 </Box>
@@ -135,20 +128,10 @@ const AccountSettings = () => {
                   className="email-input"
                 />
                 <Box className="email-actions">
-                  <Button
-                    variant="outlined"
-                    size="small"
-                    onClick={handleCancelEmailEdit}
-                    className="cancel-button"
-                  >
+                  <Button variant="outlined" size="small" onClick={handleCancelEmailEdit} className="cancel-button">
                     Cancel
                   </Button>
-                  <Button
-                    variant="contained"
-                    size="small"
-                    onClick={handleSaveEmail}
-                    className="save-email-button"
-                  >
+                  <Button variant="contained" size="small" onClick={handleSaveEmail} className="save-email-button">
                     Save
                   </Button>
                 </Box>
@@ -166,7 +149,7 @@ const AccountSettings = () => {
                 onChange={(e) => handleInputChange('firstName', e.target.value)}
                 variant="outlined"
                 size="small"
-                className='name-input'
+                className="name-input"
                 fullWidth
               />
             </Box>
@@ -180,7 +163,7 @@ const AccountSettings = () => {
                 onChange={(e) => handleInputChange('lastName', e.target.value)}
                 variant="outlined"
                 size="small"
-                className='name-input'
+                className="name-input"
                 fullWidth
               />
             </Box>
@@ -189,11 +172,8 @@ const AccountSettings = () => {
               <Typography variant="body2" className="field-label">
                 Timezone
               </Typography>
-              <FormControl fullWidth size="small" className='form-input'>
-                <Select
-                  value={formData.timezone}
-                  onChange={(e) => handleInputChange('timezone', e.target.value)}
-                >
+              <FormControl fullWidth size="small" className="form-input">
+                <Select value={formData.timezone} onChange={(e) => handleInputChange('timezone', e.target.value)}>
                   <MenuItem value="Eastern Time - New York">Eastern Time - New York</MenuItem>
                   <MenuItem value="Central Time - Chicago">Central Time - Chicago</MenuItem>
                   <MenuItem value="Mountain Time - Denver">Mountain Time - Denver</MenuItem>
@@ -204,16 +184,11 @@ const AccountSettings = () => {
           </Box>
 
           <Box className="save-button-container">
-            <Button
-              variant="contained"
-              onClick={handleSaveChanges}
-              className="save-button"
-            >
+            <Button variant="contained" onClick={handleSaveChanges} className="save-button">
               Save Changes
             </Button>
           </Box>
         </Paper>
-
 
         {/* Password Section */}
         <Paper className="settings-section">
@@ -223,11 +198,7 @@ const AccountSettings = () => {
           <Typography variant="body2" className="section-description-2">
             Receive an email to reset your password:
           </Typography>
-          <Button
-            variant="outlined"
-            onClick={handleChangePassword}
-            className="change-password-button"
-          >
+          <Button variant="outlined" onClick={handleChangePassword} className="change-password-button">
             Change Password
           </Button>
         </Paper>
@@ -252,7 +223,7 @@ const AccountSettings = () => {
                 <Switch
                   checked={securitySettings.emailVerification}
                   onChange={(e) => handleSecurityChange('emailVerification', e.target.checked)}
-                  className='security-switch'
+                  className="security-switch"
                 />
                 <Typography variant="body1" className="option-title">
                   Email Verification
@@ -268,7 +239,7 @@ const AccountSettings = () => {
                 <Switch
                   checked={securitySettings.authenticationApp}
                   onChange={(e) => handleSecurityChange('authenticationApp', e.target.checked)}
-                  className='security-switch'
+                  className="security-switch"
                 />
                 <Typography variant="body1" className="option-title">
                   Authentication App
@@ -284,7 +255,7 @@ const AccountSettings = () => {
                 <Switch
                   checked={securitySettings.newLoginVerification}
                   onChange={(e) => handleSecurityChange('newLoginVerification', e.target.checked)}
-                  className='security-switch'
+                  className="security-switch"
                 />
                 <Typography variant="body1" className="option-title">
                   New Login Verification
@@ -311,4 +282,3 @@ const AccountSettings = () => {
 };
 
 export default AccountSettings;
-

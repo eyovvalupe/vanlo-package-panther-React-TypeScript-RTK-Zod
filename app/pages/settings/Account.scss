@@ -66,7 +66,7 @@
       }
 
       .section-description-2 {
-        color: var(--text_color-text-secondary-dark-grey, #6D717F);
+        color: var(--text_color-text-secondary-dark-grey, #6d717f);
         font-family: Inter;
         font-size: 14px;
         font-style: normal;
@@ -92,8 +92,8 @@
             gap: 12px;
             align-self: stretch;
             border-radius: var(--spacing_system-radius-sm, 12px);
-            border: 1.5px solid var(--Grey-200, #E5E7EA);
-            background: var(--Grey-50, #F9FAFB);
+            border: 1.5px solid var(--Grey-200, #e5e7ea);
+            background: var(--Grey-50, #f9fafb);
           }
 
           input {
@@ -109,8 +109,8 @@
             gap: 12px;
             align-self: stretch;
             border-radius: var(--spacing_system-radius-sm, 12px);
-            border: 1.5px solid var(--Grey-200, #E5E7EA);
-            background: var(--Grey-50, #F9FAFB);
+            border: 1.5px solid var(--Grey-200, #e5e7ea);
+            background: var(--Grey-50, #f9fafb);
 
             div {
               padding: 0;
@@ -128,7 +128,7 @@
           line-height: 24px;
 
           span {
-            color: red
+            color: red;
           }
         }
 
@@ -143,9 +143,10 @@
             align-items: center;
             gap: 12px;
             align-self: stretch;
-            border-radius: var(--spacing_system-radius-sm, 12px) var(--spacing-0, 0) var(--spacing-0, 0) var(--spacing_system-radius-sm, 12px);
-            border: 1.5px solid var(--Grey-200, #E5E7EA);
-            background: var(--Grey-50, #F9FAFB);
+            border-radius: var(--spacing_system-radius-sm, 12px) var(--spacing-0, 0) var(--spacing-0, 0)
+              var(--spacing_system-radius-sm, 12px);
+            border: 1.5px solid var(--Grey-200, #e5e7ea);
+            background: var(--Grey-50, #f9fafb);
             color: var(--text_color-text-primary-black, #131927);
             font-family: Inter;
             font-size: 16px;
@@ -162,8 +163,9 @@
             padding: 12px;
             justify-content: center;
             align-items: center;
-            border-radius: var(--spacing-0, 0) var(--spacing_system-radius-sm, 12px) var(--spacing_system-radius-sm, 12px) var(--spacing-0, 0);
-            background: var(--button_color-Primery, #007DFE);
+            border-radius: var(--spacing-0, 0) var(--spacing_system-radius-sm, 12px)
+              var(--spacing_system-radius-sm, 12px) var(--spacing-0, 0);
+            background: var(--button_color-Primery, #007dfe);
 
             &:hover {
               background-color: #1d4ed8;
@@ -172,7 +174,7 @@
         }
 
         .verified-chip {
-          color: var(--text_color-text-success, #43B75D);
+          color: var(--text_color-text-success, #43b75d);
           font-family: Inter;
           font-size: 14px;
           font-style: normal;
@@ -195,8 +197,8 @@
 
             .MuiInputBase-root {
               border-radius: var(--spacing_system-radius-sm, 12px);
-              border: 1.5px solid var(--Grey-200, #E5E7EA);
-              background: var(--Grey-50, #F9FAFB);
+              border: 1.5px solid var(--Grey-200, #e5e7ea);
+              background: var(--Grey-50, #f9fafb);
             }
 
             .MuiOutlinedInput-root {
@@ -236,7 +238,7 @@
               justify-content: center;
               align-items: center;
               border-radius: var(--spacing_system-radius-sm, 12px);
-              background: var(--button_color-Primery, #007DFE);
+              background: var(--button_color-Primery, #007dfe);
 
               &:hover {
                 background-color: #1d4ed8;
@@ -268,8 +270,8 @@
           justify-content: center;
           align-items: center;
           border-radius: var(--spacing_system-radius-sm, 12px);
-          background: var(--button_color-Primery, #007DFE);
-          color: var(--text_color-text-primary-white, #FFF);
+          background: var(--button_color-Primery, #007dfe);
+          color: var(--text_color-text-primary-white, #fff);
           text-align: center;
           font-family: Inter;
           font-size: 16px;
@@ -291,9 +293,9 @@
         justify-content: center;
         align-items: center;
         border-radius: var(--spacing_system-radius-sm, 12px);
-        border: 1.5px solid var(--button_color-Primery, #007DFE);
-        background: var(--surface_color-white, #FFF);
-        color: var(--button_color-Primery, #007DFE);
+        border: 1.5px solid var(--button_color-Primery, #007dfe);
+        background: var(--surface_color-white, #fff);
+        color: var(--button_color-Primery, #007dfe);
         text-align: center;
         font-family: Inter;
         font-size: 15px;
@@ -312,7 +314,7 @@
         margin-bottom: 24px;
 
         .learn-more-link {
-          color: var(--icon_color-primary, #007DFE);
+          color: var(--icon_color-primary, #007dfe);
           font-family: Inter;
           font-size: 16px;
           font-style: normal;
@@ -355,7 +357,7 @@
             }
 
             .option-description {
-              color: var(--text_color-text-secondary-dark-grey, #6D717F);
+              color: var(--text_color-text-secondary-dark-grey, #6d717f);
               font-family: Inter;
               font-size: 14px;
               font-style: normal;
@@ -363,7 +365,6 @@
               line-height: 20px;
               margin-right: 8px;
             }
-
           }
 
           .option-right {
@@ -412,7 +413,7 @@
         color: #fff;
         transform: translateX(22px);
 
-        &+.MuiSwitch-track {
+        & + .MuiSwitch-track {
           background-color: #34c759;
           opacity: 1;
           border: 0;
@@ -432,7 +433,7 @@
         color: #f3f4f6;
       }
 
-      &.Mui-disabled+.MuiSwitch-track {
+      &.Mui-disabled + .MuiSwitch-track {
         opacity: 0.3;
       }
     }
@@ -448,7 +449,7 @@
       transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
 
       &:before {
-        content: "";
+        content: '';
         position: absolute;
         width: 100%;
         height: 100%;

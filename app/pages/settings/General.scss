@@ -64,7 +64,7 @@
         }
 
         .setting-description {
-          color: var(--text_color-text-secondary-dark-grey, #6D717F);
+          color: var(--text_color-text-secondary-dark-grey, #6d717f);
           font-family: Inter;
           font-size: 14px;
           font-style: normal;
@@ -73,11 +73,11 @@
           margin-bottom: 16px;
 
           .warning {
-            color: var(--text_color-text-error, #EE443F);
+            color: var(--text_color-text-error, #ee443f);
           }
 
           .learn-more {
-            color: var(--button_color-Primery, #007DFE);
+            color: var(--button_color-Primery, #007dfe);
             text-decoration-line: underline;
             text-decoration-style: solid;
             text-decoration-skip-ink: none;

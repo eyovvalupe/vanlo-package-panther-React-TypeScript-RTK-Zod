@@ -49,11 +49,10 @@
       flex-direction: column;
       gap: 8px;
 
-
       .settings-item {
         border-radius: 8px;
-        border: 1px solid var(--color-black-black-10, rgba(28, 37, 55, 0.10));
-        background: var(--icon_color-white, #FFF);
+        border: 1px solid var(--color-black-black-10, rgba(28, 37, 55, 0.1));
+        background: var(--icon_color-white, #fff);
         cursor: pointer;
         transition: all 0.2s ease;
         display: flex;
@@ -85,7 +84,7 @@
         }
 
         .settings-item-description {
-          color: var(--text_color-text-secondary-dark-grey, #6D717F);
+          color: var(--text_color-text-secondary-dark-grey, #6d717f);
           font-family: Inter;
           font-size: 14px;
           font-style: normal;
