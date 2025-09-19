@@ -9,15 +9,19 @@ import AddressIcon from 'assets/icons/AddressIcon.svg';
 import EmailIcon from 'assets/icons/EmailIcon.svg';
 import NotificationIcon from 'assets/icons/NotificationIcon.svg';
 import OnlineIcon from 'assets/icons/OnlineIcon.svg';
+import Avatar from 'components/Avatar'
+import { useNavigate } from 'react-router';
 import './Settings.scss';
 
 const Settings = () => {
+  const navigate = useNavigate();
+  
   const settingsItems = [
     {
       icon: <img src={PersonIcon} alt="" />,
       title: 'Account Settings',
       description: 'Update your login, password, 2FA',
-      onClick: () => console.log('Account Settings clicked')
+      onClick: () => navigate('/settings/account')
     },
     {
       icon: <img src={SettingsIcon} alt="" />,
@@ -69,12 +73,7 @@ const Settings = () => {
         <Typography variant="h4" className="settings-title">
           Settings
         </Typography>
-        <Box className="user-avatar">
-          A
-          <Box className="online-icon">
-            <img src={OnlineIcon} alt="" />
-          </Box>
-        </Box>
+        <Avatar isOnline={false} username={'A'} />
       </Box>
 
       <Paper className="settings-container">
