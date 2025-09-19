@@ -27,6 +27,7 @@ export default [
     ...prefix('settings', [
       index('./pages/settings/index.tsx'),
       route('account', './pages/settings/Account.tsx'),
+      route('general', './pages/settings/General.tsx'),
     ])
   ]),
 ] satisfies RouteConfig;

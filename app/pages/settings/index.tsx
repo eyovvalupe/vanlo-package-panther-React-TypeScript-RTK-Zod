@@ -8,7 +8,6 @@ import PackageIcon from 'assets/icons/PackageIcon.svg';
 import AddressIcon from 'assets/icons/AddressIcon.svg';
 import EmailIcon from 'assets/icons/EmailIcon.svg';
 import NotificationIcon from 'assets/icons/NotificationIcon.svg';
-import OnlineIcon from 'assets/icons/OnlineIcon.svg';
 import Avatar from 'components/Avatar'
 import { useNavigate } from 'react-router';
 import './Settings.scss';
@@ -27,7 +26,7 @@ const Settings = () => {
       icon: <img src={SettingsIcon} alt="" />,
       title: 'General Settings',
       description: 'Adjust label settings and export file formats',
-      onClick: () => console.log('General Settings clicked')
+      onClick: () => navigate('/settings/general')
     },
     {
       icon: <img src={IntegrationIcon} alt="" />,

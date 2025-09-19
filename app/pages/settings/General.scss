@@ -1,0 +1,182 @@
+.general-settings-page {
+  background-color: #f9fafb;
+  min-height: 100vh;
+
+  .general-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+
+      .back-button {
+        width: 12.5px;
+        height: 12px;
+        color: #014cfa;
+        padding: 8px;
+
+        &:hover {
+          background-color: #f3f4f6;
+        }
+      }
+
+      .page-title {
+        color: #131927;
+        font-family: Inter;
+        font-size: 24px;
+        font-weight: 600;
+        line-height: 28px;
+      }
+    }
+  }
+
+  .settings-content {
+    background-color: white;
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+
+    .settings-section {
+      background-color: transparent;
+      box-shadow: none;
+      padding: 0;
+
+      .setting-group {
+        margin-bottom: 32px;
+
+        &:last-of-type {
+          border-bottom: none;
+          margin-bottom: 24px;
+        }
+
+        .setting-title {
+          color: var(--text_color-text-primary-black, #131927);
+          font-family: Inter;
+          font-size: 16px;
+          font-style: normal;
+          font-weight: 600;
+          line-height: 24px;
+          margin-bottom: 8px;
+        }
+
+        .setting-description {
+          color: var(--text_color-text-secondary-dark-grey, #6D717F);
+          font-family: Inter;
+          font-size: 14px;
+          font-style: normal;
+          font-weight: 400;
+          line-height: 20px;
+          margin-bottom: 16px;
+
+          .warning {
+            color: var(--text_color-text-error, #EE443F);
+          }
+
+          .learn-more {
+            color: var(--button_color-Primery, #007DFE);
+            text-decoration-line: underline;
+            text-decoration-style: solid;
+            text-decoration-skip-ink: none;
+            text-decoration-thickness: auto;
+            text-underline-offset: auto;
+            text-underline-position: from-font;
+
+            &:hover {
+              text-decoration: underline;
+            }
+          }
+        }
+
+        .setting-select {
+          .custom-select {
+            background-color: #f9fafb;
+            border-radius: 12px;
+            border: 1.5px solid #e5e7ea;
+
+            .MuiSelect-select {
+              padding: 12px;
+              color: #131927;
+              font-family: Inter;
+              font-size: 16px;
+              font-weight: 400;
+            }
+
+            &:hover {
+              border-color: #d1d5db;
+            }
+
+            &.Mui-focused {
+              border-color: #007dfe;
+            }
+
+            .MuiOutlinedInput-notchedOutline {
+              border: none;
+            }
+          }
+
+          .select-description {
+            color: #9ca3af;
+            font-family: Inter;
+            font-size: 12px;
+            font-weight: 400;
+            line-height: 16px;
+            margin-top: 8px;
+            display: block;
+          }
+        }
+      }
+
+      .save-button-container {
+        display: flex;
+        justify-content: flex-end;
+        padding-top: 16px;
+
+        .save-button {
+          background-color: #007dfe;
+          color: white;
+          padding: 12px 24px;
+          border-radius: 12px;
+          font-family: Inter;
+          font-size: 16px;
+          font-weight: 600;
+          text-transform: none;
+          min-width: 140px;
+
+          &:hover {
+            background-color: #1d4ed8;
+          }
+        }
+      }
+    }
+  }
+}
+
+// Material UI overrides
+.general-settings-page {
+  .MuiSelect-root {
+    background-color: #f9fafb;
+  }
+
+  .MuiMenuItem-root {
+    font-family: Inter;
+    font-size: 16px;
+    color: #131927;
+
+    &:hover {
+      background-color: #f3f4f6;
+    }
+
+    &.Mui-selected {
+      background-color: #eff6ff;
+      color: #007dfe;
+
+      &:hover {
+        background-color: #dbeafe;
+      }
+    }
+  }
+}
