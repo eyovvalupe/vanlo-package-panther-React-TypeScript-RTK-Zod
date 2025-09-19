@@ -189,6 +189,16 @@
           .email-input {
             margin-bottom: 12px;
 
+            input {
+              padding: 12px;
+            }
+
+            .MuiInputBase-root {
+              border-radius: var(--spacing_system-radius-sm, 12px);
+              border: 1.5px solid var(--Grey-200, #E5E7EA);
+              background: var(--Grey-50, #F9FAFB);
+            }
+
             .MuiOutlinedInput-root {
               background-color: white;
 
