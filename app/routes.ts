@@ -8,8 +8,8 @@ export default [
       route('signup', './pages/signup/index.tsx'),
       route('forgot-password', './pages/forgotPassword/index.tsx'),
       route('reset-link', './pages/resetLink/index.tsx'),
-      route('users/password/edit', './pages/resetPassword/index.tsx'),
     ]),
+    route('users/password/edit', './pages/resetPassword/index.tsx'),
     layout('./routers/onboardingRouter/index.tsx', [route('signup-detail', './pages/signupDetail/index.tsx')]),
   ]),
 
@@ -27,11 +27,11 @@ export default [
         // route("new", "./pages/rates/new.tsx"),
         // route(":id", "./pages/rates/edit.tsx"),
       ]),
-    ]),
-    ...prefix('settings', [
-      index('./pages/settings/index.tsx'),
-      route('account', './pages/settings/Account.tsx'),
-      route('general', './pages/settings/General.tsx'),
+      ...prefix('settings', [
+        index('./pages/settings/index.tsx'),
+        route('account', './pages/settings/Account.tsx'),
+        route('general', './pages/settings/General.tsx'),
+      ]),
     ]),
   ]),
 ] satisfies RouteConfig;
