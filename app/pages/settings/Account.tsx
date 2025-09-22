@@ -17,16 +17,25 @@ import { useNavigate } from 'react-router';
 import ChangePasswordModal from 'components/ChangePasswordModal';
 import Avatar from 'components/Avatar';
 import ImportantIcon from 'assets/icons/ImportantIcon.svg';
+import { useSelector } from 'react-redux';
+import { useChangeUserInfoMutation } from 'api/settingsApi';
+import { useCheckPasswordMutation } from 'api/settingsApi';
+import { useForgotPasswordMutation } from 'api/authApi';
+import toast from 'react-hot-toast';
 import './Account.scss';
 
 const AccountSettings = () => {
   const navigate = useNavigate();
+  const userInfo = useSelector((state: any) => state.auth.user);
+  const [changeUserInfo, { isLoading }] = useChangeUserInfoMutation();
+  const [checkPassword] = useCheckPasswordMutation();
+  const [forgotPassword, { isLoading: forgotPasswordLoading }] = useForgotPasswordMutation();
   const [showPasswordModal, setShowPasswordModal] = useState(false);
   const [isEditingEmail, setIsEditingEmail] = useState(false);
   const [formData, setFormData] = useState({
-    email: 'bill.sanders@example.com',
-    firstName: 'Bill',
-    lastName: 'Sanders',
+    email: userInfo.email,
+    firstName: userInfo.name.split(' ')[0],
+    lastName: userInfo.name.split(' ')[1],
     timezone: 'Eastern Time - New York',
   });
 
@@ -44,24 +53,45 @@ const AccountSettings = () => {
     setSecuritySettings((prev) => ({ ...prev, [field]: value }));
   };
 
-  const handleSaveChanges = () => {
-    console.log('Saving changes:', formData);
-    // Add save logic here
+  const handleSaveChanges = async () => {
+    setShowPasswordModal(true);
   };
 
-  const handleChangePassword = () => {
-    setShowPasswordModal(true);
+  const handleUpdateEmail = () => {
+    setIsEditingEmail(false);
   };
 
   const handlePasswordModalClose = () => {
     setShowPasswordModal(false);
   };
 
-  const handlePasswordSubmit = (currentPassword: string) => {
-    console.log('Current password:', currentPassword);
-    // Add password change logic here
-    setShowPasswordModal(false);
-    // You might want to navigate to a password reset form or send an email
+  const handleChangePassword = async () => {
+    await forgotPassword({
+      email: userInfo.email
+    }).unwrap().then(res => {
+      if (res.success) {
+        toast.success("Reset password email sent");
+      }
+    })
+  }
+
+  const handlePasswordSubmit = async (currentPassword: string) => {
+    await checkPassword({
+      password: currentPassword
+    }).unwrap().then(async (res) => {
+      if (res.success) {
+        await changeUserInfo(formData).unwrap()
+          .then(res => {
+            if (res.success) {
+              toast.success(res.message);
+              setShowPasswordModal(false);
+            } else {
+              toast.error(res.message);
+            }
+          })
+      }
+    })
+
   };
 
   const handleEditEmail = () => {
@@ -69,14 +99,13 @@ const AccountSettings = () => {
   };
 
   const handleSaveEmail = () => {
-    setIsEditingEmail(false);
-    // Add email save logic here
+    handleUpdateEmail();
     console.log('Saving email:', formData.email);
   };
 
   const handleCancelEmailEdit = () => {
+    setFormData((prev) => ({ ...prev, email: userInfo.email }));
     setIsEditingEmail(false);
-    // Reset email to original value if needed
   };
 
   return (
@@ -112,7 +141,7 @@ const AccountSettings = () => {
                     {formData.email}
                   </Typography>
                   <Button variant="contained" size="small" onClick={handleEditEmail} className="edit-email-button">
-                    ✏️
+                    Update Email
                   </Button>
                 </Box>
                 <Chip label="Verified" color="success" size="small" className="verified-chip" />
@@ -184,7 +213,15 @@ const AccountSettings = () => {
           </Box>
 
           <Box className="save-button-container">
-            <Button variant="contained" onClick={handleSaveChanges} className="save-button">
+            <Button
+              variant="contained"
+              onClick={handleSaveChanges}
+              className="save-button"
+              disabled={!isLoading && formData.email === userInfo.email &&
+                formData.firstName === userInfo.name.split(' ')[0] &&
+                formData.lastName === userInfo.name.split(' ')[1]}
+              loading={isLoading}
+            >
               Save Changes
             </Button>
           </Box>
@@ -198,7 +235,7 @@ const AccountSettings = () => {
           <Typography variant="body2" className="section-description-2">
             Receive an email to reset your password:
           </Typography>
-          <Button variant="outlined" onClick={handleChangePassword} className="change-password-button">
+          <Button variant="outlined" onClick={handleChangePassword} className="change-password-button" loading={forgotPasswordLoading}>
             Change Password
           </Button>
         </Paper>

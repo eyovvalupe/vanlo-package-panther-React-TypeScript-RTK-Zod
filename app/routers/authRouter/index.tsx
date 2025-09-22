@@ -11,6 +11,6 @@ export default function AuthRouter() {
   } else if (token && !isOnboarded) {
     return <Navigate to="/signup-detail" replace />;
   } else {
-    return <Navigate to="/dashboard" replace />;
+    return <Navigate to="/" replace />;
   }
 }
