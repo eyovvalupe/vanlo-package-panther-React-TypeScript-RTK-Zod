@@ -1,6 +1,6 @@
 .general-settings-page {
   background-color: #f9fafb;
-  min-height: 100vh;
+  min-height: calc(100vh - 32px);
 
   .general-header {
     display: flex;

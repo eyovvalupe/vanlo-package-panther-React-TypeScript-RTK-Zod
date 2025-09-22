@@ -1,0 +1,237 @@
+.integrations-page {
+  background-color: #f9fafb;
+  min-height: calc(100vh - 32px);
+
+  .integrations-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+
+      .back-button {
+        width: 12.5px;
+        height: 12px;
+        color: #014cfa;
+        padding: 8px;
+
+        &:hover {
+          background-color: #f3f4f6;
+        }
+      }
+
+      .page-title {
+        color: #131927;
+        font-family: Inter;
+        font-size: 24px;
+        font-weight: 600;
+        line-height: 28px;
+      }
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+
+      .request-button {
+        background-color: #007dfe;
+        color: white;
+        padding: 12px 24px;
+        border-radius: 12px;
+        font-family: Inter;
+        font-size: 16px;
+        font-weight: 600;
+        text-transform: none;
+
+        &:hover {
+          background-color: #1d4ed8;
+        }
+      }
+    }
+  }
+
+  .integrations-content {
+    .integration-grid {
+      width: calc(25% - 12px);
+
+      .integration-card {
+        position: relative;
+        border-radius: 12px;
+        border: 1px solid #e5e7ea;
+        background: white;
+        box-shadow: none;
+        height: 184px;
+        width: 100%;
+        transition: all 0.2s ease;
+
+        &:hover {
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        &.vendor-card {
+          border: 2px solid #8b5cf6;
+          background: linear-gradient(135deg, #f3e8ff 0%, #ffffff 100%);
+
+          .vendor-chip {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background-color: #8b5cf6;
+            color: white;
+            font-size: 12px;
+            font-weight: 600;
+            height: 24px;
+            border-radius: 6px;
+          }
+        }
+
+        .card-content {
+          padding: 24px 16px;
+          height: 100%;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+
+          .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-top: 8px;
+
+            .logo-container {
+              width: 48px;
+              height: 48px;
+              border-radius: 50%;
+              background-color: #f3f4f6;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              border: 2px solid #e5e7ea;
+
+              .logo-placeholder {
+                color: #6b7280;
+                font-size: 18px;
+                font-weight: 600;
+              }
+            }
+
+            .menu-button {
+              color: #1C2537;
+              padding: 4px;
+
+              &:hover {
+                background-color: #f3f4f6;
+              }
+            }
+          }
+
+          .integration-name {
+            color: #131927;
+            font-family: Inter;
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 24px;
+            margin: 16px 0;
+          }
+
+          .button-container {
+            margin-top: auto;
+
+            .connect-button {
+              background-color: #007dfe;
+              color: white;
+              border-radius: 8px;
+              font-family: Inter;
+              font-size: 14px;
+              font-weight: 600;
+              text-transform: none;
+              padding: 4px 12px;
+
+              &:hover {
+                background-color: #1d4ed8;
+              }
+            }
+
+            .disconnect-button {
+              border: 1px solid #d1d5db;
+              color: #6b7280;
+              border-radius: 8px;
+              font-family: Inter;
+              font-size: 14px;
+              font-weight: 600;
+              text-transform: none;
+              padding: 4px 12px;
+
+              &:hover {
+                background-color: #f9fafb;
+                border-color: #9ca3af;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// Material UI overrides
+.integrations-page {
+  .MuiGrid-container {
+    max-width: 100%;
+  }
+
+  .MuiGrid-item {
+    display: flex;
+    flex: 0 0 25%; // Force exactly 4 items per row
+    max-width: 25%; // Ensure maximum 4 per row
+
+    // Responsive breakpoints
+    @media (max-width: 1200px) {
+      flex: 0 0 33.333333%;
+      max-width: 33.333333%; // 3 per row on medium screens
+    }
+
+    @media (max-width: 900px) {
+      flex: 0 0 50%;
+      max-width: 50%; // 2 per row on small screens
+    }
+
+    @media (max-width: 600px) {
+      flex: 0 0 100%;
+      max-width: 100%; // 1 per row on mobile
+    }
+  }
+
+  .MuiCard-root {
+    width: 100%;
+    flex: 1;
+  }
+
+  .MuiChip-root {
+    font-family: Inter;
+  }
+}
+
+// Responsive breakpoints
+@media (max-width: 1200px) {
+  .integration-grid {
+    width: calc(33.333% - 11px) !important;
+  }
+}
+
+@media (max-width: 900px) {
+  .integration-grid {
+    width: calc(50% - 8px) !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .integration-grid {
+    width: calc(100%) !important;
+  }
+}

@@ -32,7 +32,7 @@ const Settings = () => {
       icon: <img src={IntegrationIcon} alt="" />,
       title: 'Integrations',
       description: 'Connect ecommerce platforms and synchronize orders',
-      onClick: () => console.log('Integrations clicked'),
+      onClick: () => navigate('/settings/integrations'),
     },
     {
       icon: <img src={PaymentIcon} alt="" />,
