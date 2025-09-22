@@ -39,9 +39,9 @@ const AccountSettings = () => {
   });
 
   const [securitySettings, setSecuritySettings] = useState({
-    emailVerification: true,
+    emailVerification: false,
     authenticationApp: false,
-    newLoginVerification: true,
+    newLoginVerification: false,
   });
 
   const handleInputChange = (field: string, value: string) => {
