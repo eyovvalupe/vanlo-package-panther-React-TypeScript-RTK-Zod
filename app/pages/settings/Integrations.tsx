@@ -12,13 +12,13 @@ import {
   ListItemIcon,
   ListItemText
 } from '@mui/material';
-import { 
-  ArrowBack, 
-  MoreVert, 
-  Edit, 
-  Block, 
-  Visibility, 
-  Delete 
+import {
+  ArrowBack,
+  MoreVert,
+  Edit,
+  Block,
+  Visibility,
+  Delete
 } from '@mui/icons-material';
 import { useNavigate } from 'react-router';
 import Avatar from 'components/Avatar';
@@ -41,92 +41,94 @@ const Integrations = () => {
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const [selectedIntegration, setSelectedIntegration] = useState<string | null>(null);
 
-  const integrations = [
-    {
-      id: 'shopify',
-      name: 'Shopify',
-      logo: Shopify,
-      status: 'disconnected',
-      isVendorCard: false
-    },
-    {
-      id: 'woocommerce',
-      name: 'WooCommerce',
-      logo: Woocommerce,
-      status: 'disconnected',
-      isVendorCard: true
-    },
-    {
-      id: 'magento',
-      name: 'Magento',
-      logo: Magento,
-      status: 'connected',
-      isVendorCard: false
-    },
-    {
-      id: 'bigcommerce',
-      name: 'BigCommerce',
-      logo: Bigcommerce,
-      status: 'disconnected',
-      isVendorCard: false
-    },
-    {
-      id: 'squarespace',
-      name: 'Squarespace',
-      logo: Squarespace,
-      status: 'disconnected',
-      isVendorCard: false
-    },
-    {
-      id: 'prestashop',
-      name: 'PrestaShop',
-      logo: Prestashop,
-      status: 'connected',
-      isVendorCard: false
-    },
-    {
-      id: 'zencart',
-      name: 'Zen Cart',
-      logo: Zencart,
-      status: 'disconnected',
-      isVendorCard: false
-    },
-    {
-      id: 'opencart',
-      name: 'OpenCart',
-      logo: Opencart,
-      status: 'disconnected',
-      isVendorCard: false
-    },
-    {
-      id: 'wix',
-      name: 'Wix',
-      logo: Wix,
-      status: 'connected',
-      isVendorCard: false
-    },
-    {
-      id: 'weebly',
-      name: 'Weebly',
-      logo: Weebly,
-      status: 'connected',
-      isVendorCard: false
-    },
-    {
-      id: 'volusion',
-      name: 'Volusion',
-      logo: Volusion,
-      status: 'disconnected',
-      isVendorCard: false
-    },
-    {
-      id: 'ecwid',
-      name: 'Ecwid',
-      logo: Ecwid,
-      status: 'connected',
-      isVendorCard: false
-    }
-  ];
+  const [integrations, setIntegrations] = useState(
+    [
+      {
+        id: 'shopify',
+        name: 'Shopify',
+        logo: Shopify,
+        status: 'disconnected',
+        isVendorCard: false
+      },
+      {
+        id: 'woocommerce',
+        name: 'WooCommerce',
+        logo: Woocommerce,
+        status: 'disconnected',
+        isVendorCard: true
+      },
+      {
+        id: 'magento',
+        name: 'Magento',
+        logo: Magento,
+        status: 'disconnected',
+        isVendorCard: false
+      },
+      {
+        id: 'bigcommerce',
+        name: 'BigCommerce',
+        logo: Bigcommerce,
+        status: 'disconnected',
+        isVendorCard: false
+      },
+      {
+        id: 'squarespace',
+        name: 'Squarespace',
+        logo: Squarespace,
+        status: 'disconnected',
+        isVendorCard: false
+      },
+      {
+        id: 'prestashop',
+        name: 'PrestaShop',
+        logo: Prestashop,
+        status: 'disconnected',
+        isVendorCard: false
+      },
+      {
+        id: 'zencart',
+        name: 'Zen Cart',
+        logo: Zencart,
+        status: 'disconnected',
+        isVendorCard: false
+      },
+      {
+        id: 'opencart',
+        name: 'OpenCart',
+        logo: Opencart,
+        status: 'disconnected',
+        isVendorCard: false
+      },
+      {
+        id: 'wix',
+        name: 'Wix',
+        logo: Wix,
+        status: 'disconnected',
+        isVendorCard: false
+      },
+      {
+        id: 'weebly',
+        name: 'Weebly',
+        logo: Weebly,
+        status: 'disconnected',
+        isVendorCard: false
+      },
+      {
+        id: 'volusion',
+        name: 'Volusion',
+        logo: Volusion,
+        status: 'disconnected',
+        isVendorCard: false
+      },
+      {
+        id: 'ecwid',
+        name: 'Ecwid',
+        logo: Ecwid,
+        status: 'disconnected',
+        isVendorCard: false
+      }
+    ]
+  )
 
   const handleMenuOpen = (event: React.MouseEvent<HTMLElement>, integrationId: string) => {
     setAnchorEl(event.currentTarget);
@@ -158,12 +160,17 @@ const Integrations = () => {
     handleMenuClose();
   };
 
-  const handleConnect = (integrationId: string) => {
-    console.log('Connecting to:', integrationId);
-  };
-
-  const handleDisconnect = (integrationId: string) => {
-    console.log('Disconnecting from:', integrationId);
+  const toggleConnection = (integrationId: string) => {
+    setIntegrations(prev => 
+      prev.map(integration => 
+        integration.id === integrationId 
+          ? { 
+              ...integration, 
+              status: integration.status === 'connected' ? 'disconnected' : 'connected' 
+            }
+          : integration
+      )
+    );
   };
 
   const handleRequestIntegration = () => {
@@ -205,7 +212,7 @@ const Integrations = () => {
                     <Box className="logo-container">
                       <img src={integration.logo} alt={integration.name} className="logo" />
                     </Box>
-                    <IconButton 
+                    <IconButton
                       className="menu-button"
                       onClick={(e) => handleMenuOpen(e, integration.id)}
                     >
@@ -221,7 +228,7 @@ const Integrations = () => {
                     {integration.status === 'connected' ? (
                       <Button
                         variant="outlined"
-                        onClick={() => handleDisconnect(integration.id)}
+                        onClick={() => toggleConnection(integration.id)}
                         className="disconnect-button"
                         fullWidth
                       >
@@ -230,7 +237,7 @@ const Integrations = () => {
                     ) : (
                       <Button
                         variant="contained"
-                        onClick={() => handleConnect(integration.id)}
+                        onClick={() => toggleConnection(integration.id)}
                         className="connect-button"
                         fullWidth
                       >
@@ -266,21 +273,21 @@ const Integrations = () => {
           </ListItemIcon>
           <ListItemText>Edit</ListItemText>
         </MenuItem>
-        
+
         <MenuItem onClick={handleDisable} className="menu-item disable">
           <ListItemIcon>
             <Block />
           </ListItemIcon>
           <ListItemText>Disable</ListItemText>
         </MenuItem>
-        
+
         <MenuItem onClick={handleViewOrders} className="menu-item view-orders">
           <ListItemIcon>
             <Visibility />
           </ListItemIcon>
           <ListItemText>View Orders</ListItemText>
         </MenuItem>
-        
+
         <MenuItem onClick={handleDelete} className="menu-item delete">
           <ListItemIcon>
             <Delete />
