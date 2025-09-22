@@ -143,8 +143,7 @@
             align-items: center;
             gap: 12px;
             align-self: stretch;
-            border-radius: var(--spacing_system-radius-sm, 12px) var(--spacing-0, 0) var(--spacing-0, 0)
-              var(--spacing_system-radius-sm, 12px);
+            border-radius: var(--spacing_system-radius-sm, 12px) var(--spacing-0, 0) var(--spacing-0, 0) var(--spacing_system-radius-sm, 12px);
             border: 1.5px solid var(--Grey-200, #e5e7ea);
             background: var(--Grey-50, #f9fafb);
             color: var(--text_color-text-primary-black, #131927);
@@ -157,15 +156,20 @@
 
           .edit-email-button {
             display: flex;
-            min-width: 48px;
-            width: 48px;
+            width: max;
             height: 48px;
             padding: 12px;
             justify-content: center;
             align-items: center;
-            border-radius: var(--spacing-0, 0) var(--spacing_system-radius-sm, 12px)
-              var(--spacing_system-radius-sm, 12px) var(--spacing-0, 0);
+            border-radius: var(--spacing-0, 0) var(--spacing_system-radius-sm, 12px) var(--spacing_system-radius-sm, 12px) var(--spacing-0, 0);
             background: var(--button_color-Primery, #007dfe);
+            color: var(--text_color-text-primary-white, #FFF);
+            text-align: center;
+            font-family: Inter;
+            font-size: 14px;
+            font-style: normal;
+            font-weight: 600;
+            line-height: 16px;
 
             &:hover {
               background-color: #1d4ed8;
@@ -282,6 +286,11 @@
 
           &:hover {
             background-color: #1d4ed8;
+          }
+
+          &:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
           }
         }
       }
@@ -413,7 +422,7 @@
         color: #fff;
         transform: translateX(22px);
 
-        & + .MuiSwitch-track {
+        &+.MuiSwitch-track {
           background-color: #34c759;
           opacity: 1;
           border: 0;
@@ -433,7 +442,7 @@
         color: #f3f4f6;
       }
 
-      &.Mui-disabled + .MuiSwitch-track {
+      &.Mui-disabled+.MuiSwitch-track {
         opacity: 0.3;
       }
     }
