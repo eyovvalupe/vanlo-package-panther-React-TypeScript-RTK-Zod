@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
   Box,
   Typography,
@@ -6,9 +7,20 @@ import {
   Grid,
   Card,
   CardContent,
-  Chip
+  Chip,
+  Menu,
+  MenuItem,
+  ListItemIcon,
+  ListItemText
 } from '@mui/material';
-import { ArrowBack, MoreVert } from '@mui/icons-material';
+import { 
+  ArrowBack, 
+  MoreVert, 
+  Edit, 
+  Block, 
+  Visibility, 
+  Delete 
+} from '@mui/icons-material';
 import { useNavigate } from 'react-router';
 import Avatar from 'components/Avatar';
 import Shopify from 'assets/logos/shopify.svg';
@@ -27,6 +39,8 @@ import './Integrations.scss';
 
 const Integrations = () => {
   const navigate = useNavigate();
+  const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
+  const [selectedIntegration, setSelectedIntegration] = useState<string | null>(null);
 
   const integrations = [
     {
@@ -115,6 +129,36 @@ const Integrations = () => {
     }
   ];
 
+  const handleMenuOpen = (event: React.MouseEvent<HTMLElement>, integrationId: string) => {
+    setAnchorEl(event.currentTarget);
+    setSelectedIntegration(integrationId);
+  };
+
+  const handleMenuClose = () => {
+    setAnchorEl(null);
+    setSelectedIntegration(null);
+  };
+
+  const handleEdit = () => {
+    console.log('Edit integration:', selectedIntegration);
+    handleMenuClose();
+  };
+
+  const handleDisable = () => {
+    console.log('Disable integration:', selectedIntegration);
+    handleMenuClose();
+  };
+
+  const handleViewOrders = () => {
+    console.log('View orders for:', selectedIntegration);
+    handleMenuClose();
+  };
+
+  const handleDelete = () => {
+    console.log('Delete integration:', selectedIntegration);
+    handleMenuClose();
+  };
+
   const handleConnect = (integrationId: string) => {
     console.log('Connecting to:', integrationId);
   };
@@ -162,7 +206,10 @@ const Integrations = () => {
                     <Box className="logo-container">
                       <img src={integration.logo} alt={integration.name} className="logo" />
                     </Box>
-                    <IconButton className="menu-button">
+                    <IconButton 
+                      className="menu-button"
+                      onClick={(e) => handleMenuOpen(e, integration.id)}
+                    >
                       <MoreVert />
                     </IconButton>
                   </Box>
@@ -198,8 +245,53 @@ const Integrations = () => {
           ))}
         </Grid>
       </Box>
+
+      {/* More Actions Menu */}
+      <Menu
+        anchorEl={anchorEl}
+        open={Boolean(anchorEl)}
+        onClose={handleMenuClose}
+        className="integration-menu"
+        anchorOrigin={{
+          vertical: 'bottom',
+          horizontal: 'right',
+        }}
+        transformOrigin={{
+          vertical: 'top',
+          horizontal: 'right',
+        }}
+      >
+        <MenuItem onClick={handleEdit} className="menu-item edit">
+          <ListItemIcon>
+            <Edit />
+          </ListItemIcon>
+          <ListItemText>Edit</ListItemText>
+        </MenuItem>
+        
+        <MenuItem onClick={handleDisable} className="menu-item disable">
+          <ListItemIcon>
+            <Block />
+          </ListItemIcon>
+          <ListItemText>Disable</ListItemText>
+        </MenuItem>
+        
+        <MenuItem onClick={handleViewOrders} className="menu-item view-orders">
+          <ListItemIcon>
+            <Visibility />
+          </ListItemIcon>
+          <ListItemText>View Orders</ListItemText>
+        </MenuItem>
+        
+        <MenuItem onClick={handleDelete} className="menu-item delete">
+          <ListItemIcon>
+            <Delete />
+          </ListItemIcon>
+          <ListItemText>Delete</ListItemText>
+        </MenuItem>
+      </Menu>
     </Box>
   );
 };
 
 export default Integrations;
+
