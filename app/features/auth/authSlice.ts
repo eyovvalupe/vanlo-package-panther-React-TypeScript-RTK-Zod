@@ -1,0 +1,79 @@
+import { createSlice } from '@reduxjs/toolkit';
+import { authApi } from 'api/authApi';
+
+const TOKEN_KEY = 'PACKAGE-PANTHER-X-API-TOKEN';
+const ISONBOARDED = 'ISONBOARDED';
+
+interface InitialState {
+  token: string | null;
+  isOnboarded: boolean;
+  messages: { [key: string]: string };
+}
+
+const initialState: InitialState = {
+  token: typeof window !== 'undefined' ? localStorage.getItem(TOKEN_KEY) : null,
+  isOnboarded:
+    typeof window !== 'undefined' && localStorage.getItem(ISONBOARDED) !== null
+      ? JSON.parse(localStorage.getItem(ISONBOARDED)!)
+      : false,
+  messages: {},
+};
+
+const authSlice = createSlice({
+  name: 'auth',
+  initialState,
+  reducers: {
+    reset: (state) => {
+      state.token = null;
+      state.isOnboarded = false;
+      if (typeof window !== 'undefined') {
+        localStorage.removeItem(TOKEN_KEY);
+      }
+      if (typeof window !== 'undefined') {
+        localStorage.removeItem(ISONBOARDED);
+      }
+    },
+  },
+  extraReducers: (builder) => {
+    builder.addMatcher(authApi.endpoints.signup.matchFulfilled, (state, { payload }) => {
+      state.messages['register'] = payload.message;
+    });
+
+    builder.addMatcher(authApi.endpoints.login.matchFulfilled, (state, { payload }) => {
+      // Directly update the state instead of dispatching
+      state.token = payload.data.api_token ?? null; // fallback to null if undefined
+      state.isOnboarded = payload.data.is_onboard ?? false; // fallback to false if undefined
+
+      if (typeof window !== 'undefined' && state.token !== null) {
+        localStorage.setItem(TOKEN_KEY, state.token);
+        localStorage.setItem(ISONBOARDED, JSON.stringify(state.isOnboarded));
+      }
+    });
+
+    builder.addMatcher(authApi.endpoints.googleLogin.matchFulfilled, (state, { payload }) => {
+      // Directly update the state instead of dispatching
+      state.token = payload.data.api_token ?? null; // fallback to null if undefined
+      state.isOnboarded = payload.data.is_onboard ?? false; // fallback to false if undefined
+
+      if (typeof window !== 'undefined' && state.token !== null) {
+        localStorage.setItem(TOKEN_KEY, state.token);
+        localStorage.setItem(ISONBOARDED, JSON.stringify(state.isOnboarded));
+      }
+    });
+
+    builder.addMatcher(authApi.endpoints.onboarding.matchFulfilled, (state, { payload }) => {
+      // Directly update the state instead of dispatching
+      state.token = payload.data.api_token ?? null; // fallback to null if undefined
+      state.isOnboarded = payload.data.is_onboard ?? false; // fallback to false if undefined
+
+      if (typeof window !== 'undefined' && state.token !== null) {
+        localStorage.setItem(TOKEN_KEY, state.token);
+        localStorage.setItem(ISONBOARDED, JSON.stringify(state.isOnboarded));
+      }
+    });
+  },
+});
+
+export const { reset } = authSlice.actions;
+
+export default authSlice.reducer;

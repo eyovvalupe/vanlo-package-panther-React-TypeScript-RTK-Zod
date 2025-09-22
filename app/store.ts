@@ -1,17 +1,20 @@
 import { configureStore } from '@reduxjs/toolkit';
 import { warehouseApi } from './api/warehouseApi';
-import { useDispatch } from 'react-redux';
 import { authApi } from './api/authApi';
-
-import tokenReducer from './api/tokenSlice';
+import authReducer from './features/auth/authSlice';
+import { useDispatch } from 'react-redux';
 
 export const store = configureStore({
   reducer: {
     [warehouseApi.reducerPath]: warehouseApi.reducer,
     [authApi.reducerPath]: authApi.reducer,
-    apiToken: tokenReducer,
+    auth: authReducer,
   },
-  middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat(warehouseApi.middleware, authApi.middleware),
+  middleware: (getDefaultMiddleware) => {
+    const middlewares = getDefaultMiddleware().concat(warehouseApi.middleware, authApi.middleware);
+
+    return middlewares;
+  },
 });
 
 export type RootState = ReturnType<typeof store.getState>;

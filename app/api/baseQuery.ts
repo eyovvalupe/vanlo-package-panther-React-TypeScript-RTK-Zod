@@ -16,7 +16,6 @@
  */
 import { fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import toast from 'react-hot-toast';
-import { removeApiToken } from './tokenSlice';
 import type { RootState } from 'store';
 
 /**
@@ -30,7 +29,7 @@ const rawBaseQuery = fetchBaseQuery({
   baseUrl: import.meta.env.VITE_BACKEND_HOST || '/',
   prepareHeaders: (headers, { getState }) => {
     const state = getState() as RootState;
-    const token = state.apiToken?.token;
+    const token = state.auth?.token;
     if (token) {
       headers.set('X-API-Token', token);
     }
@@ -64,6 +63,13 @@ export const baseQuery: typeof rawBaseQuery = async (args, api, extraOptions) =>
 
     // Return the result as-is, the toast has already shown the error
     // Components can check result.success === false to handle the error
+
+    return {
+      error: {
+        status: 400,
+        data,
+      },
+    };
   }
 
   if (result.error) {
@@ -78,12 +84,14 @@ export const baseQuery: typeof rawBaseQuery = async (args, api, extraOptions) =>
 
     // Handle different HTTP status codes
     switch (status) {
-      case 401:
+      case 401: {
         // Unauthorized → logout globally and redirect
-        api.dispatch(removeApiToken());
+        const { reset } = await import('features/auth/authSlice');
+        api.dispatch(reset());
         toast.error('Session expired. Please log in again.');
         window.location.href = '/login';
         break;
+      }
 
       case 403:
         toast.error('Access denied. You do not have permission to perform this action.');

@@ -38,7 +38,7 @@ const Extra = (props: Props) => {
   };
 
   const toggleSpecialRatesEligibility = (event) => {
-    const checked = event.target.value;
+    const checked = event.target.checked;
     const newValue = checked ? MEDIA_MAIL : '';
     onChange({ specialRatesEligibility: newValue });
   };
@@ -48,9 +48,9 @@ const Extra = (props: Props) => {
       <Checkbox
         label="Signature Confirmation"
         checked={!!options.signatureConfirmation}
-        onChange={(checked) =>
+        onChange={(event) =>
           onChange({
-            signatureConfirmation: checked ? 'ADULT_SIGNATURE' : undefined,
+            signatureConfirmation: event.target.checked ? 'ADULT_SIGNATURE' : undefined,
           })
         }
       />
