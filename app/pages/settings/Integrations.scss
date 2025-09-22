@@ -143,29 +143,48 @@
             margin-top: auto;
 
             .connect-button {
-              background-color: #007dfe;
-              color: white;
-              border-radius: 8px;
-              font-family: Inter;
-              font-size: 14px;
-              font-weight: 600;
-              text-transform: none;
+              display: flex;
+              height: 32px;
               padding: 4px 12px;
+              justify-content: center;
+              align-items: center;
+              align-self: stretch;
+              border-radius: var(--spacing_system-radius-xs, 8px);
+              border: 1.5px solid var(--button_color-Primery, #007DFE);
+              background: var(--surface_color-white, #FFF);
+              color: var(--button_color-Primery, #007DFE);
+              text-align: center;
+              font-family: Inter;
+              font-size: 12px;
+              font-style: normal;
+              font-weight: 600;
+              line-height: 16px;
+              text-transform: none;
+              box-shadow: none;
 
               &:hover {
-                background-color: #1d4ed8;
+                background-color: #e3e8f1;
               }
             }
 
             .disconnect-button {
-              border: 1px solid #d1d5db;
-              color: #6b7280;
-              border-radius: 8px;
-              font-family: Inter;
-              font-size: 14px;
-              font-weight: 600;
-              text-transform: none;
+              display: flex;
+              height: 32px;
               padding: 4px 12px;
+              justify-content: center;
+              align-items: center;
+              align-self: stretch;
+              border-radius: var(--spacing_system-radius-xs, 8px);
+              border: 1.5px solid var(--button_color-secondary, #1C2537);
+              background: var(--surface_color-white, #FFF);
+              color: var(--button_color-secondary, #1C2537);
+              text-align: center;
+              font-family: Inter;
+              font-size: 12px;
+              font-style: normal;
+              font-weight: 600;
+              line-height: 16px;
+              text-transform: none;
 
               &:hover {
                 background-color: #f9fafb;
