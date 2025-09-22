@@ -115,6 +115,41 @@ export interface VerifyEmailResponse {
   message: string;
 }
 
+export interface UpdateSettingsRequest {
+  label_size?: string;
+  label_filetype?: string;
+  packing_lists?: string;
+  spreadsheet_export?: string;
+  address_correction?: string;
+}
+
+export interface UpdateSettingsResponse {
+  success: boolean;
+  message: string;
+  settings: object;
+  user: object;
+}
+
+export interface ChangeUserInfoRequest {
+  email: string,
+  firstName: string,
+  lastName: string,
+}
+
+export interface ChangeUserInfoResponse {
+  success: boolean;
+  message: string;
+  user: object;
+}
+
+export interface CheckPasswordRequest {
+  password: string,
+}
+
+export interface CheckPasswordResponse {
+  success: boolean;
+}
+
 export const authApi = createApi({
   reducerPath: 'authApi',
   baseQuery,
@@ -212,6 +247,48 @@ export const authApi = createApi({
       invalidatesTags: ['User'],
     }),
 
+    updateSettings: builder.mutation<UpdateSettingsResponse, UpdateSettingsRequest>({
+      query: (data) => ({
+        url: '/dashboard/user/settings',
+        method: 'PATCH',
+        body: {
+          settings: {
+            label_layout: data.label_size,
+            label_format: data.label_filetype,
+            packing_gift: data.packing_lists,
+            spreadsheet_export_format: data.spreadsheet_export,
+            automatic_address_correction: data.address_correction,
+          }
+        },
+      }),
+      invalidatesTags: ['User'],
+    }),
+
+    changeUserInfo: builder.mutation<ChangeUserInfoResponse, ChangeUserInfoRequest>({
+      query: (data) => ({
+        url: '/dashboard/user',
+        method: 'PATCH',
+        body: {
+          user: {
+            name: data.firstName + ' ' + data.lastName,
+            email: data.email,
+          },
+        },
+      }),
+      invalidatesTags: ['User'],
+    }),
+
+    checkPassword: builder.mutation<CheckPasswordResponse, CheckPasswordRequest>({
+      query: (data) => ({
+        url: '/dashboard/user/check_password',
+        method: 'POST',
+        body: {
+          password: data.password,
+        },
+      }),
+      invalidatesTags: ['User'],
+    }),
+
     // Logout endpoint (if needed)
     logout: builder.mutation<{ success: boolean }, void>({
       query: () => ({
@@ -239,4 +316,7 @@ export const {
   useVerifyEmailMutation,
   useLogoutMutation,
   useGetCurrentUserQuery,
+  useUpdateSettingsMutation,
+  useChangeUserInfoMutation,
+  useCheckPasswordMutation,
 } = authApi;

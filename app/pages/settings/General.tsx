@@ -3,25 +3,45 @@ import { Box, Paper, Typography, Select, MenuItem, FormControl, Button, IconButt
 import { ArrowBack } from '@mui/icons-material';
 import { useNavigate } from 'react-router';
 import Avatar from 'components/Avatar';
+import { useUpdateSettingsMutation } from 'api/authApi';
+import { useSelector } from 'react-redux';
+import toast from 'react-hot-toast';
 import './General.scss';
 
 const GeneralSettings = () => {
   const navigate = useNavigate();
+  const [updateSettings] = useUpdateSettingsMutation();
+  const userInfo = useSelector((state: any) => state.auth.user);
+  console.log(userInfo.settings)
   const [formData, setFormData] = useState({
-    labelSize: '4×6" labels',
-    labelFiletype: 'PDF (Recommended)',
-    packingLists: 'Disabled',
-    spreadsheetExport: 'XLSX (Recommended)',
-    addressCorrection: 'Enabled',
+    labelSize: userInfo.settings.label_layout || '4X6',
+    labelFiletype: userInfo.settings.label_format || 'pdf',
+    packingLists: userInfo.settings.packing_gift || 'disable',
+    spreadsheetExport: userInfo.settings.spreadsheet_export_format || 'xlsx',
+    addressCorrection: userInfo.settings.automatic_address_correction || 'enable',
   });
 
   const handleInputChange = (field: string, value: string) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
   };
 
-  const handleSaveChanges = () => {
-    console.log('Saving general settings:', formData);
-    // Add save logic here
+  const handleSaveChanges = async () => {
+    try {
+      await updateSettings({
+        label_size: formData.labelSize,
+        label_filetype: formData.labelFiletype,
+        packing_lists: formData.packingLists,
+        spreadsheet_export: formData.spreadsheetExport,
+        address_correction: formData.addressCorrection,
+      }).unwrap()
+        .then(res => {
+          if (res.success) {
+            toast.success(res.message)
+          }
+        })
+    } catch {
+      // Errors are automatically handled by baseQuery
+    }
   };
 
   return (
@@ -61,8 +81,10 @@ const GeneralSettings = () => {
                 onChange={(e) => handleInputChange('labelSize', e.target.value)}
                 className="custom-select"
               >
-                <MenuItem value='4×6" labels'>4×6" labels</MenuItem>
-                <MenuItem value='2×7" labels'>2×7" labels</MenuItem>
+                <MenuItem value='2X7'>2×7" labels</MenuItem>
+                <MenuItem value='4X6'>4×6" labels</MenuItem>
+                <MenuItem value='8.5X11'>8.5×11" labels</MenuItem>
+
               </Select>
               <Typography variant="caption" className="select-description">
                 For regular desktop printers and label printers like the Brother QL-1000 models, Dymo 4XL, or Zebra that
@@ -86,9 +108,8 @@ const GeneralSettings = () => {
                 onChange={(e) => handleInputChange('labelFiletype', e.target.value)}
                 className="custom-select"
               >
-                <MenuItem value="PDF (Recommended)">PDF (Recommended)</MenuItem>
-                <MenuItem value="PNG">PNG</MenuItem>
-                <MenuItem value="ZPL">ZPL</MenuItem>
+                <MenuItem value="pdf">PDF (Recommended)</MenuItem>
+                <MenuItem value="zpl">ZPL</MenuItem>
               </Select>
             </FormControl>
           </Box>
@@ -113,10 +134,10 @@ const GeneralSettings = () => {
                 onChange={(e) => handleInputChange('packingLists', e.target.value)}
                 className="custom-select"
               >
-                <MenuItem value="Disabled">Disabled</MenuItem>
-                <MenuItem value="Packing Lists Only">Packing Lists Only</MenuItem>
-                <MenuItem value="Gift Messages Only">Gift Messages Only</MenuItem>
-                <MenuItem value="Both">Both</MenuItem>
+                <MenuItem value="disable">Disabled</MenuItem>
+                <MenuItem value="packing">Packing Lists Only</MenuItem>
+                <MenuItem value="gift">Gift Messages Only</MenuItem>
+                <MenuItem value="both">Both</MenuItem>
               </Select>
             </FormControl>
           </Box>
@@ -136,8 +157,8 @@ const GeneralSettings = () => {
                 onChange={(e) => handleInputChange('spreadsheetExport', e.target.value)}
                 className="custom-select"
               >
-                <MenuItem value="XLSX (Recommended)">XLSX (Recommended)</MenuItem>
-                <MenuItem value="CSV">CSV</MenuItem>
+                <MenuItem value="xlsx">XLSX (Recommended)</MenuItem>
+                <MenuItem value="csv">CSV</MenuItem>
               </Select>
             </FormControl>
           </Box>
@@ -161,8 +182,8 @@ const GeneralSettings = () => {
                 onChange={(e) => handleInputChange('addressCorrection', e.target.value)}
                 className="custom-select"
               >
-                <MenuItem value="Enabled">Enabled</MenuItem>
-                <MenuItem value="Disabled">Disabled</MenuItem>
+                <MenuItem value="enable">Enabled</MenuItem>
+                <MenuItem value="disable">Disabled</MenuItem>
               </Select>
             </FormControl>
           </Box>

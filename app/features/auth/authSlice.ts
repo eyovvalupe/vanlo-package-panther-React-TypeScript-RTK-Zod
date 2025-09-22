@@ -1,6 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit';
 import { authApi } from 'api/authApi';
-import { settingsApi } from 'api/settingsApi';
 
 const TOKEN_KEY = 'PACKAGE-PANTHER-X-API-TOKEN';
 const ISONBOARDED = 'ISONBOARDED';
@@ -84,7 +83,14 @@ const authSlice = createSlice({
       }
     });
 
-    builder.addMatcher(settingsApi.endpoints.changeUserInfo.matchFulfilled, (state, { payload }) => {
+    builder.addMatcher(authApi.endpoints.changeUserInfo.matchFulfilled, (state, { payload }) => {
+      state.user = payload.user;
+      if (typeof window !== 'undefined' && state.token !== null) {
+        localStorage.setItem(USER_INFO, JSON.stringify(state.user));
+      }
+    });
+
+    builder.addMatcher(authApi.endpoints.changeUserInfo.matchFulfilled, (state, { payload }) => {
       state.user = payload.user;
       if (typeof window !== 'undefined' && state.token !== null) {
         localStorage.setItem(USER_INFO, JSON.stringify(state.user));
