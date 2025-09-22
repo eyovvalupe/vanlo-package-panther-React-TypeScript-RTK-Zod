@@ -5,14 +5,25 @@ import { useNavigate } from 'react-router';
 import Avatar from 'components/Avatar';
 import { useUpdateSettingsMutation } from 'api/authApi';
 import { useSelector } from 'react-redux';
+import type { RootState } from 'store';
 import toast from 'react-hot-toast';
 import './General.scss';
 
 const GeneralSettings = () => {
   const navigate = useNavigate();
   const [updateSettings] = useUpdateSettingsMutation();
-  const userInfo = useSelector((state: any) => state.auth.user);
-  console.log(userInfo.settings)
+  const userInfo = useSelector((state: RootState) => state.auth.user) as {
+    email: string;
+    name: string;
+    settings: {
+      label_layout?: string;
+      label_format?: string;
+      packing_gift?: string;
+      spreadsheet_export_format?: string;
+      automatic_address_correction?: string;
+    };
+  };
+
   const [formData, setFormData] = useState({
     labelSize: userInfo.settings.label_layout || '4X6',
     labelFiletype: userInfo.settings.label_format || 'pdf',
@@ -33,12 +44,13 @@ const GeneralSettings = () => {
         packing_lists: formData.packingLists,
         spreadsheet_export: formData.spreadsheetExport,
         address_correction: formData.addressCorrection,
-      }).unwrap()
-        .then(res => {
+      })
+        .unwrap()
+        .then((res) => {
           if (res.success) {
-            toast.success(res.message)
+            toast.success(res.message);
           }
-        })
+        });
     } catch {
       // Errors are automatically handled by baseQuery
     }
@@ -81,10 +93,9 @@ const GeneralSettings = () => {
                 onChange={(e) => handleInputChange('labelSize', e.target.value)}
                 className="custom-select"
               >
-                <MenuItem value='2X7'>2×7" labels</MenuItem>
-                <MenuItem value='4X6'>4×6" labels</MenuItem>
-                <MenuItem value='8.5X11'>8.5×11" labels</MenuItem>
-
+                <MenuItem value="2X7">2×7" labels</MenuItem>
+                <MenuItem value="4X6">4×6" labels</MenuItem>
+                <MenuItem value="8.5X11">8.5×11" labels</MenuItem>
               </Select>
               <Typography variant="caption" className="select-description">
                 For regular desktop printers and label printers like the Brother QL-1000 models, Dymo 4XL, or Zebra that

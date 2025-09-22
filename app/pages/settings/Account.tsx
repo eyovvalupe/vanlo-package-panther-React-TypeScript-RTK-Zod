@@ -18,6 +18,7 @@ import ChangePasswordModal from 'components/ChangePasswordModal';
 import Avatar from 'components/Avatar';
 import ImportantIcon from 'assets/icons/ImportantIcon.svg';
 import { useSelector } from 'react-redux';
+import type { RootState } from 'store';
 import { useChangeUserInfoMutation, useCheckPasswordMutation } from 'api/authApi';
 import { useForgotPasswordMutation } from 'api/authApi';
 import toast from 'react-hot-toast';
@@ -25,7 +26,7 @@ import './Account.scss';
 
 const AccountSettings = () => {
   const navigate = useNavigate();
-  const userInfo = useSelector((state: any) => state.auth.user);
+  const userInfo = useSelector((state: RootState) => state.auth.user) as { email: string; name: string };
   const [changeUserInfo, { isLoading }] = useChangeUserInfoMutation();
   const [checkPassword] = useCheckPasswordMutation();
   const [forgotPassword, { isLoading: forgotPasswordLoading }] = useForgotPasswordMutation();
@@ -66,31 +67,35 @@ const AccountSettings = () => {
 
   const handleChangePassword = async () => {
     await forgotPassword({
-      email: userInfo.email
-    }).unwrap().then(res => {
-      if (res.success) {
-        toast.success("Reset password email sent");
-      }
+      email: userInfo.email,
     })
-  }
+      .unwrap()
+      .then((res) => {
+        if (res.success) {
+          toast.success('Reset password email sent');
+        }
+      });
+  };
 
   const handlePasswordSubmit = async (currentPassword: string) => {
     await checkPassword({
-      password: currentPassword
-    }).unwrap().then(async (res) => {
-      if (res.success) {
-        await changeUserInfo(formData).unwrap()
-          .then(res => {
-            if (res.success) {
-              toast.success(res.message);
-              setShowPasswordModal(false);
-            } else {
-              toast.error(res.message);
-            }
-          })
-      }
+      password: currentPassword,
     })
-
+      .unwrap()
+      .then(async (res) => {
+        if (res.success) {
+          await changeUserInfo(formData)
+            .unwrap()
+            .then((res) => {
+              if (res.success) {
+                toast.success(res.message);
+                setShowPasswordModal(false);
+              } else {
+                toast.error(res.message);
+              }
+            });
+        }
+      });
   };
 
   const handleEditEmail = () => {
@@ -216,9 +221,12 @@ const AccountSettings = () => {
               variant="contained"
               onClick={handleSaveChanges}
               className="save-button"
-              disabled={!isLoading && formData.email === userInfo.email &&
+              disabled={
+                !isLoading &&
+                formData.email === userInfo.email &&
                 formData.firstName === userInfo.name.split(' ')[0] &&
-                formData.lastName === userInfo.name.split(' ')[1]}
+                formData.lastName === userInfo.name.split(' ')[1]
+              }
               loading={isLoading}
             >
               Save Changes
@@ -234,7 +242,12 @@ const AccountSettings = () => {
           <Typography variant="body2" className="section-description-2">
             Receive an email to reset your password:
           </Typography>
-          <Button variant="outlined" onClick={handleChangePassword} className="change-password-button" loading={forgotPasswordLoading}>
+          <Button
+            variant="outlined"
+            onClick={handleChangePassword}
+            className="change-password-button"
+            loading={forgotPasswordLoading}
+          >
             Change Password
           </Button>
         </Paper>

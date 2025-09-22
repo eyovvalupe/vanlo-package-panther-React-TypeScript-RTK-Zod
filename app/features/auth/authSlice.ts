@@ -3,7 +3,7 @@ import { authApi } from 'api/authApi';
 
 const TOKEN_KEY = 'PACKAGE-PANTHER-X-API-TOKEN';
 const ISONBOARDED = 'ISONBOARDED';
-const USER_INFO = "USER_INFO";
+const USER_INFO = 'USER_INFO';
 
 interface InitialState {
   token: string | null;
@@ -19,9 +19,10 @@ const initialState: InitialState = {
       ? JSON.parse(localStorage.getItem(ISONBOARDED)!)
       : false,
   messages: {},
-  user: typeof window !== 'undefined' && localStorage.getItem(USER_INFO)
-    ? JSON.parse(localStorage.getItem(USER_INFO)!)
-    : {},
+  user:
+    typeof window !== 'undefined' && localStorage.getItem(USER_INFO)
+      ? JSON.parse(localStorage.getItem(USER_INFO)!)
+      : {},
 };
 
 const authSlice = createSlice({

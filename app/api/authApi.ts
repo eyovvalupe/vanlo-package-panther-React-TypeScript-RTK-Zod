@@ -131,9 +131,9 @@ export interface UpdateSettingsResponse {
 }
 
 export interface ChangeUserInfoRequest {
-  email: string,
-  firstName: string,
-  lastName: string,
+  email: string;
+  firstName: string;
+  lastName: string;
 }
 
 export interface ChangeUserInfoResponse {
@@ -143,7 +143,7 @@ export interface ChangeUserInfoResponse {
 }
 
 export interface CheckPasswordRequest {
-  password: string,
+  password: string;
 }
 
 export interface CheckPasswordResponse {
@@ -258,7 +258,7 @@ export const authApi = createApi({
             packing_gift: data.packing_lists,
             spreadsheet_export_format: data.spreadsheet_export,
             automatic_address_correction: data.address_correction,
-          }
+          },
         },
       }),
       invalidatesTags: ['User'],
