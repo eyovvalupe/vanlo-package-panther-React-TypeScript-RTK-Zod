@@ -1,13 +1,16 @@
 import { createSlice } from '@reduxjs/toolkit';
 import { authApi } from 'api/authApi';
+import { settingsApi } from 'api/settingsApi';
 
 const TOKEN_KEY = 'PACKAGE-PANTHER-X-API-TOKEN';
 const ISONBOARDED = 'ISONBOARDED';
+const USER_INFO = "USER_INFO";
 
 interface InitialState {
   token: string | null;
   isOnboarded: boolean;
   messages: { [key: string]: string };
+  user: object;
 }
 
 const initialState: InitialState = {
@@ -17,6 +20,9 @@ const initialState: InitialState = {
       ? JSON.parse(localStorage.getItem(ISONBOARDED)!)
       : false,
   messages: {},
+  user: typeof window !== 'undefined' && localStorage.getItem(USER_INFO)
+    ? JSON.parse(localStorage.getItem(USER_INFO)!)
+    : {},
 };
 
 const authSlice = createSlice({
@@ -26,11 +32,15 @@ const authSlice = createSlice({
     reset: (state) => {
       state.token = null;
       state.isOnboarded = false;
+      state.user = {};
       if (typeof window !== 'undefined') {
         localStorage.removeItem(TOKEN_KEY);
       }
       if (typeof window !== 'undefined') {
         localStorage.removeItem(ISONBOARDED);
+      }
+      if (typeof window !== 'undefined') {
+        localStorage.removeItem(USER_INFO);
       }
     },
   },
@@ -43,10 +53,12 @@ const authSlice = createSlice({
       // Directly update the state instead of dispatching
       state.token = payload.data.api_token ?? null; // fallback to null if undefined
       state.isOnboarded = payload.data.is_onboard ?? false; // fallback to false if undefined
+      state.user = payload.data.user ?? {};
 
       if (typeof window !== 'undefined' && state.token !== null) {
         localStorage.setItem(TOKEN_KEY, state.token);
         localStorage.setItem(ISONBOARDED, JSON.stringify(state.isOnboarded));
+        localStorage.setItem(USER_INFO, JSON.stringify(state.user));
       }
     });
 
@@ -69,6 +81,13 @@ const authSlice = createSlice({
       if (typeof window !== 'undefined' && state.token !== null) {
         localStorage.setItem(TOKEN_KEY, state.token);
         localStorage.setItem(ISONBOARDED, JSON.stringify(state.isOnboarded));
+      }
+    });
+
+    builder.addMatcher(settingsApi.endpoints.changeUserInfo.matchFulfilled, (state, { payload }) => {
+      state.user = payload.user;
+      if (typeof window !== 'undefined' && state.token !== null) {
+        localStorage.setItem(USER_INFO, JSON.stringify(state.user));
       }
     });
   },
