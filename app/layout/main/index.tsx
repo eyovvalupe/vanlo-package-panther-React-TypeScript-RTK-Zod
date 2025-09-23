@@ -8,10 +8,14 @@ import rates from './rates.svg';
 import logo from './logo.svg';
 import logoText from './logo-text.svg';
 import arrowLeft from './arrow-left.svg';
-
+import { useLocation } from 'react-router';
 import './MainLayout.scss';
 
 const MainLayout = () => {
+  const location = useLocation();
+  const pathName = ['connect']
+  const hide = pathName.some(name => location.pathname.includes(name));
+
   return (
     <html lang="en">
       <head>
@@ -30,7 +34,12 @@ const MainLayout = () => {
       </head>
       <body>
         <div className="layout">
-          <div className="m-nav-sidebar">
+          <div className={[
+            "m-nav-sidebar",
+            hide && "hide-sidebar"
+          ]
+            .filter(Boolean)
+            .join(' ')}>
             <div className="container">
               <div className="a-logo">
                 <img className="subtract-icon" alt="" src={logo} />

@@ -48,84 +48,72 @@ const Integrations = () => {
         name: 'Shopify',
         logo: Shopify,
         status: 'disconnected',
-        isVendorCard: false
       },
       {
         id: 'woocommerce',
         name: 'WooCommerce',
         logo: Woocommerce,
         status: 'disconnected',
-        isVendorCard: true
       },
       {
         id: 'magento',
         name: 'Magento',
         logo: Magento,
         status: 'disconnected',
-        isVendorCard: false
       },
       {
         id: 'bigcommerce',
         name: 'BigCommerce',
         logo: Bigcommerce,
         status: 'disconnected',
-        isVendorCard: false
       },
       {
         id: 'squarespace',
         name: 'Squarespace',
         logo: Squarespace,
         status: 'disconnected',
-        isVendorCard: false
       },
       {
         id: 'prestashop',
         name: 'PrestaShop',
         logo: Prestashop,
         status: 'disconnected',
-        isVendorCard: false
       },
       {
         id: 'zencart',
         name: 'Zen Cart',
         logo: Zencart,
         status: 'disconnected',
-        isVendorCard: false
       },
       {
         id: 'opencart',
         name: 'OpenCart',
         logo: Opencart,
         status: 'disconnected',
-        isVendorCard: false
       },
       {
         id: 'wix',
         name: 'Wix',
         logo: Wix,
         status: 'disconnected',
-        isVendorCard: false
       },
       {
         id: 'weebly',
         name: 'Weebly',
         logo: Weebly,
         status: 'disconnected',
-        isVendorCard: false
       },
       {
         id: 'volusion',
         name: 'Volusion',
         logo: Volusion,
         status: 'disconnected',
-        isVendorCard: false
       },
       {
         id: 'ecwid',
         name: 'Ecwid',
         logo: Ecwid,
         status: 'disconnected',
-        isVendorCard: false
       }
     ]
   )
@@ -161,16 +149,21 @@ const Integrations = () => {
   };
 
   const toggleConnection = (integrationId: string) => {
-    setIntegrations(prev => 
-      prev.map(integration => 
-        integration.id === integrationId 
-          ? { 
-              ...integration, 
-              status: integration.status === 'connected' ? 'disconnected' : 'connected' 
-            }
-          : integration
-      )
-    );
+    const integration = integrations.find(int => int.id === integrationId);
+    
+    if (integration?.status === 'disconnected') {
+      // Navigate to connect page instead of directly toggling
+      navigate(`/settings/integrations/connect/${integrationId}`);
+    } else {
+      // Disconnect the integration
+      setIntegrations(prev => 
+        prev.map(integration => 
+          integration.id === integrationId 
+            ? { ...integration, status: 'disconnected' }
+            : integration
+        )
+      );
+    }
   };
 
   const handleRequestIntegration = () => {
