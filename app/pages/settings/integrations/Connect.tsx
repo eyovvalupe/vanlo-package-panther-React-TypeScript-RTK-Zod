@@ -224,15 +224,15 @@ const Connect = () => {
               label={
                 <Box>
                   <Typography variant="body2" className="checkbox-label">
-                    Enable Package Panther's Tracking Emails for {id === 'cratejoy' ? 'Cratejoy\'s' : id === 'discogs' ? 'Discogs' : (id ? id.charAt(0).toUpperCase() + id.slice(1) : 'Integration')} shipments.
-                  </Typography>
-                  <Typography variant="caption" className="checkbox-note">
-                    {id === 'cratejoy' ?
-                      'Note: Cratejoy will automatically send its own tracking emails unless you turn them off in Cratejoy\'s Settings > Notifications > Shipment Notice' :
-                      id === 'subtly' ?
-                        'Recommended. If disabled, Subtly will send a message including tracking information.' :
-                        'Recommended. If disabled, Discogs will send a message including tracking information.'
-                    }
+                    Enable Package Panther's Tracking Emails for {id === 'cratejoy' ? 'Cratejoy\'s' : id === 'discogs' ? 'Discogs' : (id ? id.charAt(0).toUpperCase() + id.slice(1) : 'Integration')} shipments.&nbsp;
+                    <Typography variant="caption" className="checkbox-note">
+                      {id === 'cratejoy' ?
+                        'Note: Cratejoy will automatically send its own tracking emails unless you turn them off in Cratejoy\'s Settings > Notifications > Shipment Notice' :
+                        id === 'subtly' ?
+                          'Recommended. If disabled, Subtly will send a message including tracking information.' :
+                          'Recommended. If disabled, Discogs will send a message including tracking information.'
+                      }
+                    </Typography>
                   </Typography>
                 </Box>
               }

@@ -118,7 +118,7 @@
       .checkbox-group {
         display: flex;
         flex-direction: column;
-        
+
         .MuiFormControlLabel-root {
           align-items: flex-start;
           margin-bottom: 20px;
@@ -126,6 +126,7 @@
 
           .MuiButtonBase-root {
             padding: 0;
+            margin-top: 0 !important;
           }
 
           .custom-checkbox {
@@ -145,16 +146,17 @@
             font-style: normal;
             font-weight: 400;
             line-height: 24px;
+
+            .checkbox-note {
+              color: var(--text_color-text-secondary-dark-grey, #6D717F);
+              font-family: Inter;
+              font-size: 14px;
+              font-style: normal;
+              font-weight: 400;
+              line-height: 20px;
+            }
           }
 
-          .checkbox-note {
-            color: var(--text_color-text-secondary-dark-grey, #6D717F);
-            font-family: Inter;
-            font-size: 14px;
-            font-style: normal;
-            font-weight: 400;
-            line-height: 20px;
-          }
         }
       }
     }
