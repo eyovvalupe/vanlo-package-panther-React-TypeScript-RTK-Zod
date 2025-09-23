@@ -1,0 +1,212 @@
+.share-modal {
+  .MuiDialog-paper {
+    border-radius: 16px;
+    padding: 0;
+    max-width: 600px;
+    width: 100%;
+  }
+
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    border-bottom: none;
+
+    .modal-title {
+      color: var(--text_color-text-primary-black, #131927);
+      font-family: Inter;
+      font-size: 16px;
+      font-style: normal;
+      font-weight: 600;
+      line-height: 24px;
+    }
+
+    .close-button {
+      padding: 4px;
+      color: #6d717f;
+
+      &:hover {
+        background-color: #f3f4f6;
+      }
+    }
+  }
+
+  .modal-content {
+    padding: 0 24px 16px 24px;
+
+    .modal-description {
+      color: var(--text_color-text-secondary-dark-grey, #6D717F);
+      text-align: center;
+      font-family: Inter;
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 500;
+      line-height: 20px;
+      text-align: left;
+      margin-bottom: 16px;
+    }
+
+    .integration-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+
+      .integration-option {
+        display: flex;
+        padding: 8px 16px 8px 12px;
+        align-items: center;
+        gap: 8px;
+        align-self: stretch;
+        border-radius: 12px;
+        border: 1px solid var(--color-black-black-10, rgba(28, 37, 55, 0.10));
+        background: var(--color-white-white-100, #FFF);
+        margin: 0;
+
+        .MuiButtonBase-root {
+          padding: 0;
+          margin-right: 12px;
+        }
+
+        .custom-checkbox {
+          margin: 0;
+
+          &.Mui-checked {
+            color: #007dfe;
+          }
+        }
+
+        .MuiFormControlLabel-label {
+          overflow: hidden;
+          color: var(--text_color-text-primary-black, #131927);
+          text-overflow: ellipsis;
+          font-family: Inter;
+          font-size: 14px;
+          font-style: normal;
+          font-weight: 400;
+          line-height: 20px;
+        }
+      }
+    }
+
+    .other-input-section {
+      padding: 8px 12px;
+      border: 2px solid #007dfe;
+      border-radius: 12px;
+      background-color: #f8faff;
+      color: var(--text_color-text-grey, #9EA2AE);
+      font-family: Inter;
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: 20px;
+
+      .input-label {
+        color: var(--text_color-text-primary-black, #131927);
+        font-family: Inter;
+        font-size: 16px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 24px;
+
+        span {
+          color: red
+        }
+      }
+
+      .other-input {
+        .MuiOutlinedInput-root {
+          border-radius: var(--spacing_system-radius-sm, 12px);
+          border: 1px solid var(--Grey-200, #E5E7EA);
+          background: var(--Grey-50, #F9FAFB);
+
+
+          &:hover .MuiOutlinedInput-notchedOutline {
+            border-color: #d1d5db;
+          }
+
+          &.Mui-focused .MuiOutlinedInput-notchedOutline {
+            border-color: #222324;
+            border-width: 1px;
+          }
+        }
+
+        .MuiInputBase-input {
+          font-family: Inter;
+          font-size: 14px;
+          color: #131927;
+
+          &::placeholder {
+            color: #9ca3af;
+            opacity: 1;
+          }
+        }
+      }
+    }
+
+    .success-content {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 20px 0;
+
+      .success-icon {
+        color: #10b981;
+        font-size: 24px;
+      }
+
+      .success-message {
+        color: var(--text_color-text-secondary-dark-grey, #6D717F);
+        text-align: center;
+        font-family: Inter;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 20px;
+      }
+    }
+  }
+
+  .modal-actions {
+    padding: 8px 24px;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+
+    .cancel-button {
+      color: #007dfe;
+      font-family: Inter;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 16px;
+      text-transform: none;
+      padding: 0;
+
+      &:hover {
+        background-color: #f3f4f6;
+      }
+    }
+
+    .submit-button,
+    .done-button {
+      background-color: #007dfe;
+      color: white;
+      font-family: Inter;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 16px;
+      text-transform: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+
+      &:hover {
+        background-color: #0066cc;
+      }
+
+      &:disabled {
+        background-color: #e5e7ea;
+        color: #9ca3af;
+      }
+    }
+  }
+}

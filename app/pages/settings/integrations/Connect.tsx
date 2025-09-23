@@ -12,12 +12,13 @@ import {
   MenuItem
 } from '@mui/material';
 import { useNavigate, useParams } from 'react-router';
+import ShareModal from './Share';
 import './Connect.scss';
 
 const Connect = () => {
   const navigate = useNavigate();
   const { id } = useParams();
-
+  const [showShareModal, setShowShareModal] = useState(false);
   const [formData, setFormData] = useState({
     sourceName: '',
     url: '',
@@ -39,8 +40,9 @@ const Connect = () => {
   };
 
   const handleSaveConnection = () => {
-    console.log('Saving connection:', formData);
-    navigate('/settings/integrations');
+    setShowShareModal(true);
+    // console.log('Saving connection:', formData);
+    // navigate('/settings/integrations');
   };
 
   const getIntegrationConfig = () => {
@@ -301,6 +303,7 @@ const Connect = () => {
           Save Connection
         </Button>
       </Box>
+      <ShareModal open={showShareModal} onClose={() => setShowShareModal(false)} />
     </Box>
   );
 };
