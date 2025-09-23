@@ -35,6 +35,7 @@ import Weebly from 'assets/logos/Weebly.svg'
 import Volusion from 'assets/logos/Volusion.svg'
 import Ecwid from 'assets/logos/Ecwid.svg'
 import './Integrations.scss';
+import ShareModal from './Share';
 
 const Integrations = () => {
   const navigate = useNavigate();
@@ -118,6 +119,8 @@ const Integrations = () => {
     ]
   )
 
+  const [showShareModal, setShowShareModal] = useState(false);
+
   const handleMenuOpen = (event: React.MouseEvent<HTMLElement>, integrationId: string) => {
     setAnchorEl(event.currentTarget);
     setSelectedIntegration(integrationId);
@@ -167,7 +170,7 @@ const Integrations = () => {
   };
 
   const handleRequestIntegration = () => {
-    console.log('Request new integration');
+    setShowShareModal(true);
   };
 
   return (
@@ -288,6 +291,7 @@ const Integrations = () => {
           <ListItemText>Delete</ListItemText>
         </MenuItem>
       </Menu>
+      <ShareModal open={showShareModal} onClose={() => setShowShareModal(false)} />
     </Box>
   );
 };
