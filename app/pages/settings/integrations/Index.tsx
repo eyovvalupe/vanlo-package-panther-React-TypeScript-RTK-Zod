@@ -152,8 +152,8 @@ const Integrations = () => {
     const integration = integrations.find(int => int.id === integrationId);
     
     if (integration?.status === 'disconnected') {
-      // Navigate to connect page instead of directly toggling
-      navigate(`/settings/integrations/connect/${integrationId}`);
+      // Navigate to connect page with integration id
+      navigate(`/settings/integrations/connect/${integration.id}`);
     } else {
       // Disconnect the integration
       setIntegrations(prev => 

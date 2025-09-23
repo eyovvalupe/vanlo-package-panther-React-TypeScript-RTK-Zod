@@ -116,6 +116,9 @@
       }
 
       .checkbox-group {
+        display: flex;
+        flex-direction: column;
+        
         .MuiFormControlLabel-root {
           align-items: flex-start;
           margin-bottom: 20px;
