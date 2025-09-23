@@ -139,7 +139,7 @@ const Integrations = () => {
   };
 
   const handleViewOrders = () => {
-    console.log('View orders for:', selectedIntegration);
+    navigate(`/settings/integrations/import/${selectedIntegration}`);
     handleMenuClose();
   };
 
