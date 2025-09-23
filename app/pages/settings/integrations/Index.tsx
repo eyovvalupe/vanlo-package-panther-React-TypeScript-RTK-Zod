@@ -129,7 +129,7 @@ const Integrations = () => {
   };
 
   const handleEdit = () => {
-    console.log('Edit integration:', selectedIntegration);
+    navigate(`/settings/integrations/edit/${selectedIntegration}`);
     handleMenuClose();
   };
 

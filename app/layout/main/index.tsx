@@ -13,7 +13,7 @@ import './MainLayout.scss';
 
 const MainLayout = () => {
   const location = useLocation();
-  const pathName = ['connect']
+  const pathName = ['connect', 'edit']
   const hide = pathName.some(name => location.pathname.includes(name));
 
   return (

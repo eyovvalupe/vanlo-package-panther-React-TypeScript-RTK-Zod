@@ -33,6 +33,7 @@ export default [
         route('general', './pages/settings/General/Index.tsx'),
         route('integrations', './pages/settings/Integrations/Index.tsx'),
         route('integrations/connect/:id', './pages/settings/integrations/Connect.tsx'),
+        route('integrations/edit/:id', './pages/settings/integrations/Edit.tsx'),
       ]),
     ]),
   ]),
