@@ -90,6 +90,16 @@
           }
         }
 
+        &.disabled {
+          opacity: 0.6;
+          
+          .connect-button,
+          .disconnect-button {
+            opacity: 0.5;
+            cursor: not-allowed;
+          }
+        }
+
         .card-content {
           padding: 24px 16px;
           height: 100%;

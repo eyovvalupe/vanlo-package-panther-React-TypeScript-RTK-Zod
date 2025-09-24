@@ -56,66 +56,90 @@ const Integrations = () => {
   const user = useSelector((state: RootState) => state.auth.user) as UserWithConnections | null;
   const connectionList = useSelector((state: RootState) => state.connection.connectionList);
   console.log(connectionList)
-  const [integrations] = useState([
+  const [integrations, setIntegrations] = useState([
     {
       id: 'shopify',
       name: 'Shopify',
       logo: Shopify,
+      status: 'disconnected',
+      disabled: false,
     },
     {
       id: 'woocommerce',
       name: 'WooCommerce',
       logo: Woocommerce,
+      status: 'disconnected',
+      disabled: false,
     },
     {
       id: 'magento',
       name: 'Magento',
       logo: Magento,
+      status: 'disconnected',
+      disabled: false,
     },
     {
       id: 'bigcommerce',
       name: 'BigCommerce',
       logo: Bigcommerce,
+      status: 'disconnected',
+      disabled: false,
     },
     {
       id: 'squarespace',
       name: 'Squarespace',
       logo: Squarespace,
+      status: 'disconnected',
+      disabled: false,
     },
     {
       id: 'prestashop',
       name: 'PrestaShop',
       logo: Prestashop,
+      status: 'disconnected',
+      disabled: false,
     },
     {
       id: 'shipstation',
       name: 'ShipStation',
       logo: Zencart,
+      status: 'disconnected',
+      disabled: false,
     },
     {
       id: 'opencart',
       name: 'OpenCart',
       logo: Opencart,
+      status: 'disconnected',
+      disabled: false,
     },
     {
       id: 'wix',
       name: 'Wix',
       logo: Wix,
+      status: 'disconnected',
+      disabled: false,
     },
     {
       id: 'weebly',
       name: 'Weebly',
       logo: Weebly,
+      status: 'disconnected',
+      disabled: false,
     },
     {
       id: 'volusion',
       name: 'Volusion',
       logo: Volusion,
+      status: 'disconnected',
+      disabled: false,
     },
     {
       id: 'walmart',
       name: 'Walmart',
       logo: Ecwid,
+      status: 'disconnected',
+      disabled: false,
     }
   ]);
 
@@ -137,7 +161,13 @@ const Integrations = () => {
   };
 
   const handleDisable = () => {
-    console.log('Disable integration:', selectedIntegration);
+    setIntegrations(prev => 
+      prev.map(integration => 
+        integration.id === selectedIntegration 
+          ? { ...integration, disabled: !integration.disabled }
+          : integration
+      )
+    );
     handleMenuClose();
   };
 
@@ -147,12 +177,18 @@ const Integrations = () => {
   };
 
   const handleDelete = () => {
+    const integration = integrations.find(int => int.id === selectedIntegration);
+    if (integration?.disabled) return; // Prevent action if disabled
+
     const data = user?.shop_list.filter((shop: any) => shop?.toLowerCase() !== selectedIntegration?.toLowerCase());
     updateShopList({ shop_list: data ?? [] }).unwrap();
     handleMenuClose();
   };
 
   const toggleConnection = (integrationId: string) => {
+    const integration = integrations.find(int => int.id === integrationId);
+    if (integration?.disabled) return; // Prevent action if disabled
+
     const connected = connectionList.some((connection: any) =>
       connection?.shop?.toLowerCase() === integrationId.toLowerCase()
     );
@@ -219,7 +255,7 @@ const Integrations = () => {
           {filteredIntegrations.length ? (
             filteredIntegrations.map((integration) => (
               <Grid item key={integration.id} className="integration-grid">
-                <Card className={`integration-card`}>
+                <Card className={`integration-card ${integration.disabled ? 'disabled' : ''}`}>
                   <CardContent className="card-content">
                     <Box className="card-header">
                       <Box className="logo-container">
@@ -245,6 +281,7 @@ const Integrations = () => {
                           variant="outlined"
                           onClick={() => toggleConnection(integration.id)}
                           className="disconnect-button"
+                          disabled={integration.disabled}
                           fullWidth
                         >
                           Disconnect
@@ -254,6 +291,7 @@ const Integrations = () => {
                           variant="contained"
                           onClick={() => toggleConnection(integration.id)}
                           className="connect-button"
+                          disabled={integration.disabled}
                           fullWidth
                         >
                           Connect
@@ -295,9 +333,15 @@ const Integrations = () => {
 
         <MenuItem onClick={handleDisable} className="menu-item disable">
           <ListItemIcon>
-            <Block />
+            {integrations.find(int => int.id === selectedIntegration)?.disabled ? (
+              <Visibility />
+            ) : (
+              <Block />
+            )}
           </ListItemIcon>
-          <ListItemText>Disable</ListItemText>
+          <ListItemText>
+            {integrations.find(int => int.id === selectedIntegration)?.disabled ? 'Visible' : 'Disable'}
+          </ListItemText>
         </MenuItem>
 
         <MenuItem onClick={handleViewOrders} className="menu-item view-orders">
