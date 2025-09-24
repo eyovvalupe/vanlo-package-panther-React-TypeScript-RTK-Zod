@@ -43,12 +43,12 @@ const EditIntegration = () => {
     enableAutoRefresh: true,
     rubber_stamp1: 'Not Mapped',
     rubber_stamp2: 'Not Mapped',
-    rubber_stamp3: 'Not Mapped'
+    rubber_stamp3: 'Not Mapped',
   });
 
   useEffect(() => {
     getConnectionList();
-  }, [])
+  }, []);
 
   useEffect(() => {
     setFormData({
@@ -66,14 +66,14 @@ const EditIntegration = () => {
       enableAutoRefresh: true,
       rubber_stamp1: 'Not Mapped',
       rubber_stamp2: 'Not Mapped',
-      rubber_stamp3: 'Not Mapped'
-    })
-  }, [integration])
+      rubber_stamp3: 'Not Mapped',
+    });
+  }, [integration]);
 
-  useEffect
+  useEffect;
 
   const handleInputChange = (field: string, value: string | boolean) => {
-    setFormData(prev => ({ ...prev, [field]: value }));
+    setFormData((prev) => ({ ...prev, [field]: value }));
   };
 
   const handleCancel = () => {
@@ -81,12 +81,23 @@ const EditIntegration = () => {
   };
 
   const handleSaveConnection = async () => {
-    const { enableTrackingEmails, dontImportFutureBatches, enableAutoRefresh, rubber_stamp1, rubber_stamp2, rubber_stamp3, status_to_import, ...rest } = formData;
+    const {
+      enableTrackingEmails,
+      dontImportFutureBatches,
+      enableAutoRefresh,
+      rubber_stamp1,
+      rubber_stamp2,
+      rubber_stamp3,
+      status_to_import,
+      ...rest
+    } = formData;
     const credentials = Object.fromEntries(
       Object.entries(rest).filter(([_, value]) => value !== '' && value !== null && value !== undefined)
     );
     const options = Object.fromEntries(
-      Object.entries({ status_to_import, rubber_stamp1, rubber_stamp2, rubber_stamp3 }).filter(([_, value]) => value !== '' && value !== null && value !== undefined)
+      Object.entries({ status_to_import, rubber_stamp1, rubber_stamp2, rubber_stamp3 }).filter(
+        ([_, value]) => value !== '' && value !== null && value !== undefined
+      )
     );
     const data: UpdateConnectionRequest = {
       id: integration.id,
@@ -99,14 +110,16 @@ const EditIntegration = () => {
         internal: {},
         options,
         shop: id,
-      }
-    }
-    await updateConnection(data).unwrap().then(res => {
-      if (res.success) {
-        toast.success(res.message)
-        navigate('/settings/integrations');
-      }
-    });
+      },
+    };
+    await updateConnection(data)
+      .unwrap()
+      .then((res) => {
+        if (res.success) {
+          toast.success(res.message);
+          navigate('/settings/integrations');
+        }
+      });
   };
 
   const rubberStampOptions = [
@@ -126,58 +139,64 @@ const EditIntegration = () => {
     'State',
     'Zipcode',
     'Country',
-    'Batch Name'
+    'Batch Name',
   ];
   const getIntegrationConfig = () => {
     switch (id) {
       case 'woocommerce':
         return {
           title: 'Connect New WooCommerce Shop',
-          description: 'Learn more about Pirate Ship\'s WooCommerce integration and the minimum setup requirements.',
+          description: "Learn more about Pirate Ship's WooCommerce integration and the minimum setup requirements.",
           fields: ['url'],
-          hasStatusSelect: false
+          hasStatusSelect: false,
         };
       case 'shopify':
         return {
           title: 'Connect New Shopify Account',
-          description: 'To integrate with Shopify, go to the Shopify App Store, copy your API key, and enter it below. Learn more here!',
+          description:
+            'To integrate with Shopify, go to the Shopify App Store, copy your API key, and enter it below. Learn more here!',
           fields: ['Shop'],
-          hasStatusSelect: true
+          hasStatusSelect: true,
         };
       case 'squarespace':
         return {
           title: 'Connect New Squarespace Account',
-          description: 'To integrate with Squarespace, login to your Squarespace Dashboard, click Settings > Advanced > Developer API Keys, and then click Generate Key. Give your key a nickname, and under Permissions select Orders > Read & Write. Copy/paste the API key they give you below. Note: You will need the Advanced Commerce plan to be able to access the API Settings area in Squarespace.',
+          description:
+            'To integrate with Squarespace, login to your Squarespace Dashboard, click Settings > Advanced > Developer API Keys, and then click Generate Key. Give your key a nickname, and under Permissions select Orders > Read & Write. Copy/paste the API key they give you below. Note: You will need the Advanced Commerce plan to be able to access the API Settings area in Squarespace.',
           fields: [],
-          hasStatusSelect: true
+          hasStatusSelect: true,
         };
       case 'wix':
         return {
           title: 'Connect New Wix Account',
-          description: 'To integrate with Wix, login to your Wix Dashboard, click Settings > Advanced > Developer API Keys, and then click Generate Key. Give your key a nickname, and under Permissions select Orders > Read & Write. Copy/paste the API key they give you below. Note: You will need the Advanced Commerce plan to be able to access the API Settings area in Wix.',
+          description:
+            'To integrate with Wix, login to your Wix Dashboard, click Settings > Advanced > Developer API Keys, and then click Generate Key. Give your key a nickname, and under Permissions select Orders > Read & Write. Copy/paste the API key they give you below. Note: You will need the Advanced Commerce plan to be able to access the API Settings area in Wix.',
           fields: [],
-          hasStatusSelect: true
+          hasStatusSelect: true,
         };
       case 'ebay':
         return {
           title: 'Connect New eBay Account',
-          description: 'To integrate with eBay, login to your eBay Dashboard, click Settings > Advanced > Developer API Keys, and then click Generate Key. Give your key a nickname, and under Permissions select Orders > Read & Write. Copy/paste the API key they give you below. Note: You will need the Advanced Commerce plan to be able to access the API Settings area in eBay.',
+          description:
+            'To integrate with eBay, login to your eBay Dashboard, click Settings > Advanced > Developer API Keys, and then click Generate Key. Give your key a nickname, and under Permissions select Orders > Read & Write. Copy/paste the API key they give you below. Note: You will need the Advanced Commerce plan to be able to access the API Settings area in eBay.',
           fields: [],
-          hasStatusSelect: false
+          hasStatusSelect: false,
         };
       case 'bigcommerce':
         return {
           title: 'Connect New BigCommerce Account',
-          description: 'To integrate with BigCommerce, go to your Discogs API settings, and generate a new token. Enter the token that they give you below.',
+          description:
+            'To integrate with BigCommerce, go to your Discogs API settings, and generate a new token. Enter the token that they give you below.',
           fields: ['apiPath', 'accessToken'],
-          hasStatusSelect: true
+          hasStatusSelect: true,
         };
       case 'shipstation':
         return {
           title: 'Connect New ShipStation Account',
-          description: 'To integrate with ShipStation, go to your ShipStation dashboard\'s Settings / API page, and generate a new key. Enter the Client ID and Client Secret Key that they give you below. Learn more here!',
+          description:
+            "To integrate with ShipStation, go to your ShipStation dashboard's Settings / API page, and generate a new key. Enter the Client ID and Client Secret Key that they give you below. Learn more here!",
           fields: ['Key', 'Secret'],
-          hasStatusSelect: true
+          hasStatusSelect: true,
         };
       default:
         const safeId = id ?? 'Integration';
@@ -185,7 +204,7 @@ const EditIntegration = () => {
           title: `Connect New ${safeId.charAt(0).toUpperCase() + safeId.slice(1)} Account`,
           description: 'Configure your integration settings below.',
           fields: ['sourceName'],
-          hasStatusSelect: false
+          hasStatusSelect: false,
         };
     }
   };
@@ -371,7 +390,11 @@ const EditIntegration = () => {
             Map Rubber Stamps (optional)
           </Typography>
           <Typography variant="body2" className="section-note">
-            Print extra information on the label (max 25 characters per field for USPS / 35 characters for UPS. If your data is longer, it will go onto the next line, and truncate once there's no more room). <Link href="#" className="learn-more-link">Learn more.</Link>
+            Print extra information on the label (max 25 characters per field for USPS / 35 characters for UPS. If your
+            data is longer, it will go onto the next line, and truncate once there's no more room).{' '}
+            <Link href="#" className="learn-more-link">
+              Learn more.
+            </Link>
           </Typography>
           <Typography variant="body2" className="section-note">
             Note: Rubber Stamps cannot be added to international labels.
@@ -440,18 +463,10 @@ const EditIntegration = () => {
       </Box>
 
       <Box className="form-actions">
-        <Button
-          variant="text"
-          onClick={handleCancel}
-          className="cancel-button"
-        >
+        <Button variant="text" onClick={handleCancel} className="cancel-button">
           Cancel
         </Button>
-        <Button
-          variant="contained"
-          onClick={handleSaveConnection}
-          className="save-button"
-        >
+        <Button variant="contained" onClick={handleSaveConnection} className="save-button">
           Save Connection
         </Button>
       </Box>

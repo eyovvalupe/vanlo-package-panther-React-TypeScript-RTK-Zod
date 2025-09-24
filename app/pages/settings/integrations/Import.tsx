@@ -16,15 +16,9 @@ import {
   Paper,
   Menu,
   MenuItem,
-  Chip
+  Chip,
 } from '@mui/material';
-import {
-  Close,
-  Search,
-  Refresh,
-  KeyboardArrowDown,
-  UnfoldMore
-} from '@mui/icons-material';
+import { Close, Search, Refresh, KeyboardArrowDown, UnfoldMore } from '@mui/icons-material';
 import { useSelector } from 'react-redux';
 import type { RootState } from 'store';
 import { useGetConnectionListMutation } from 'api/connectionApi';
@@ -49,7 +43,7 @@ const ImportOrders = () => {
       orderItemsSku: '',
       address: 'John Smith\n1233 Remount Road 1\nCharleston\nSC 29406',
       fullName: 'John Smith',
-      status: 'Get Rates'
+      status: 'Get Rates',
     },
     {
       id: '2',
@@ -59,8 +53,8 @@ const ImportOrders = () => {
       orderItemsSku: '',
       address: 'Emily Carter\n742 Maple Avenue Apt 4B\nNewark NJ\n07102',
       fullName: 'Emily Carter',
-      status: 'Get Rates'
-    }
+      status: 'Get Rates',
+    },
   ]);
 
   useEffect(() => {
@@ -81,7 +75,7 @@ const ImportOrders = () => {
 
   const handleSelectAll = (checked: boolean) => {
     if (checked) {
-      setSelectedOrders(orders.map(order => order.id));
+      setSelectedOrders(orders.map((order) => order.id));
     } else {
       setSelectedOrders([]);
     }
@@ -89,9 +83,9 @@ const ImportOrders = () => {
 
   const handleSelectOrder = (orderId: string, checked: boolean) => {
     if (checked) {
-      setSelectedOrders(prev => [...prev, orderId]);
+      setSelectedOrders((prev) => [...prev, orderId]);
     } else {
-      setSelectedOrders(prev => prev.filter(id => id !== orderId));
+      setSelectedOrders((prev) => prev.filter((id) => id !== orderId));
     }
   };
 
@@ -125,9 +119,7 @@ const ImportOrders = () => {
       {/* Search and Actions Bar */}
       <Box className="search-actions-bar">
         <Box className="search-section">
-          <Typography className='search-label'>
-            Search by Name, Email, OrderID, Items, etc...
-          </Typography>
+          <Typography className="search-label">Search by Name, Email, OrderID, Items, etc...</Typography>
           <Box className="search-action">
             <TextField
               value={searchQuery}
@@ -138,15 +130,11 @@ const ImportOrders = () => {
                   <IconButton onClick={handleSearch} className="search-button">
                     <Search />
                   </IconButton>
-                )
+                ),
               }}
             />
             <Box className="actions-section">
-              <Button
-                startIcon={<Refresh />}
-                onClick={handleRefreshData}
-                className="refresh-button"
-              >
+              <Button startIcon={<Refresh />} onClick={handleRefreshData} className="refresh-button">
                 Refresh Data
               </Button>
 
@@ -166,8 +154,6 @@ const ImportOrders = () => {
             </Box>
           </Box>
         </Box>
-
-
       </Box>
 
       {/* Orders Table */}
@@ -239,31 +225,14 @@ const ImportOrders = () => {
                 </TableCell>
                 <TableCell className="actions-cell">
                   <Box className="action-buttons">
-                    <Chip
-                      label="Get Rates"
-                      className="get-rates-chip"
-                      size="small"
-                    />
-                    <Chip
-                      label="Ignore"
-                      className="ignore-chip"
-                      size="small"
-                      variant="outlined"
-                    />
+                    <Chip label="Get Rates" className="get-rates-chip" size="small" />
+                    <Chip label="Ignore" className="ignore-chip" size="small" variant="outlined" />
                   </Box>
                 </TableCell>
-                <TableCell className="order-data-cell">
-                  {order.orderDate}
-                </TableCell>
-                <TableCell className="order-items-detailed-cell">
-                  {order.orderItemsDetailed}
-                </TableCell>
-                <TableCell className="order-items-cell">
-                  {order.orderItems}
-                </TableCell>
-                <TableCell className="order-items-sku-cell">
-                  {order.orderItemsSku || '-'}
-                </TableCell>
+                <TableCell className="order-data-cell">{order.orderDate}</TableCell>
+                <TableCell className="order-items-detailed-cell">{order.orderItemsDetailed}</TableCell>
+                <TableCell className="order-items-cell">{order.orderItems}</TableCell>
+                <TableCell className="order-items-sku-cell">{order.orderItemsSku || '-'}</TableCell>
                 <TableCell className="address-cell">
                   <Typography variant="body2" className="address-text">
                     {order.address.split('\n').map((line, index) => (
@@ -274,9 +243,7 @@ const ImportOrders = () => {
                     ))}
                   </Typography>
                 </TableCell>
-                <TableCell className="full-name-cell">
-                  {order.fullName}
-                </TableCell>
+                <TableCell className="full-name-cell">{order.fullName}</TableCell>
               </TableRow>
             ))}
           </TableBody>

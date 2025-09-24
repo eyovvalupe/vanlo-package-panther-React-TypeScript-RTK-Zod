@@ -92,7 +92,7 @@
 
         &.disabled {
           opacity: 0.6;
-          
+
           .connect-button,
           .disconnect-button {
             opacity: 0.5;
@@ -131,7 +131,7 @@
             }
 
             .menu-button {
-              color: #1C2537;
+              color: #1c2537;
               padding: 4px;
 
               &:hover {
@@ -160,9 +160,9 @@
               align-items: center;
               align-self: stretch;
               border-radius: var(--spacing_system-radius-xs, 8px);
-              border: 1.5px solid var(--button_color-Primery, #007DFE);
-              background: var(--surface_color-white, #FFF);
-              color: var(--button_color-Primery, #007DFE);
+              border: 1.5px solid var(--button_color-Primery, #007dfe);
+              background: var(--surface_color-white, #fff);
+              color: var(--button_color-Primery, #007dfe);
               text-align: center;
               font-family: Inter;
               font-size: 12px;
@@ -185,9 +185,9 @@
               align-items: center;
               align-self: stretch;
               border-radius: var(--spacing_system-radius-xs, 8px);
-              border: 1.5px solid var(--button_color-secondary, #1C2537);
-              background: var(--surface_color-white, #FFF);
-              color: var(--button_color-secondary, #1C2537);
+              border: 1.5px solid var(--button_color-secondary, #1c2537);
+              background: var(--surface_color-white, #fff);
+              color: var(--button_color-secondary, #1c2537);
               text-align: center;
               font-family: Inter;
               font-size: 12px;

@@ -111,7 +111,7 @@
           gap: 16px;
 
           .refresh-button {
-            color: var(--button_color-Primery, #007DFE);
+            color: var(--button_color-Primery, #007dfe);
             text-align: center;
             font-family: Inter;
             font-size: 16px;
@@ -132,9 +132,9 @@
             justify-content: center;
             align-items: center;
             border-radius: var(--spacing_system-radius-sm, 12px);
-            border: 1.5px solid var(--button_color-Primery, #007DFE);
-            background: var(--surface_color-white, #FFF);
-            color: var(--button_color-Primery, #007DFE);
+            border: 1.5px solid var(--button_color-Primery, #007dfe);
+            background: var(--surface_color-white, #fff);
+            color: var(--button_color-Primery, #007dfe);
             text-align: center;
             font-family: Inter;
             font-size: 16px;
@@ -162,8 +162,8 @@
             justify-content: center;
             align-items: center;
             border-radius: var(--spacing_system-radius-sm, 12px);
-            background: var(--Grey-200, #E5E7EA);
-            color: var(--text_color-text-disabled, #9EA2AE);
+            background: var(--Grey-200, #e5e7ea);
+            color: var(--text_color-text-disabled, #9ea2ae);
             text-align: center;
             font-family: Inter;
             font-size: 16px;
@@ -174,7 +174,6 @@
         }
       }
     }
-
   }
 
   .orders-table-container {

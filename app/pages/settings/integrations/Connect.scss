@@ -24,7 +24,7 @@
     flex: 1;
 
     .page-description {
-      color: var(--text_color-text-secondary-dark-grey, #6D717F);
+      color: var(--text_color-text-secondary-dark-grey, #6d717f);
       font-family: Inter;
       font-size: 14px;
       font-style: normal;
@@ -33,7 +33,7 @@
       margin-bottom: 24px;
 
       .learn-more-link {
-        color: var(--button_color-Primery, #007DFE);
+        color: var(--button_color-Primery, #007dfe);
         font-family: Inter;
         font-size: 14px;
         font-style: normal;
@@ -152,7 +152,7 @@
             line-height: 24px;
 
             .checkbox-note {
-              color: var(--text_color-text-secondary-dark-grey, #6D717F);
+              color: var(--text_color-text-secondary-dark-grey, #6d717f);
               font-family: Inter;
               font-size: 14px;
               font-style: normal;
@@ -160,11 +160,9 @@
               line-height: 20px;
             }
           }
-
         }
       }
     }
-
   }
 
   .page-footer {
@@ -176,7 +174,7 @@
     padding-top: 24px;
 
     .cancel-button {
-      color: var(--button_color-Primery, #007DFE);
+      color: var(--button_color-Primery, #007dfe);
       text-align: center;
       font-family: Inter;
       font-size: 16px;
@@ -199,8 +197,8 @@
       justify-content: center;
       align-items: center;
       border-radius: var(--spacing_system-radius-sm, 12px);
-      background: var(--button_color-Primery, #007DFE);
-      color: var(--text_color-text-primary-white, #FFF);
+      background: var(--button_color-Primery, #007dfe);
+      color: var(--text_color-text-primary-white, #fff);
       text-align: center;
       font-family: Inter;
       font-size: 16px;

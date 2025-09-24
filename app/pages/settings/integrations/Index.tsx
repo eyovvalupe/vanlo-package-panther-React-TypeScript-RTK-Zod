@@ -9,29 +9,26 @@ import {
   CardContent,
   Menu,
   MenuItem,
-  ListItemText
+  ListItemText,
 } from '@mui/material';
-import {
-  ArrowBack,
-  MoreVert,
-} from '@mui/icons-material';
+import { ArrowBack, MoreVert } from '@mui/icons-material';
 import { useNavigate } from 'react-router';
 import { useGetConnectionListMutation } from 'api/connectionApi';
 import { useSelector } from 'react-redux';
 import type { RootState } from 'store';
 import Avatar from 'components/Avatar';
 import Shopify from 'assets/logos/shopify.svg';
-import Woocommerce from 'assets/logos/Woocommerce.svg'
-import Magento from 'assets/logos/Magento.svg'
-import Bigcommerce from 'assets/logos/Bigcommerce.svg'
-import Squarespace from 'assets/logos/Squarespace.svg'
-import Prestashop from 'assets/logos/Prestashop.svg'
-import Zencart from 'assets/logos/zencart.svg'
-import Opencart from 'assets/logos/Opencart.svg'
-import Wix from 'assets/logos/Wix.svg'
-import Weebly from 'assets/logos/Weebly.svg'
-import Volusion from 'assets/logos/Volusion.svg'
-import Ecwid from 'assets/logos/Ecwid.svg'
+import Woocommerce from 'assets/logos/Woocommerce.svg';
+import Magento from 'assets/logos/Magento.svg';
+import Bigcommerce from 'assets/logos/Bigcommerce.svg';
+import Squarespace from 'assets/logos/Squarespace.svg';
+import Prestashop from 'assets/logos/Prestashop.svg';
+import Zencart from 'assets/logos/zencart.svg';
+import Opencart from 'assets/logos/Opencart.svg';
+import Wix from 'assets/logos/Wix.svg';
+import Weebly from 'assets/logos/Weebly.svg';
+import Volusion from 'assets/logos/Volusion.svg';
+import Ecwid from 'assets/logos/Ecwid.svg';
 import ShareModal from './Share';
 import { useUpdateShopListMutation } from 'api/authApi';
 import { useDeleteConnectionMutation } from 'api/connectionApi';
@@ -134,7 +131,7 @@ const Integrations = () => {
       logo: Ecwid,
       status: 'disconnected',
       disabled: false,
-    }
+    },
   ]);
 
   const [showShareModal, setShowShareModal] = useState(false);
@@ -150,23 +147,21 @@ const Integrations = () => {
   };
 
   const handleEdit = () => {
-    const integration = integrations.find(int => int.id === selectedIntegration);
-    const isConnected = connectionList.some((connection: any) =>
-      connection?.shop?.toLowerCase() === selectedIntegration?.toLowerCase()
+    const integration = integrations.find((int) => int.id === selectedIntegration);
+    const isConnected = connectionList.some(
+      (connection: any) => connection?.shop?.toLowerCase() === selectedIntegration?.toLowerCase()
     );
-    
+
     if (!isConnected || integration?.disabled) return; // Prevent action if not connected or disabled
-    
+
     navigate(`/settings/integrations/edit/${selectedIntegration}`);
     handleMenuClose();
   };
 
   const handleDisable = () => {
-    setIntegrations(prev => 
-      prev.map(integration => 
-        integration.id === selectedIntegration 
-          ? { ...integration, disabled: !integration.disabled }
-          : integration
+    setIntegrations((prev) =>
+      prev.map((integration) =>
+        integration.id === selectedIntegration ? { ...integration, disabled: !integration.disabled } : integration
       )
     );
     handleMenuClose();
@@ -178,7 +173,7 @@ const Integrations = () => {
   };
 
   const handleDelete = () => {
-    const integration = integrations.find(int => int.id === selectedIntegration);
+    const integration = integrations.find((int) => int.id === selectedIntegration);
     if (integration?.disabled) return; // Prevent action if disabled
 
     const data = user?.shop_list.filter((shop: any) => shop?.toLowerCase() !== selectedIntegration?.toLowerCase());
@@ -187,18 +182,18 @@ const Integrations = () => {
   };
 
   const toggleConnection = (integrationId: string) => {
-    const integration = integrations.find(int => int.id === integrationId);
+    const integration = integrations.find((int) => int.id === integrationId);
     if (integration?.disabled) return; // Prevent action if disabled
 
-    const connected = connectionList.some((connection: any) =>
-      connection?.shop?.toLowerCase() === integrationId.toLowerCase()
+    const connected = connectionList.some(
+      (connection: any) => connection?.shop?.toLowerCase() === integrationId.toLowerCase()
     );
 
     if (!connected) {
       navigate(`/settings/integrations/connect/${integrationId}`);
     } else {
-      const filtered = connectionList.filter((connection: any) =>
-        connection?.shop?.toLowerCase() === integrationId.toLowerCase()
+      const filtered = connectionList.filter(
+        (connection: any) => connection?.shop?.toLowerCase() === integrationId.toLowerCase()
       );
       filtered.map(async (connection: any) => {
         await deleteConnection(connection.id).unwrap();
@@ -216,14 +211,12 @@ const Integrations = () => {
   }, []);
 
   // Filter integrations to only show those that exist in user's shop_list
-  const filteredIntegrations = integrations.filter(integration => {
+  const filteredIntegrations = integrations.filter((integration) => {
     if (!user?.shop_list || user.shop_list.length === 0) {
       return false; // Don't show any integrations if no shop_list
     }
 
-    return user.shop_list.some((shop: any) =>
-      shop?.toLowerCase() === integration.id.toLowerCase()
-    );
+    return user.shop_list.some((shop: any) => shop?.toLowerCase() === integration.id.toLowerCase());
   });
 
   return (
@@ -239,11 +232,7 @@ const Integrations = () => {
           </Typography>
         </Box>
         <Box className="header-right">
-          <Button
-            variant="contained"
-            onClick={handleRequestIntegration}
-            className="request-button"
-          >
+          <Button variant="contained" onClick={handleRequestIntegration} className="request-button">
             Request Integration
           </Button>
           <Avatar isOnline={false} username={'A'} />
@@ -262,10 +251,7 @@ const Integrations = () => {
                       <Box className="logo-container">
                         <img src={integration.logo} alt={integration.name} className="logo" />
                       </Box>
-                      <IconButton
-                        className="menu-button"
-                        onClick={(e) => handleMenuOpen(e, integration.id)}
-                      >
+                      <IconButton className="menu-button" onClick={(e) => handleMenuOpen(e, integration.id)}>
                         <MoreVert />
                       </IconButton>
                     </Box>
@@ -275,8 +261,8 @@ const Integrations = () => {
                     </Typography>
 
                     <Box className="button-container">
-                      {connectionList.some((connection: any) =>
-                        connection?.shop?.toLowerCase() === integration.id.toLowerCase()
+                      {connectionList.some(
+                        (connection: any) => connection?.shop?.toLowerCase() === integration.id.toLowerCase()
                       ) ? (
                         <Button
                           variant="outlined"
@@ -325,29 +311,32 @@ const Integrations = () => {
           horizontal: 'right',
         }}
       >
-        <MenuItem 
-          onClick={handleEdit} 
+        <MenuItem
+          onClick={handleEdit}
           className="menu-item edit"
           disabled={
-            !connectionList.some((connection: any) =>
-              connection?.shop?.toLowerCase() === selectedIntegration?.toLowerCase()
-            ) || integrations.find(int => int.id === selectedIntegration)?.disabled
+            !connectionList.some(
+              (connection: any) => connection?.shop?.toLowerCase() === selectedIntegration?.toLowerCase()
+            ) || integrations.find((int) => int.id === selectedIntegration)?.disabled
           }
         >
-          <ListItemText sx={{ 
-            color: connectionList.some((connection: any) =>
-              connection?.shop?.toLowerCase() === selectedIntegration?.toLowerCase()
-            ) && !integrations.find(int => int.id === selectedIntegration)?.disabled 
-              ? '#007dfe' 
-              : '#9ca3af' 
-          }}>
+          <ListItemText
+            sx={{
+              color:
+                connectionList.some(
+                  (connection: any) => connection?.shop?.toLowerCase() === selectedIntegration?.toLowerCase()
+                ) && !integrations.find((int) => int.id === selectedIntegration)?.disabled
+                  ? '#007dfe'
+                  : '#9ca3af',
+            }}
+          >
             Edit
           </ListItemText>
         </MenuItem>
 
         <MenuItem onClick={handleDisable} className="menu-item disable">
           <ListItemText sx={{ color: '#007dfe' }}>
-            {integrations.find(int => int.id === selectedIntegration)?.disabled ? 'Visible' : 'Disable'}
+            {integrations.find((int) => int.id === selectedIntegration)?.disabled ? 'Visible' : 'Disable'}
           </ListItemText>
         </MenuItem>
 
@@ -365,4 +354,3 @@ const Integrations = () => {
 };
 
 export default Integrations;
-

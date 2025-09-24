@@ -13,8 +13,8 @@ import './MainLayout.scss';
 
 const MainLayout = () => {
   const location = useLocation();
-  const pathName = ['connect', 'edit']
-  const hide = pathName.some(name => location.pathname.includes(name));
+  const pathName = ['connect', 'edit'];
+  const hide = pathName.some((name) => location.pathname.includes(name));
 
   return (
     <html lang="en">
@@ -34,12 +34,7 @@ const MainLayout = () => {
       </head>
       <body>
         <div className="layout">
-          <div className={[
-            "m-nav-sidebar",
-            hide && "hide-sidebar"
-          ]
-            .filter(Boolean)
-            .join(' ')}>
+          <div className={['m-nav-sidebar', hide && 'hide-sidebar'].filter(Boolean).join(' ')}>
             <div className="container">
               <div className="a-logo">
                 <img className="subtract-icon" alt="" src={logo} />

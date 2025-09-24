@@ -9,7 +9,7 @@ import {
   Link,
   FormControl,
   Select,
-  MenuItem
+  MenuItem,
 } from '@mui/material';
 import { useNavigate, useParams } from 'react-router';
 import { useCreateConnectionMutation } from 'api/connectionApi';
@@ -40,11 +40,11 @@ const Connect = () => {
     status_to_import: 'pending',
     enableTrackingEmails: false,
     dontImportFutureBatches: true,
-    enableAutoRefresh: true
+    enableAutoRefresh: true,
   });
 
   const handleInputChange = (field: string, value: string | boolean) => {
-    setFormData(prev => ({ ...prev, [field]: value }));
+    setFormData((prev) => ({ ...prev, [field]: value }));
   };
 
   const handleCancel = () => {
@@ -67,17 +67,19 @@ const Connect = () => {
       );
       const data = {
         shop: id,
-        credentials
-      }
+        credentials,
+      };
       await createConnection({
         ...data,
-        shop_connection: data
-      }).unwrap().then(res => {
-        if (res.success) {
-          toast.success(res.message);
-          navigate('/settings/integrations');
-        }
-      });
+        shop_connection: data,
+      })
+        .unwrap()
+        .then((res) => {
+          if (res.success) {
+            toast.success(res.message);
+            navigate('/settings/integrations');
+          }
+        });
       return;
     }
     const credentials = {
@@ -89,8 +91,8 @@ const Connect = () => {
       access_token: formData.access_token,
       key: formData.key,
       secret: formData.secret,
-      user_id: userInfo!.id
-    }
+      user_id: userInfo!.id,
+    };
     const qParams = Object.entries(credentials)
       .filter(([_, value]) => value !== '' && value !== null && value !== undefined) // 🔥 filter empties
       .reduce((prev, [key, value]) => `${prev}${key}=${value}&`, '');
@@ -111,51 +113,57 @@ const Connect = () => {
       case 'woocommerce':
         return {
           title: 'Connect New WooCommerce Shop',
-          description: 'Learn more about Pirate Ship\'s WooCommerce integration and the minimum setup requirements.',
+          description: "Learn more about Pirate Ship's WooCommerce integration and the minimum setup requirements.",
           fields: ['url'],
-          hasStatusSelect: false
+          hasStatusSelect: false,
         };
       case 'shopify':
         return {
           title: 'Connect New Shopify Account',
-          description: 'To integrate with Shopify, go to the Shopify App Store, copy your API key, and enter it below. Learn more here!',
+          description:
+            'To integrate with Shopify, go to the Shopify App Store, copy your API key, and enter it below. Learn more here!',
           fields: ['Shop'],
-          hasStatusSelect: true
+          hasStatusSelect: true,
         };
       case 'squarespace':
         return {
           title: 'Connect New Squarespace Account',
-          description: 'To integrate with Squarespace, login to your Squarespace Dashboard, click Settings > Advanced > Developer API Keys, and then click Generate Key. Give your key a nickname, and under Permissions select Orders > Read & Write. Copy/paste the API key they give you below. Note: You will need the Advanced Commerce plan to be able to access the API Settings area in Squarespace.',
+          description:
+            'To integrate with Squarespace, login to your Squarespace Dashboard, click Settings > Advanced > Developer API Keys, and then click Generate Key. Give your key a nickname, and under Permissions select Orders > Read & Write. Copy/paste the API key they give you below. Note: You will need the Advanced Commerce plan to be able to access the API Settings area in Squarespace.',
           fields: [],
-          hasStatusSelect: true
+          hasStatusSelect: true,
         };
       case 'wix':
         return {
           title: 'Connect New Wix Account',
-          description: 'To integrate with Wix, login to your Wix Dashboard, click Settings > Advanced > Developer API Keys, and then click Generate Key. Give your key a nickname, and under Permissions select Orders > Read & Write. Copy/paste the API key they give you below. Note: You will need the Advanced Commerce plan to be able to access the API Settings area in Wix.',
+          description:
+            'To integrate with Wix, login to your Wix Dashboard, click Settings > Advanced > Developer API Keys, and then click Generate Key. Give your key a nickname, and under Permissions select Orders > Read & Write. Copy/paste the API key they give you below. Note: You will need the Advanced Commerce plan to be able to access the API Settings area in Wix.',
           fields: [],
-          hasStatusSelect: true
+          hasStatusSelect: true,
         };
       case 'ebay':
         return {
           title: 'Connect New eBay Account',
-          description: 'To integrate with eBay, login to your eBay Dashboard, click Settings > Advanced > Developer API Keys, and then click Generate Key. Give your key a nickname, and under Permissions select Orders > Read & Write. Copy/paste the API key they give you below. Note: You will need the Advanced Commerce plan to be able to access the API Settings area in eBay.',
+          description:
+            'To integrate with eBay, login to your eBay Dashboard, click Settings > Advanced > Developer API Keys, and then click Generate Key. Give your key a nickname, and under Permissions select Orders > Read & Write. Copy/paste the API key they give you below. Note: You will need the Advanced Commerce plan to be able to access the API Settings area in eBay.',
           fields: [],
-          hasStatusSelect: false
+          hasStatusSelect: false,
         };
       case 'bigcommerce':
         return {
           title: 'Connect New BigCommerce Account',
-          description: 'To integrate with BigCommerce, go to your Discogs API settings, and generate a new token. Enter the token that they give you below.',
+          description:
+            'To integrate with BigCommerce, go to your Discogs API settings, and generate a new token. Enter the token that they give you below.',
           fields: ['apiPath', 'accessToken'],
-          hasStatusSelect: true
+          hasStatusSelect: true,
         };
       case 'shipstation':
         return {
           title: 'Connect New ShipStation Account',
-          description: 'To integrate with ShipStation, go to your ShipStation dashboard\'s Settings / API page, and generate a new key. Enter the Client ID and Client Secret Key that they give you below. Learn more here!',
+          description:
+            "To integrate with ShipStation, go to your ShipStation dashboard's Settings / API page, and generate a new key. Enter the Client ID and Client Secret Key that they give you below. Learn more here!",
           fields: ['Key', 'Secret'],
-          hasStatusSelect: true
+          hasStatusSelect: true,
         };
       default:
         const safeId = id ?? 'Integration';
@@ -163,7 +171,7 @@ const Connect = () => {
           title: `Connect New ${safeId.charAt(0).toUpperCase() + safeId.slice(1)} Account`,
           description: 'Configure your integration settings below.',
           fields: ['sourceName'],
-          hasStatusSelect: false
+          hasStatusSelect: false,
         };
     }
   };
@@ -338,14 +346,21 @@ const Connect = () => {
               label={
                 <Box>
                   <Typography variant="body2" className="checkbox-label">
-                    Enable Package Panther's Tracking Emails for {id === 'cratejoy' ? 'Cratejoy\'s' : id === 'discogs' ? 'Discogs' : (id ? id.charAt(0).toUpperCase() + id.slice(1) : 'Integration')} shipments.&nbsp;
+                    Enable Package Panther's Tracking Emails for{' '}
+                    {id === 'cratejoy'
+                      ? "Cratejoy's"
+                      : id === 'discogs'
+                        ? 'Discogs'
+                        : id
+                          ? id.charAt(0).toUpperCase() + id.slice(1)
+                          : 'Integration'}{' '}
+                    shipments.&nbsp;
                     <Typography variant="caption" className="checkbox-note">
-                      {id === 'cratejoy' ?
-                        'Note: Cratejoy will automatically send its own tracking emails unless you turn them off in Cratejoy\'s Settings > Notifications > Shipment Notice' :
-                        id === 'subtly' ?
-                          'Recommended. If disabled, Subtly will send a message including tracking information.' :
-                          'Recommended. If disabled, Discogs will send a message including tracking information.'
-                      }
+                      {id === 'cratejoy'
+                        ? "Note: Cratejoy will automatically send its own tracking emails unless you turn them off in Cratejoy's Settings > Notifications > Shipment Notice"
+                        : id === 'subtly'
+                          ? 'Recommended. If disabled, Subtly will send a message including tracking information.'
+                          : 'Recommended. If disabled, Discogs will send a message including tracking information.'}
                     </Typography>
                   </Typography>
                 </Box>
@@ -357,20 +372,24 @@ const Connect = () => {
                 control={
                   <Checkbox
                     checked={id === 'cratejoy' ? formData.dontImportFutureBatches : formData.enableAutoRefresh}
-                    onChange={(e) => handleInputChange(id === 'cratejoy' ? 'dontImportFutureBatches' : 'enableAutoRefresh', e.target.checked)}
+                    onChange={(e) =>
+                      handleInputChange(
+                        id === 'cratejoy' ? 'dontImportFutureBatches' : 'enableAutoRefresh',
+                        e.target.checked
+                      )
+                    }
                     className="custom-checkbox"
                   />
                 }
                 label={
                   <Box>
                     <Typography variant="body2" className="checkbox-label">
-                      {id === 'cratejoy' ? 'Don\'t Import Future Batches.' : 'Enable Automatic Refresh'}
+                      {id === 'cratejoy' ? "Don't Import Future Batches." : 'Enable Automatic Refresh'}
                     </Typography>
                     <Typography variant="caption" className="checkbox-note">
-                      {id === 'cratejoy' ?
-                        'Note: Cratejoy will automatically send its own tracking emails unless you turn them off in Cratejoy\'s Settings > Notifications > Shipment Notice' :
-                        'If disabled, you will always need to manually click Refresh Data to display new orders'
-                      }
+                      {id === 'cratejoy'
+                        ? "Note: Cratejoy will automatically send its own tracking emails unless you turn them off in Cratejoy's Settings > Notifications > Shipment Notice"
+                        : 'If disabled, you will always need to manually click Refresh Data to display new orders'}
                     </Typography>
                   </Box>
                 }
@@ -402,18 +421,10 @@ const Connect = () => {
         </Box>
       </Box>
       <Box className="page-footer">
-        <Button
-          variant="text"
-          onClick={handleCancel}
-          className="cancel-button"
-        >
+        <Button variant="text" onClick={handleCancel} className="cancel-button">
           Cancel
         </Button>
-        <Button
-          variant="contained"
-          onClick={handleSaveConnection}
-          className="save-button"
-        >
+        <Button variant="contained" onClick={handleSaveConnection} className="save-button">
           Save Connection
         </Button>
       </Box>
@@ -422,4 +433,3 @@ const Connect = () => {
 };
 
 export default Connect;
-

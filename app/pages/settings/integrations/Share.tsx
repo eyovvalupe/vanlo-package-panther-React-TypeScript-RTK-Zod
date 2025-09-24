@@ -12,16 +12,20 @@ import {
   TextField,
   Box,
   Checkbox,
-  FormControlLabel
+  FormControlLabel,
 } from '@mui/material';
 import { Close } from '@mui/icons-material';
 import { useUpdateShopListMutation } from 'api/authApi';
-import SuccessIcon from 'assets/icons/SuccessIcon.svg'
+import SuccessIcon from 'assets/icons/SuccessIcon.svg';
 import './Share.scss';
 
 interface ShareModalProps {
   open: boolean;
   onClose: () => void;
+}
+
+interface Shop {
+  name: string
 }
 
 const ShareModal = ({ open, onClose }: ShareModalProps) => {
@@ -31,7 +35,7 @@ const ShareModal = ({ open, onClose }: ShareModalProps) => {
   const [otherText, setOtherText] = useState('');
 
   const user = useSelector((state: RootState) => state.auth.user) as {
-    shop_list?: Array<any>;
+    shop_list?: unknown[];
   } | null;
 
   const allIntegrations = [
@@ -85,12 +89,12 @@ const ShareModal = ({ open, onClose }: ShareModalProps) => {
     },
     {
       id: 'other',
-      name: 'Other'
-    }
+      name: 'Other',
+    },
   ];
 
   // Filter integrations to only show those NOT in user's shop_list
-  const integrations = allIntegrations.filter(integration => {
+  const integrations = allIntegrations.filter((integration) => {
     // Always show "Other" option
     if (integration.id === 'other') return true;
 
@@ -98,16 +102,14 @@ const ShareModal = ({ open, onClose }: ShareModalProps) => {
     if (!user?.shop_list || user.shop_list.length === 0) return true;
 
     // Only show integrations that are NOT in the user's shop_list
-    return !user.shop_list.some((shop: any) =>
-      shop?.toLowerCase() === integration.id.toLowerCase()
-    );
+    return !user.shop_list.some((shop) => typeof shop === "string" && shop.toLowerCase() === integration.id.toLowerCase());
   });
 
   const handleIntegrationChange = (integration: string, checked: boolean) => {
     if (checked) {
-      setSelectedIntegrations(prev => [...prev, integration]);
+      setSelectedIntegrations((prev) => [...prev, integration]);
     } else {
-      setSelectedIntegrations(prev => prev.filter(item => item !== integration));
+      setSelectedIntegrations((prev) => prev.filter((item) => item !== integration));
       if (integration === 'other') {
         setOtherText('');
       }
@@ -116,11 +118,11 @@ const ShareModal = ({ open, onClose }: ShareModalProps) => {
 
   const handleSubmit = () => {
     if (selectedIntegrations.includes('other')) {
-      setSelectedIntegrations(prev => {
-        const filtered = prev.filter(item => item !== 'other');
+      setSelectedIntegrations((prev) => {
+        const filtered = prev.filter((item) => item !== 'other');
         filtered.push(otherText);
         return filtered;
-      })
+      });
     }
     setStep('success');
   };
@@ -134,8 +136,9 @@ const ShareModal = ({ open, onClose }: ShareModalProps) => {
 
   const handleDone = async () => {
     const data = user?.shop_list?.concat(selectedIntegrations) || selectedIntegrations;
-    await updateShopList({ shop_list: data }).unwrap()
-      .then(res => {
+    await updateShopList({ shop_list: data })
+      .unwrap()
+      .then((res) => {
         if (res.success) {
           setSelectedIntegrations([]);
           setOtherText('');
@@ -151,17 +154,9 @@ const ShareModal = ({ open, onClose }: ShareModalProps) => {
   const canSubmit = selectedIntegrations.length > 0 && (!isOtherSelected || otherText.trim());
 
   return (
-    <Dialog
-      open={open}
-      onClose={handleCancel}
-      className="share-modal"
-      maxWidth="sm"
-      fullWidth
-    >
+    <Dialog open={open} onClose={handleCancel} className="share-modal" maxWidth="sm" fullWidth>
       <DialogTitle className="modal-header">
-        <Typography className="modal-title">
-          Share You're Thoughts
-        </Typography>
+        <Typography className="modal-title">Share You're Thoughts</Typography>
         <IconButton onClick={handleCancel} className="close-button">
           <Close />
         </IconButton>
@@ -201,7 +196,9 @@ const ShareModal = ({ open, onClose }: ShareModalProps) => {
                           value={otherText}
                           onChange={(e) => setOtherText(e.target.value)}
                           className="other-input"
-                        />Please provide the name of the integration you're interested in</>
+                        />
+                        Please provide the name of the integration you're interested in
+                      </>
                     )}
                   </Box>
                 </Box>
@@ -223,29 +220,15 @@ const ShareModal = ({ open, onClose }: ShareModalProps) => {
       <DialogActions className="modal-actions">
         {step === 'form' ? (
           <>
-            <Button
-              variant="text"
-              onClick={handleCancel}
-              className="cancel-button"
-            >
+            <Button variant="text" onClick={handleCancel} className="cancel-button">
               Cancel
             </Button>
-            <Button
-              variant="contained"
-              onClick={handleSubmit}
-              disabled={!canSubmit}
-              className="submit-button"
-            >
+            <Button variant="contained" onClick={handleSubmit} disabled={!canSubmit} className="submit-button">
               Submit
             </Button>
           </>
         ) : (
-          <Button
-            variant="contained"
-            onClick={handleDone}
-            className="done-button"
-            loading={isLoading}
-          >
+          <Button variant="contained" onClick={handleDone} className="done-button" loading={isLoading}>
             Done
           </Button>
         )}
