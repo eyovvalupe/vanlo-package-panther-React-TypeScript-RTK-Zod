@@ -92,11 +92,11 @@ const EditIntegration = () => {
       ...rest
     } = formData;
     const credentials = Object.fromEntries(
-      Object.entries(rest).filter(([_, value]) => value !== '' && value !== null && value !== undefined)
+      Object.entries(rest).filter(([, value]) => value !== '' && value !== null && value !== undefined)
     );
     const options = Object.fromEntries(
       Object.entries({ status_to_import, rubber_stamp1, rubber_stamp2, rubber_stamp3 }).filter(
-        ([_, value]) => value !== '' && value !== null && value !== undefined
+        ([, value]) => value !== '' && value !== null && value !== undefined
       )
     );
     const data: UpdateConnectionRequest = {

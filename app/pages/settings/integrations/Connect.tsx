@@ -63,7 +63,7 @@ const Connect = () => {
           access_token: formData.access_token,
           key: formData.key,
           secret: formData.secret,
-        }).filter(([_, value]) => value !== '' && value !== null && value !== undefined)
+        }).filter(([, value]) => value !== '' && value !== null && value !== undefined)
       );
       const data = {
         shop: id,
@@ -94,7 +94,7 @@ const Connect = () => {
       user_id: userInfo!.id,
     };
     const qParams = Object.entries(credentials)
-      .filter(([_, value]) => value !== '' && value !== null && value !== undefined) // 🔥 filter empties
+      .filter(([, value]) => value !== '' && value !== null && value !== undefined) // 🔥 filter empties
       .reduce((prev, [key, value]) => `${prev}${key}=${value}&`, '');
 
     const options = {
@@ -102,7 +102,7 @@ const Connect = () => {
     };
 
     const optionsParams = Object.entries(options)
-      .filter(([_, value]) => value !== '' && value !== null && value !== undefined) // 🔥 filter empties
+      .filter(([, value]) => value !== '' && value !== null && value !== undefined) // 🔥 filter empties
       .reduce((prev, [key, value]) => `${prev}options[${key}]=${value}&`, '');
 
     window.location.href = `${url}/auth/${id}?${qParams}${optionsParams}`;
