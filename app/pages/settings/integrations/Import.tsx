@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import {
   Box,
@@ -25,10 +25,15 @@ import {
   KeyboardArrowDown,
   UnfoldMore
 } from '@mui/icons-material';
+import { useSelector } from 'react-redux';
+import type { RootState } from 'store';
+import { useGetConnectionListMutation } from 'api/connectionApi';
 import './Import.scss';
 
 const ImportOrders = () => {
   const navigate = useNavigate();
+  const [getConnectionList] = useGetConnectionListMutation();
+  const connectionList = useSelector((state: RootState) => state.connection.connectionList);
   const { id } = useParams();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedOrders, setSelectedOrders] = useState<string[]>([]);
@@ -57,6 +62,10 @@ const ImportOrders = () => {
       status: 'Get Rates'
     }
   ]);
+
+  useEffect(() => {
+    getConnectionList();
+  }, []);
 
   const handleClose = () => {
     navigate('/settings/integrations');

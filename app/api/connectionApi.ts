@@ -21,6 +21,10 @@ export interface UpdateConnectionResponse {
     
 }
 
+export interface DeleteConnectionResponse {
+    success: boolean
+}
+
 export const connectionApi = createApi({
     reducerPath: 'connectionApi',
     baseQuery,
@@ -45,6 +49,12 @@ export const connectionApi = createApi({
                 body: data,
             }),
         }),
+        deleteConnection: builder.mutation<DeleteConnectionResponse, any>({
+            query: (id) => ({
+                url: `/dashboard/shop_connections/${id}`,
+                method: 'DELETE',
+            }),
+        }),
     }),
 });
 
@@ -52,4 +62,5 @@ export const {
     useGetConnectionListMutation,
     useCreateConnectionMutation,
     useUpdateConnectionMutation,
+    useDeleteConnectionMutation,
  } = connectionApi;

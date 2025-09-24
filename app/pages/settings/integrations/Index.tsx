@@ -39,6 +39,7 @@ import Volusion from 'assets/logos/Volusion.svg'
 import Ecwid from 'assets/logos/Ecwid.svg'
 import ShareModal from './Share';
 import { useUpdateShopListMutation } from 'api/authApi';
+import { useDeleteConnectionMutation } from 'api/connectionApi';
 import './Integrations.scss';
 
 type UserWithConnections = {
@@ -48,83 +49,73 @@ type UserWithConnections = {
 const Integrations = () => {
   const navigate = useNavigate();
   const [getConnectionList] = useGetConnectionListMutation();
+  const [deleteConnection] = useDeleteConnectionMutation();
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const [updateShopList] = useUpdateShopListMutation();
   const [selectedIntegration, setSelectedIntegration] = useState<string | null>(null);
   const user = useSelector((state: RootState) => state.auth.user) as UserWithConnections | null;
-
-  const [integrations, setIntegrations] = useState([
+  const connectionList = useSelector((state: RootState) => state.connection.connectionList);
+  console.log(connectionList)
+  const [integrations] = useState([
     {
       id: 'shopify',
       name: 'Shopify',
       logo: Shopify,
-      status: 'disconnected',
     },
     {
       id: 'woocommerce',
       name: 'WooCommerce',
       logo: Woocommerce,
-      status: 'disconnected',
     },
     {
       id: 'magento',
       name: 'Magento',
       logo: Magento,
-      status: 'disconnected',
     },
     {
       id: 'bigcommerce',
       name: 'BigCommerce',
       logo: Bigcommerce,
-      status: 'disconnected',
     },
     {
       id: 'squarespace',
       name: 'Squarespace',
       logo: Squarespace,
-      status: 'disconnected',
     },
     {
       id: 'prestashop',
       name: 'PrestaShop',
       logo: Prestashop,
-      status: 'disconnected',
     },
     {
       id: 'shipstation',
       name: 'ShipStation',
       logo: Zencart,
-      status: 'disconnected',
     },
     {
       id: 'opencart',
       name: 'OpenCart',
       logo: Opencart,
-      status: 'disconnected',
     },
     {
       id: 'wix',
       name: 'Wix',
       logo: Wix,
-      status: 'disconnected',
     },
     {
       id: 'weebly',
       name: 'Weebly',
       logo: Weebly,
-      status: 'disconnected',
     },
     {
       id: 'volusion',
       name: 'Volusion',
       logo: Volusion,
-      status: 'disconnected',
     },
     {
       id: 'walmart',
       name: 'Walmart',
       logo: Ecwid,
-      status: 'disconnected',
     }
   ]);
 
@@ -162,20 +153,20 @@ const Integrations = () => {
   };
 
   const toggleConnection = (integrationId: string) => {
-    const integration = integrations.find(int => int.id === integrationId);
+    const connected = connectionList.some((connection: any) =>
+      connection?.shop?.toLowerCase() === integrationId.toLowerCase()
+    );
 
-    if (integration?.status === 'disconnected') {
-      // Navigate to connect page with integration id
-      navigate(`/settings/integrations/connect/${integration.id}`);
+    if (!connected) {
+      navigate(`/settings/integrations/connect/${integrationId}`);
     } else {
-      // Disconnect the integration
-      setIntegrations(prev =>
-        prev.map(integration =>
-          integration.id === integrationId
-            ? { ...integration, status: 'disconnected' }
-            : integration
-        )
+      const filtered = connectionList.filter((connection: any) =>
+        connection?.shop?.toLowerCase() === integrationId.toLowerCase()
       );
+      filtered.map(async (connection: any) => {
+        await deleteConnection(connection.id).unwrap();
+      });
+      getConnectionList();
     }
   };
 
@@ -247,7 +238,9 @@ const Integrations = () => {
                     </Typography>
 
                     <Box className="button-container">
-                      {integration.status === 'connected' ? (
+                      {connectionList.some((connection: any) =>
+                        connection?.shop?.toLowerCase() === integration.id.toLowerCase()
+                      ) ? (
                         <Button
                           variant="outlined"
                           onClick={() => toggleConnection(integration.id)}
