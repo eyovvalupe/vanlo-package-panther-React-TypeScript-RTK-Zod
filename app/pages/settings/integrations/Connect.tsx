@@ -13,12 +13,20 @@ import {
 } from '@mui/material';
 import { useNavigate, useParams } from 'react-router';
 import { useCreateConnectionMutation } from 'api/connectionApi';
-import './Connect.scss';
 import toast from 'react-hot-toast';
+import { useSelector } from 'react-redux';
+import type { RootState } from 'store';
+import './Connect.scss';
+
+const url = import.meta.env.VITE_BACKEND_HOST;
+type UserWithConnections = {
+  id: number;
+};
 
 const Connect = () => {
   const navigate = useNavigate();
   const [createConnection, { isLoading }] = useCreateConnectionMutation();
+  const userInfo = useSelector((state: RootState) => state.auth.user) as UserWithConnections | null;
   const { id } = useParams();
   const [formData, setFormData] = useState({
     shop: '',
@@ -29,7 +37,7 @@ const Connect = () => {
     access_token: '',
     key: '',
     secret: '',
-    statusToImport: 'pending',
+    status_to_import: 'pending',
     enableTrackingEmails: false,
     dontImportFutureBatches: true,
     enableAutoRefresh: true
@@ -69,7 +77,30 @@ const Connect = () => {
       });
       return;
     }
+    const credentials = {
+      shop: formData.shop,
+      domain: formData.domain,
+      client_id: formData.client_id,
+      client_secret: formData.client_secret,
+      api_path: formData.api_path,
+      access_token: formData.access_token,
+      key: formData.key,
+      secret: formData.secret,
+      user_id: userInfo!.id
+    }
+    const qParams = Object.entries(credentials)
+      .filter(([_, value]) => value !== '' && value !== null && value !== undefined) // 🔥 filter empties
+      .reduce((prev, [key, value]) => `${prev}${key}=${value}&`, '');
 
+    const options = {
+      statu_to_import: formData.status_to_import,
+    };
+
+    const optionsParams = Object.entries(options)
+      .filter(([_, value]) => value !== '' && value !== null && value !== undefined) // 🔥 filter empties
+      .reduce((prev, [key, value]) => `${prev}options[${key}]=${value}&`, '');
+
+    window.location.href = `${url}/auth/${id}?${qParams}${optionsParams}`;
   };
 
   const getIntegrationConfig = () => {
@@ -278,8 +309,8 @@ const Connect = () => {
               </Typography>
               <FormControl fullWidth className="form-input">
                 <Select
-                  value={formData.statusToImport}
-                  onChange={(e) => handleInputChange('statusToImport', e.target.value)}
+                  value={formData.status_to_import}
+                  onChange={(e) => handleInputChange('status_to_import', e.target.value)}
                   displayEmpty
                 >
                   <MenuItem value="receive">Payment Received</MenuItem>

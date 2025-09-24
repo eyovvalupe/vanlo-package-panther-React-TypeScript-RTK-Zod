@@ -41,17 +41,16 @@ import ShareModal from './Share';
 import { useUpdateShopListMutation } from 'api/authApi';
 import './Integrations.scss';
 
+type UserWithConnections = {
+  shop_list: Array<any>;
+};
+
 const Integrations = () => {
   const navigate = useNavigate();
   const [getConnectionList] = useGetConnectionListMutation();
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const [updateShopList] = useUpdateShopListMutation();
   const [selectedIntegration, setSelectedIntegration] = useState<string | null>(null);
-  // Define the expected user type with connection_list
-  type UserWithConnections = {
-    shop_list: Array<any>;
-  };
-
   const user = useSelector((state: RootState) => state.auth.user) as UserWithConnections | null;
 
   const [integrations, setIntegrations] = useState([
