@@ -52,14 +52,14 @@ const EditIntegration = () => {
 
   useEffect(() => {
     setFormData({
-      shop: integration?.shop,
-      domain: integration?.domain,
-      client_id: integration?.client_id,
-      client_secret: integration?.client_secret,
-      api_path: integration?.api_path,
-      access_token: integration?.access_token,
-      key: integration?.key,
-      secret: integration?.secret,
+      shop: integration?.credentials?.shop,
+      domain: integration?.credentials?.domain,
+      client_id: integration?.credentials?.client_id,
+      client_secret: integration?.credentials?.client_secret,
+      api_path: integration?.credentials?.api_path,
+      access_token: integration?.credentials?.access_token,
+      key: integration?.credentials?.key,
+      secret: integration?.credentials?.secret,
       status_to_import: 'pending',
       enableTrackingEmails: false,
       dontImportFutureBatches: true,
