@@ -150,6 +150,13 @@ const Integrations = () => {
   };
 
   const handleEdit = () => {
+    const integration = integrations.find(int => int.id === selectedIntegration);
+    const isConnected = connectionList.some((connection: any) =>
+      connection?.shop?.toLowerCase() === selectedIntegration?.toLowerCase()
+    );
+    
+    if (!isConnected || integration?.disabled) return; // Prevent action if not connected or disabled
+    
     navigate(`/settings/integrations/edit/${selectedIntegration}`);
     handleMenuClose();
   };
@@ -318,8 +325,24 @@ const Integrations = () => {
           horizontal: 'right',
         }}
       >
-        <MenuItem onClick={handleEdit} className="menu-item edit">
-          <ListItemText sx={{ color: '#007dfe' }}>Edit</ListItemText>
+        <MenuItem 
+          onClick={handleEdit} 
+          className="menu-item edit"
+          disabled={
+            !connectionList.some((connection: any) =>
+              connection?.shop?.toLowerCase() === selectedIntegration?.toLowerCase()
+            ) || integrations.find(int => int.id === selectedIntegration)?.disabled
+          }
+        >
+          <ListItemText sx={{ 
+            color: connectionList.some((connection: any) =>
+              connection?.shop?.toLowerCase() === selectedIntegration?.toLowerCase()
+            ) && !integrations.find(int => int.id === selectedIntegration)?.disabled 
+              ? '#007dfe' 
+              : '#9ca3af' 
+          }}>
+            Edit
+          </ListItemText>
         </MenuItem>
 
         <MenuItem onClick={handleDisable} className="menu-item disable">

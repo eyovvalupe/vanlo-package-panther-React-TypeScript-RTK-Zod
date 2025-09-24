@@ -353,7 +353,7 @@ const EditIntegration = () => {
               <Box>
                 <Typography className="checkbox-label">
                   Enable Automatic Refresh&nbsp;
-                  <Typography className="checkbox-description">
+                  <Typography component="span" className="checkbox-description">
                     If disabled, you will always need to manually click Refresh Data to display new orders
                   </Typography>
                 </Typography>
