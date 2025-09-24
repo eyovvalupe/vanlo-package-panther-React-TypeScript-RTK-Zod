@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import {
   Box,
   Typography,
@@ -21,6 +21,9 @@ import {
   Delete
 } from '@mui/icons-material';
 import { useNavigate } from 'react-router';
+import { useGetConnectionListMutation } from 'api/connectionApi';
+import { useSelector } from 'react-redux';
+import type { RootState } from 'store';
 import Avatar from 'components/Avatar';
 import Shopify from 'assets/logos/shopify.svg';
 import Woocommerce from 'assets/logos/Woocommerce.svg'
@@ -34,90 +37,97 @@ import Wix from 'assets/logos/Wix.svg'
 import Weebly from 'assets/logos/Weebly.svg'
 import Volusion from 'assets/logos/Volusion.svg'
 import Ecwid from 'assets/logos/Ecwid.svg'
-import './Integrations.scss';
 import ShareModal from './Share';
+import { useUpdateShopListMutation } from 'api/authApi';
+import './Integrations.scss';
 
 const Integrations = () => {
   const navigate = useNavigate();
+  const [getConnectionList] = useGetConnectionListMutation();
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
+  const [updateShopList] = useUpdateShopListMutation();
   const [selectedIntegration, setSelectedIntegration] = useState<string | null>(null);
+  // Define the expected user type with connection_list
+  type UserWithConnections = {
+    shop_list: Array<any>;
+  };
 
-  const [integrations, setIntegrations] = useState(
-    [
-      {
-        id: 'shopify',
-        name: 'Shopify',
-        logo: Shopify,
-        status: 'disconnected',
-      },
-      {
-        id: 'woocommerce',
-        name: 'WooCommerce',
-        logo: Woocommerce,
-        status: 'disconnected',
-      },
-      {
-        id: 'magento',
-        name: 'Magento',
-        logo: Magento,
-        status: 'disconnected',
-      },
-      {
-        id: 'bigcommerce',
-        name: 'BigCommerce',
-        logo: Bigcommerce,
-        status: 'disconnected',
-      },
-      {
-        id: 'squarespace',
-        name: 'Squarespace',
-        logo: Squarespace,
-        status: 'disconnected',
-      },
-      {
-        id: 'prestashop',
-        name: 'PrestaShop',
-        logo: Prestashop,
-        status: 'disconnected',
-      },
-      {
-        id: 'zencart',
-        name: 'Zen Cart',
-        logo: Zencart,
-        status: 'disconnected',
-      },
-      {
-        id: 'opencart',
-        name: 'OpenCart',
-        logo: Opencart,
-        status: 'disconnected',
-      },
-      {
-        id: 'wix',
-        name: 'Wix',
-        logo: Wix,
-        status: 'disconnected',
-      },
-      {
-        id: 'weebly',
-        name: 'Weebly',
-        logo: Weebly,
-        status: 'disconnected',
-      },
-      {
-        id: 'volusion',
-        name: 'Volusion',
-        logo: Volusion,
-        status: 'disconnected',
-      },
-      {
-        id: 'ecwid',
-        name: 'Ecwid',
-        logo: Ecwid,
-        status: 'disconnected',
-      }
-    ]
-  )
+  const user = useSelector((state: RootState) => state.auth.user) as UserWithConnections | null;
+
+  const [integrations, setIntegrations] = useState([
+    {
+      id: 'shopify',
+      name: 'Shopify',
+      logo: Shopify,
+      status: 'disconnected',
+    },
+    {
+      id: 'woocommerce',
+      name: 'WooCommerce',
+      logo: Woocommerce,
+      status: 'disconnected',
+    },
+    {
+      id: 'magento',
+      name: 'Magento',
+      logo: Magento,
+      status: 'disconnected',
+    },
+    {
+      id: 'bigcommerce',
+      name: 'BigCommerce',
+      logo: Bigcommerce,
+      status: 'disconnected',
+    },
+    {
+      id: 'squarespace',
+      name: 'Squarespace',
+      logo: Squarespace,
+      status: 'disconnected',
+    },
+    {
+      id: 'prestashop',
+      name: 'PrestaShop',
+      logo: Prestashop,
+      status: 'disconnected',
+    },
+    {
+      id: 'zencart',
+      name: 'Zen Cart',
+      logo: Zencart,
+      status: 'disconnected',
+    },
+    {
+      id: 'opencart',
+      name: 'OpenCart',
+      logo: Opencart,
+      status: 'disconnected',
+    },
+    {
+      id: 'wix',
+      name: 'Wix',
+      logo: Wix,
+      status: 'disconnected',
+    },
+    {
+      id: 'weebly',
+      name: 'Weebly',
+      logo: Weebly,
+      status: 'disconnected',
+    },
+    {
+      id: 'volusion',
+      name: 'Volusion',
+      logo: Volusion,
+      status: 'disconnected',
+    },
+    {
+      id: 'ecwid',
+      name: 'Ecwid',
+      logo: Ecwid,
+      status: 'disconnected',
+    }
+  ]);
 
   const [showShareModal, setShowShareModal] = useState(false);
 
@@ -147,21 +157,22 @@ const Integrations = () => {
   };
 
   const handleDelete = () => {
-    console.log('Delete integration:', selectedIntegration);
+    const data = user?.shop_list.filter((shop: any) => shop?.toLowerCase() !== selectedIntegration?.toLowerCase());
+    updateShopList({ shop_list: data ?? [] }).unwrap();
     handleMenuClose();
   };
 
   const toggleConnection = (integrationId: string) => {
     const integration = integrations.find(int => int.id === integrationId);
-    
+
     if (integration?.status === 'disconnected') {
       // Navigate to connect page with integration id
       navigate(`/settings/integrations/connect/${integration.id}`);
     } else {
       // Disconnect the integration
-      setIntegrations(prev => 
-        prev.map(integration => 
-          integration.id === integrationId 
+      setIntegrations(prev =>
+        prev.map(integration =>
+          integration.id === integrationId
             ? { ...integration, status: 'disconnected' }
             : integration
         )
@@ -172,6 +183,21 @@ const Integrations = () => {
   const handleRequestIntegration = () => {
     setShowShareModal(true);
   };
+
+  useEffect(() => {
+    getConnectionList();
+  }, []);
+
+  // Filter integrations to only show those that exist in user's shop_list
+  const filteredIntegrations = integrations.filter(integration => {
+    if (!user?.shop_list || user.shop_list.length === 0) {
+      return false; // Don't show any integrations if no shop_list
+    }
+
+    return user.shop_list.some((shop: any) =>
+      shop?.toLowerCase() === integration.id.toLowerCase()
+    );
+  });
 
   return (
     <Box className="integrations-page">
@@ -200,55 +226,60 @@ const Integrations = () => {
       {/* Integrations Grid */}
       <Box className="integrations-content">
         <Grid container spacing={2}>
-          {integrations.map((integration) => (
-            <Grid item key={integration.id} className="integration-grid">
-              <Card className={`integration-card`}>
-                <CardContent className="card-content">
-                  <Box className="card-header">
-                    <Box className="logo-container">
-                      <img src={integration.logo} alt={integration.name} className="logo" />
+          {filteredIntegrations.length ? (
+            filteredIntegrations.map((integration) => (
+              <Grid item key={integration.id} className="integration-grid">
+                <Card className={`integration-card`}>
+                  <CardContent className="card-content">
+                    <Box className="card-header">
+                      <Box className="logo-container">
+                        <img src={integration.logo} alt={integration.name} className="logo" />
+                      </Box>
+                      <IconButton
+                        className="menu-button"
+                        onClick={(e) => handleMenuOpen(e, integration.id)}
+                      >
+                        <MoreVert />
+                      </IconButton>
                     </Box>
-                    <IconButton
-                      className="menu-button"
-                      onClick={(e) => handleMenuOpen(e, integration.id)}
-                    >
-                      <MoreVert />
-                    </IconButton>
-                  </Box>
 
-                  <Typography variant="h6" className="integration-name">
-                    {integration.name}
-                  </Typography>
+                    <Typography variant="h6" className="integration-name">
+                      {integration.name}
+                    </Typography>
 
-                  <Box className="button-container">
-                    {integration.status === 'connected' ? (
-                      <Button
-                        variant="outlined"
-                        onClick={() => toggleConnection(integration.id)}
-                        className="disconnect-button"
-                        fullWidth
-                      >
-                        Disconnect
-                      </Button>
-                    ) : (
-                      <Button
-                        variant="contained"
-                        onClick={() => toggleConnection(integration.id)}
-                        className="connect-button"
-                        fullWidth
-                      >
-                        Connect
-                      </Button>
-                    )}
-                  </Box>
-                </CardContent>
-              </Card>
-            </Grid>
-          ))}
+                    <Box className="button-container">
+                      {integration.status === 'connected' ? (
+                        <Button
+                          variant="outlined"
+                          onClick={() => toggleConnection(integration.id)}
+                          className="disconnect-button"
+                          fullWidth
+                        >
+                          Disconnect
+                        </Button>
+                      ) : (
+                        <Button
+                          variant="contained"
+                          onClick={() => toggleConnection(integration.id)}
+                          className="connect-button"
+                          fullWidth
+                        >
+                          Connect
+                        </Button>
+                      )}
+                    </Box>
+                  </CardContent>
+                </Card>
+              </Grid>
+            ))
+          ) : (
+            <Box>
+              <Typography>No integration added, please add integrations</Typography>
+            </Box>
+          )}
         </Grid>
       </Box>
 
-      {/* More Actions Menu */}
       <Menu
         anchorEl={anchorEl}
         open={Boolean(anchorEl)}

@@ -91,7 +91,14 @@ const authSlice = createSlice({
       }
     });
 
-    builder.addMatcher(authApi.endpoints.changeUserInfo.matchFulfilled, (state, { payload }) => {
+    builder.addMatcher(authApi.endpoints.updateSettings.matchFulfilled, (state, { payload }) => {
+      state.user = payload.user;
+      if (typeof window !== 'undefined' && state.token !== null) {
+        localStorage.setItem(USER_INFO, JSON.stringify(state.user));
+      }
+    });
+
+    builder.addMatcher(authApi.endpoints.updateShopList.matchFulfilled, (state, { payload }) => {
       state.user = payload.user;
       if (typeof window !== 'undefined' && state.token !== null) {
         localStorage.setItem(USER_INFO, JSON.stringify(state.user));

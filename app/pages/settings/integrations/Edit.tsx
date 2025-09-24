@@ -111,9 +111,9 @@ const EditIntegration = () => {
             }
             label={
               <Box>
-                <Typography variant="body1" className="checkbox-label">
+                <Typography className="checkbox-label">
                   Enable Automatic Refresh&nbsp;
-                  <Typography variant="body2" className="checkbox-description">
+                  <Typography className="checkbox-description">
                     If disabled, you will always need to manually click Refresh Data to display new orders
                   </Typography>
                 </Typography>

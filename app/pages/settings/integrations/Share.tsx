@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { useSelector } from 'react-redux';
+import type { RootState } from 'store';
 import {
   Dialog,
   DialogTitle,
@@ -13,6 +15,7 @@ import {
   FormControlLabel
 } from '@mui/material';
 import { Close } from '@mui/icons-material';
+import { useUpdateShopListMutation } from 'api/authApi';
 import SuccessIcon from 'assets/icons/SuccessIcon.svg'
 import './Share.scss';
 
@@ -22,35 +25,102 @@ interface ShareModalProps {
 }
 
 const ShareModal = ({ open, onClose }: ShareModalProps) => {
+  const [updateShopList, { isLoading }] = useUpdateShopListMutation();
   const [step, setStep] = useState<'form' | 'success'>('form');
   const [selectedIntegrations, setSelectedIntegrations] = useState<string[]>([]);
   const [otherText, setOtherText] = useState('');
 
-  const integrations = [
-    'Square',
-    'Amazon',
-    'Meta (Facebook Marketplace / Instagram Shopping)',
-    'Walmart Marketplace',
-    'Depop',
-    'Mercari',
-    'Other'
+  const user = useSelector((state: RootState) => state.auth.user) as {
+    shop_list?: Array<any>;
+  } | null;
+
+  const allIntegrations = [
+    {
+      id: 'shopify',
+      name: 'Shopify',
+    },
+    {
+      id: 'woocommerce',
+      name: 'WooCommerce',
+    },
+    {
+      id: 'magento',
+      name: 'Magento',
+    },
+    {
+      id: 'bigcommerce',
+      name: 'BigCommerce',
+    },
+    {
+      id: 'squarespace',
+      name: 'Squarespace',
+    },
+    {
+      id: 'prestashop',
+      name: 'PrestaShop',
+    },
+    {
+      id: 'zencart',
+      name: 'Zen Cart',
+    },
+    {
+      id: 'opencart',
+      name: 'OpenCart',
+    },
+    {
+      id: 'wix',
+      name: 'Wix',
+    },
+    {
+      id: 'weebly',
+      name: 'Weebly',
+    },
+    {
+      id: 'volusion',
+      name: 'Volusion',
+    },
+    {
+      id: 'ecwid',
+      name: 'Ecwid',
+    },
+    {
+      id: 'other',
+      name: 'Other'
+    }
   ];
+
+  // Filter integrations to only show those NOT in user's shop_list
+  const integrations = allIntegrations.filter(integration => {
+    // Always show "Other" option
+    if (integration.id === 'other') return true;
+
+    // If no shop_list, show all integrations
+    if (!user?.shop_list || user.shop_list.length === 0) return true;
+
+    // Only show integrations that are NOT in the user's shop_list
+    return !user.shop_list.some((shop: any) =>
+      shop?.toLowerCase() === integration.name.toLowerCase()
+    );
+  });
 
   const handleIntegrationChange = (integration: string, checked: boolean) => {
     if (checked) {
       setSelectedIntegrations(prev => [...prev, integration]);
     } else {
       setSelectedIntegrations(prev => prev.filter(item => item !== integration));
-      if (integration === 'Other') {
+      if (integration === 'other') {
         setOtherText('');
       }
     }
   };
 
   const handleSubmit = () => {
-    console.log('Selected integrations:', selectedIntegrations);
-    if (selectedIntegrations.includes('Other')) {
-      console.log('Other text:', otherText);
+    if (selectedIntegrations.includes('other')) {
+      setSelectedIntegrations(prev => {
+        const filtered = prev.filter(item => item !== 'other');
+        filtered.push(otherText);
+        return filtered;
+      })
     }
     setStep('success');
   };
@@ -62,16 +132,22 @@ const ShareModal = ({ open, onClose }: ShareModalProps) => {
     onClose();
   };
 
-  const handleDone = () => {
-    setSelectedIntegrations([]);
-    setOtherText('');
-    onClose();
-    setTimeout(() => {
-      setStep('form');
-    }, 500);
+  const handleDone = async () => {
+    const data = user?.shop_list?.concat(selectedIntegrations) || selectedIntegrations;
+    await updateShopList({ shop_list: data }).unwrap()
+      .then(res => {
+        if (res.success) {
+          setSelectedIntegrations([]);
+          setOtherText('');
+          onClose();
+          setTimeout(() => {
+            setStep('form');
+          }, 500);
+        }
+      });
   };
 
-  const isOtherSelected = selectedIntegrations.includes('Other');
+  const isOtherSelected = selectedIntegrations.includes('other');
   const canSubmit = selectedIntegrations.length > 0 && (!isOtherSelected || otherText.trim());
 
   return (
@@ -83,7 +159,7 @@ const ShareModal = ({ open, onClose }: ShareModalProps) => {
       fullWidth
     >
       <DialogTitle className="modal-header">
-        <Typography variant="h6" className="modal-title">
+        <Typography className="modal-title">
           Share You're Thoughts
         </Typography>
         <IconButton onClick={handleCancel} className="close-button">
@@ -100,20 +176,20 @@ const ShareModal = ({ open, onClose }: ShareModalProps) => {
 
             <Box className="integration-list">
               {integrations.map((integration) => (
-                <Box key={integration}>
-                  <Box className={integration === 'Other' && isOtherSelected ? 'other-input-section' : ''}>
+                <Box key={integration.id}>
+                  <Box className={integration.id === 'other' && isOtherSelected ? 'other-input-section' : ''}>
                     <FormControlLabel
                       control={
                         <Checkbox
-                         checked={selectedIntegrations.includes(integration)}
-                         onChange={(e) => handleIntegrationChange(integration, e.target.checked)}
+                          checked={selectedIntegrations.includes(integration.id)}
+                          onChange={(e) => handleIntegrationChange(integration.id, e.target.checked)}
                           className="custom-checkbox"
                         />
                       }
-                      label={integration}
-                      className={integration === 'Other' && isOtherSelected ? '' : 'integration-option'}
+                      label={integration.name}
+                      className={integration.id === 'other' && isOtherSelected ? '' : 'integration-option'}
                     />
-                    {integration === 'Other' && isOtherSelected && (
+                    {integration.id === 'other' && isOtherSelected && (
                       <>
                         <Typography variant="body2" className="input-label">
                           Enter text <span>*</span>
@@ -168,6 +244,7 @@ const ShareModal = ({ open, onClose }: ShareModalProps) => {
             variant="contained"
             onClick={handleDone}
             className="done-button"
+            loading={isLoading}
           >
             Done
           </Button>

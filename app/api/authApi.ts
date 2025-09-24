@@ -150,6 +150,16 @@ export interface CheckPasswordResponse {
   success: boolean;
 }
 
+export interface UpdateShopListRequest {
+  shop_list: Array<any>;
+}
+
+export interface UpdateShopListResponse {
+  success: boolean;
+  message: string;
+  user: object;
+}
+
 export const authApi = createApi({
   reducerPath: 'authApi',
   baseQuery,
@@ -289,6 +299,17 @@ export const authApi = createApi({
       invalidatesTags: ['User'],
     }),
 
+    updateShopList: builder.mutation<UpdateShopListResponse, UpdateShopListRequest>({
+      query: (data) => ({
+        url: '/dashboard/shop_connections/shop_list',
+        method: 'POST',
+        body: {
+          shop_list: data.shop_list,
+        },
+      }),
+      invalidatesTags: ['User'],
+    }),
+
     // Logout endpoint (if needed)
     logout: builder.mutation<{ success: boolean }, void>({
       query: () => ({
@@ -319,4 +340,5 @@ export const {
   useUpdateSettingsMutation,
   useChangeUserInfoMutation,
   useCheckPasswordMutation,
+  useUpdateShopListMutation,
 } = authApi;
