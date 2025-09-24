@@ -9,16 +9,11 @@ import {
   CardContent,
   Menu,
   MenuItem,
-  ListItemIcon,
   ListItemText
 } from '@mui/material';
 import {
   ArrowBack,
   MoreVert,
-  Edit,
-  Block,
-  Visibility,
-  Delete
 } from '@mui/icons-material';
 import { useNavigate } from 'react-router';
 import { useGetConnectionListMutation } from 'api/connectionApi';
@@ -55,7 +50,6 @@ const Integrations = () => {
   const [selectedIntegration, setSelectedIntegration] = useState<string | null>(null);
   const user = useSelector((state: RootState) => state.auth.user) as UserWithConnections | null;
   const connectionList = useSelector((state: RootState) => state.connection.connectionList);
-  console.log(connectionList)
   const [integrations, setIntegrations] = useState([
     {
       id: 'shopify',
@@ -325,37 +319,21 @@ const Integrations = () => {
         }}
       >
         <MenuItem onClick={handleEdit} className="menu-item edit">
-          <ListItemIcon>
-            <Edit />
-          </ListItemIcon>
-          <ListItemText>Edit</ListItemText>
+          <ListItemText sx={{ color: '#007dfe' }}>Edit</ListItemText>
         </MenuItem>
 
         <MenuItem onClick={handleDisable} className="menu-item disable">
-          <ListItemIcon>
-            {integrations.find(int => int.id === selectedIntegration)?.disabled ? (
-              <Visibility />
-            ) : (
-              <Block />
-            )}
-          </ListItemIcon>
-          <ListItemText>
+          <ListItemText sx={{ color: '#007dfe' }}>
             {integrations.find(int => int.id === selectedIntegration)?.disabled ? 'Visible' : 'Disable'}
           </ListItemText>
         </MenuItem>
 
         <MenuItem onClick={handleViewOrders} className="menu-item view-orders">
-          <ListItemIcon>
-            <Visibility />
-          </ListItemIcon>
-          <ListItemText>View Orders</ListItemText>
+          <ListItemText sx={{ color: '#10b981' }}>View Orders</ListItemText>
         </MenuItem>
 
         <MenuItem onClick={handleDelete} className="menu-item delete">
-          <ListItemIcon>
-            <Delete />
-          </ListItemIcon>
-          <ListItemText>Delete</ListItemText>
+          <ListItemText sx={{ color: '#ef4444' }}>Delete</ListItemText>
         </MenuItem>
       </Menu>
       <ShareModal open={showShareModal} onClose={() => setShowShareModal(false)} />

@@ -14,11 +14,18 @@ export interface CreateConnectionResponse {
 }
 
 export interface UpdateConnectionRequest {
-    
+    id: number,
+    credentials: object,
+    shop: string,
+    shop_connection: object,
+    internal: object,
+    options: object
 }
 
 export interface UpdateConnectionResponse {
-    
+    success: boolean,
+    message: string,
+    shop_connection: object,
 }
 
 export interface DeleteConnectionResponse {
@@ -43,7 +50,7 @@ export const connectionApi = createApi({
             }),
         }),
         updateConnection: builder.mutation<UpdateConnectionResponse, UpdateConnectionRequest>({
-            query: (id, ...data) => ({
+            query: ({id, ...data}) => ({
                 url: `/dashboard/shop_connections/${id}`,
                 method: 'PATCH',
                 body: data,

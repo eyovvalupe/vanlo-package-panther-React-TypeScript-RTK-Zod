@@ -25,7 +25,7 @@ type UserWithConnections = {
 
 const Connect = () => {
   const navigate = useNavigate();
-  const [createConnection, { isLoading }] = useCreateConnectionMutation();
+  const [createConnection] = useCreateConnectionMutation();
   const userInfo = useSelector((state: RootState) => state.auth.user) as UserWithConnections | null;
   const { id } = useParams();
   const [formData, setFormData] = useState({
@@ -53,9 +53,8 @@ const Connect = () => {
 
   const handleSaveConnection = async () => {
     if (id === 'shipstation' || id === 'bigcommerce' || id === 'walmart') {
-      const data = {
-        shop: id,
-        credentials: {
+      const credentials = Object.fromEntries(
+        Object.entries({
           shop: formData.shop,
           domain: formData.domain,
           client_id: formData.client_id,
@@ -64,7 +63,11 @@ const Connect = () => {
           access_token: formData.access_token,
           key: formData.key,
           secret: formData.secret,
-        }
+        }).filter(([_, value]) => value !== '' && value !== null && value !== undefined)
+      );
+      const data = {
+        shop: id,
+        credentials
       }
       await createConnection({
         ...data,
