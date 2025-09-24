@@ -60,8 +60,8 @@ const ShareModal = ({ open, onClose }: ShareModalProps) => {
       name: 'PrestaShop',
     },
     {
-      id: 'zencart',
-      name: 'Zen Cart',
+      id: 'shipstation',
+      name: 'ShipStation',
     },
     {
       id: 'opencart',
@@ -80,8 +80,8 @@ const ShareModal = ({ open, onClose }: ShareModalProps) => {
       name: 'Volusion',
     },
     {
-      id: 'ecwid',
-      name: 'Ecwid',
+      id: 'walmart',
+      name: 'Walmart',
     },
     {
       id: 'other',
@@ -99,7 +99,7 @@ const ShareModal = ({ open, onClose }: ShareModalProps) => {
 
     // Only show integrations that are NOT in the user's shop_list
     return !user.shop_list.some((shop: any) =>
-      shop?.toLowerCase() === integration.name.toLowerCase()
+      shop?.toLowerCase() === integration.id.toLowerCase()
     );
   });
 

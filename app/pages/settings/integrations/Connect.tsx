@@ -12,17 +12,23 @@ import {
   MenuItem
 } from '@mui/material';
 import { useNavigate, useParams } from 'react-router';
+import { useCreateConnectionMutation } from 'api/connectionApi';
 import './Connect.scss';
+import toast from 'react-hot-toast';
 
 const Connect = () => {
   const navigate = useNavigate();
+  const [createConnection, { isLoading }] = useCreateConnectionMutation();
   const { id } = useParams();
   const [formData, setFormData] = useState({
-    sourceName: '',
-    url: '',
-    clientId: '',
-    secretKey: '',
-    apiKey: '',
+    shop: '',
+    domain: '',
+    client_id: '',
+    client_secret: '',
+    api_path: '',
+    access_token: '',
+    key: '',
+    secret: '',
     statusToImport: 'pending',
     enableTrackingEmails: false,
     dontImportFutureBatches: true,
@@ -37,9 +43,33 @@ const Connect = () => {
     navigate('/settings/integrations');
   };
 
-  const handleSaveConnection = () => {
-    console.log('Saving connection:', formData);
-    navigate('/settings/integrations');
+  const handleSaveConnection = async () => {
+    if (id === 'shipstation' || id === 'bigcommerce' || id === 'walmart') {
+      const data = {
+        shop: id,
+        credentials: {
+          shop: formData.shop,
+          domain: formData.domain,
+          client_id: formData.client_id,
+          client_secret: formData.client_secret,
+          api_path: formData.api_path,
+          access_token: formData.access_token,
+          key: formData.key,
+          secret: formData.secret,
+        }
+      }
+      await createConnection({
+        ...data,
+        shop_connection: data
+      }).unwrap().then(res => {
+        if (res.success) {
+          toast.success(res.message);
+          navigate('/settings/integrations');
+        }
+      });
+      return;
+    }
+
   };
 
   const getIntegrationConfig = () => {
@@ -51,33 +81,47 @@ const Connect = () => {
           fields: ['url'],
           hasStatusSelect: false
         };
-      case 'subtly':
+      case 'shopify':
         return {
-          title: 'Connect New Subtly Account',
-          description: 'To integrate with Subtly, go to the Subtly App Store, copy your API key, and enter it below. Learn more here!',
-          fields: ['sourceName', 'apiKey'],
-          hasStatusSelect: false
+          title: 'Connect New Shopify Account',
+          description: 'To integrate with Shopify, go to the Shopify App Store, copy your API key, and enter it below. Learn more here!',
+          fields: ['Shop'],
+          hasStatusSelect: true
         };
       case 'squarespace':
         return {
           title: 'Connect New Squarespace Account',
           description: 'To integrate with Squarespace, login to your Squarespace Dashboard, click Settings > Advanced > Developer API Keys, and then click Generate Key. Give your key a nickname, and under Permissions select Orders > Read & Write. Copy/paste the API key they give you below. Note: You will need the Advanced Commerce plan to be able to access the API Settings area in Squarespace.',
-          fields: ['sourceName', 'apiKey'],
+          fields: [],
           hasStatusSelect: true
         };
-      case 'discogs':
+      case 'wix':
         return {
-          title: 'Connect New Discogs Account',
-          description: 'To integrate with Discogs, go to your Discogs API settings, and generate a new token. Enter the token that they give you below.',
-          fields: ['sourceName', 'apiKey'],
+          title: 'Connect New Wix Account',
+          description: 'To integrate with Wix, login to your Wix Dashboard, click Settings > Advanced > Developer API Keys, and then click Generate Key. Give your key a nickname, and under Permissions select Orders > Read & Write. Copy/paste the API key they give you below. Note: You will need the Advanced Commerce plan to be able to access the API Settings area in Wix.',
+          fields: [],
           hasStatusSelect: true
         };
-      case 'cratejoy':
+      case 'ebay':
         return {
-          title: 'Connect New Cratejoy Account',
-          description: 'To integrate with Cratejoy, go to your Cratejoy dashboard\'s Settings / API page, and generate a new key. Enter the Client ID and Client Secret Key that they give you below. Learn more here!',
-          fields: ['sourceName', 'clientId', 'secretKey'],
+          title: 'Connect New eBay Account',
+          description: 'To integrate with eBay, login to your eBay Dashboard, click Settings > Advanced > Developer API Keys, and then click Generate Key. Give your key a nickname, and under Permissions select Orders > Read & Write. Copy/paste the API key they give you below. Note: You will need the Advanced Commerce plan to be able to access the API Settings area in eBay.',
+          fields: [],
           hasStatusSelect: false
+        };
+      case 'bigcommerce':
+        return {
+          title: 'Connect New BigCommerce Account',
+          description: 'To integrate with BigCommerce, go to your Discogs API settings, and generate a new token. Enter the token that they give you below.',
+          fields: ['apiPath', 'accessToken'],
+          hasStatusSelect: true
+        };
+      case 'shipstation':
+        return {
+          title: 'Connect New ShipStation Account',
+          description: 'To integrate with ShipStation, go to your ShipStation dashboard\'s Settings / API page, and generate a new key. Enter the Client ID and Client Secret Key that they give you below. Learn more here!',
+          fields: ['Key', 'Secret'],
+          hasStatusSelect: true
         };
       default:
         const safeId = id ?? 'Integration';
@@ -113,52 +157,91 @@ const Connect = () => {
           )}
         </Typography>
         <Box className="form-content">
-          {config.fields.includes('sourceName') && (
+          {id !== undefined && ['shopify'].includes(id) && (
             <Box className="form-group">
               <Typography variant="body1" className="field-label required">
-                Source Name
+                Shop
               </Typography>
               <TextField
                 fullWidth
-                value={formData.sourceName}
-                onChange={(e) => handleInputChange('sourceName', e.target.value)}
-                placeholder={id === 'subtly' ? 'Subtly' : id === 'squarespace' ? 'Squarespace' : id === 'discogs' ? 'Discogs' : 'Enter source name'}
+                value={formData.shop}
+                onChange={(e) => handleInputChange('shop', e.target.value)}
+                placeholder={'yourshop.myshopify.com'}
                 className="form-input"
               />
             </Box>
           )}
 
-          {config.fields.includes('url') && (
+          {id !== undefined && ['woocommerce'].includes(id) && (
             <Box className="form-group">
               <Typography variant="body1" className="field-label required">
-                Enter the absolute URL to your WooCommerce Shop
+                Domain
               </Typography>
               <TextField
                 fullWidth
-                value={formData.url}
-                onChange={(e) => handleInputChange('url', e.target.value)}
-                placeholder="https://example.com"
+                value={formData.domain}
+                onChange={(e) => handleInputChange('domain', e.target.value)}
+                placeholder="yourdomain.com"
                 className="form-input"
               />
             </Box>
           )}
 
-          {config.fields.includes('apiKey') && (
+          {id !== undefined && ['bigcommerce'].includes(id) && (
             <Box className="form-group">
+              <Box className="semi-box">
+                <Typography variant="body1" className="field-label required">
+                  API Path
+                </Typography>
+                <TextField
+                  fullWidth
+                  value={formData.api_path}
+                  onChange={(e) => handleInputChange('api_path', e.target.value)}
+                  placeholder="https://api.bigcommerce.com/stores/xxxxxxx/v3"
+                  className="form-input"
+                />
+              </Box>
               <Typography variant="body1" className="field-label required">
-                API Key
+                Access Token
               </Typography>
               <TextField
                 fullWidth
-                value={formData.apiKey}
-                onChange={(e) => handleInputChange('apiKey', e.target.value)}
-                placeholder="Enter API key"
+                value={formData.access_token}
+                onChange={(e) => handleInputChange('access_token', e.target.value)}
+                placeholder="Access Token"
                 className="form-input"
               />
             </Box>
           )}
 
-          {config.fields.includes('clientId') && config.fields.includes('secretKey') && (
+          {id !== undefined && ['shipstation'].includes(id) && (
+            <Box className="form-group">
+              <Box className="semi-box">
+                <Typography variant="body1" className="field-label required">
+                  Key
+                </Typography>
+                <TextField
+                  fullWidth
+                  value={formData.key}
+                  onChange={(e) => handleInputChange('key', e.target.value)}
+                  placeholder="Key"
+                  className="form-input"
+                />
+              </Box>
+              <Typography variant="body1" className="field-label required">
+                Secret
+              </Typography>
+              <TextField
+                fullWidth
+                value={formData.secret}
+                onChange={(e) => handleInputChange('secret', e.target.value)}
+                placeholder="Secret"
+                className="form-input"
+              />
+            </Box>
+          )}
+
+          {id !== undefined && ['walmart'].includes(id) && (
             <Box className="form-row">
               <Box className="form-group half-width">
                 <Typography variant="body1" className="field-label required">
@@ -166,8 +249,8 @@ const Connect = () => {
                 </Typography>
                 <TextField
                   fullWidth
-                  value={formData.clientId}
-                  onChange={(e) => handleInputChange('clientId', e.target.value)}
+                  value={formData.client_id}
+                  onChange={(e) => handleInputChange('client_id', e.target.value)}
                   placeholder="Enter client ID"
                   className="form-input"
                 />
@@ -175,13 +258,13 @@ const Connect = () => {
 
               <Box className="form-group half-width">
                 <Typography variant="body1" className="field-label required">
-                  Secret Key
+                  Client Secret
                 </Typography>
                 <TextField
                   fullWidth
-                  value={formData.secretKey}
-                  onChange={(e) => handleInputChange('secretKey', e.target.value)}
-                  placeholder="Enter secret key"
+                  value={formData.client_secret}
+                  onChange={(e) => handleInputChange('client_secret', e.target.value)}
+                  placeholder="Enter client secret"
                   className="form-input"
                 />
               </Box>

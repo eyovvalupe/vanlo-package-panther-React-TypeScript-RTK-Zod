@@ -92,8 +92,8 @@ const Integrations = () => {
       status: 'disconnected',
     },
     {
-      id: 'zencart',
-      name: 'Zen Cart',
+      id: 'shipstation',
+      name: 'ShipStation',
       logo: Zencart,
       status: 'disconnected',
     },
@@ -122,8 +122,8 @@ const Integrations = () => {
       status: 'disconnected',
     },
     {
-      id: 'ecwid',
-      name: 'Ecwid',
+      id: 'walmart',
+      name: 'Walmart',
       logo: Ecwid,
       status: 'disconnected',
     }

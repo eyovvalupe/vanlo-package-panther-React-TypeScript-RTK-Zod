@@ -20,8 +20,7 @@ const connectionSlice = createSlice({
     },
     extraReducers: (builder) => {
         builder.addMatcher(connectionApi.endpoints.getConnectionList.matchFulfilled, (state, { payload }) => {
-            state.connectionList = payload.connections;
-            console.log('Connection list:', state.connectionList);
+            state.connectionList = payload;
         });
     }
 })
