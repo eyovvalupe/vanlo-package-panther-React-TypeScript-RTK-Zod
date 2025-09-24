@@ -244,7 +244,7 @@ const Integrations = () => {
         <Grid container spacing={2}>
           {filteredIntegrations.length ? (
             filteredIntegrations.map((integration) => (
-              <Grid item key={integration.id} className="integration-grid">
+              <Grid key={integration.id} className="integration-grid">
                 <Card className={`integration-card ${integration.disabled ? 'disabled' : ''}`}>
                   <CardContent className="card-content">
                     <Box className="card-header">

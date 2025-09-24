@@ -31,7 +31,7 @@ const ShareModal = ({ open, onClose }: ShareModalProps) => {
   const [otherText, setOtherText] = useState('');
 
   const user = useSelector((state: RootState) => state.auth.user) as {
-    shop_list?: unknown[];
+    shop_list?: string[];
   } | null;
 
   const allIntegrations = [

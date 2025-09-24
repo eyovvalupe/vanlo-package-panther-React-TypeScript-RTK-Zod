@@ -402,7 +402,7 @@ const EditIntegration = () => {
 
           {/* Rubber Stamps Grid */}
           <Grid container spacing={2} className="rubber-stamps-grid">
-            <Grid item className="stamp-container">
+            <Grid className="stamp-container">
               <Typography variant="body2" className="stamp-label">
                 Rubber Stamp 1
               </Typography>
@@ -421,7 +421,7 @@ const EditIntegration = () => {
               </FormControl>
             </Grid>
 
-            <Grid item className="stamp-container">
+            <Grid className="stamp-container">
               <Typography variant="body2" className="stamp-label">
                 Rubber Stamp 2
               </Typography>
@@ -440,7 +440,7 @@ const EditIntegration = () => {
               </FormControl>
             </Grid>
 
-            <Grid item className="stamp-container">
+            <Grid className="stamp-container">
               <Typography variant="body2" className="stamp-label">
                 Rubber Stamp 3
               </Typography>
