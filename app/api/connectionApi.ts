@@ -36,7 +36,7 @@ export const connectionApi = createApi({
   reducerPath: 'connectionApi',
   baseQuery,
   endpoints: (builder) => ({
-    getConnectionList: builder.mutation<Array<any>, void>({
+    getConnectionList: builder.mutation<Array<object>, void>({
       query: () => ({
         url: '/dashboard/shop_connections',
         method: 'GET',
@@ -56,7 +56,7 @@ export const connectionApi = createApi({
         body: data,
       }),
     }),
-    deleteConnection: builder.mutation<DeleteConnectionResponse, any>({
+    deleteConnection: builder.mutation<DeleteConnectionResponse, void>({
       query: (id) => ({
         url: `/dashboard/shop_connections/${id}`,
         method: 'DELETE',

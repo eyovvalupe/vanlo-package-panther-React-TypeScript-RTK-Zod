@@ -2,7 +2,7 @@ import { createSlice } from '@reduxjs/toolkit';
 import { connectionApi } from 'api/connectionApi';
 
 interface InitialState {
-  connectionList: Array<any>;
+  connectionList: Array<object>;
 }
 
 const initialState: InitialState = {

@@ -98,7 +98,7 @@ const ShareModal = ({ open, onClose }: ShareModalProps) => {
     if (!user?.shop_list || user.shop_list.length === 0) return true;
 
     // Only show integrations that are NOT in the user's shop_list
-    return !user.shop_list.some((shop: any) => shop.toLowerCase() === integration.id.toLowerCase());
+    return !user.shop_list.some((shop) => (shop as string).toLowerCase() === integration.id.toLowerCase());
   });
 
   const handleIntegrationChange = (integration: string, checked: boolean) => {

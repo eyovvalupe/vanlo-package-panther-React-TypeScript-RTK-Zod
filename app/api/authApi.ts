@@ -151,7 +151,7 @@ export interface CheckPasswordResponse {
 }
 
 export interface UpdateShopListRequest {
-  shop_list: Array<any>;
+  shop_list: Array<string>;
 }
 
 export interface UpdateShopListResponse {

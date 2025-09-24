@@ -59,7 +59,7 @@ const ImportOrders = () => {
 
   useEffect(() => {
     getConnectionList();
-  }, []);
+  }, [getConnectionList]);
 
   const handleClose = () => {
     navigate('/settings/integrations');

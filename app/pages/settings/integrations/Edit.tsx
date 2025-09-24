@@ -27,7 +27,7 @@ const EditIntegration = () => {
   const [getConnectionList] = useGetConnectionListMutation();
   const connectionList = useSelector((state: RootState) => state.connection.connectionList);
   const { id } = useParams();
-  const integration = connectionList.find((connection: any) => connection?.shop?.toLowerCase() === id?.toLowerCase());
+  const integration = connectionList.find((connection) => connection?.shop?.toLowerCase() === id?.toLowerCase());
   const [formData, setFormData] = useState({
     shop: '',
     domain: '',
@@ -48,7 +48,7 @@ const EditIntegration = () => {
 
   useEffect(() => {
     getConnectionList();
-  }, []);
+  }, [getConnectionList]);
 
   useEffect(() => {
     setFormData({
@@ -69,8 +69,6 @@ const EditIntegration = () => {
       rubber_stamp3: 'Not Mapped',
     });
   }, [integration]);
-
-  useEffect;
 
   const handleInputChange = (field: string, value: string | boolean) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
@@ -112,6 +110,7 @@ const EditIntegration = () => {
         shop: id,
       },
     };
+    console.log(enableTrackingEmails, dontImportFutureBatches, enableAutoRefresh);
     await updateConnection(data)
       .unwrap()
       .then((res) => {
@@ -198,14 +197,15 @@ const EditIntegration = () => {
           fields: ['Key', 'Secret'],
           hasStatusSelect: true,
         };
-      default:
-        const safeId = id ?? 'Integration';
+      default: {
+        const safeId: string = id ?? 'Integration';
         return {
           title: `Connect New ${safeId.charAt(0).toUpperCase() + safeId.slice(1)} Account`,
           description: 'Configure your integration settings below.',
           fields: ['sourceName'],
           hasStatusSelect: false,
         };
+      }
     }
   };
 

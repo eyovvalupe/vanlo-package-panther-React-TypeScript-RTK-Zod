@@ -35,7 +35,7 @@ import { useDeleteConnectionMutation } from 'api/connectionApi';
 import './Integrations.scss';
 
 type UserWithConnections = {
-  shop_list: Array<any>;
+  shop_list: Array<string>;
 };
 
 const Integrations = () => {
@@ -149,7 +149,7 @@ const Integrations = () => {
   const handleEdit = () => {
     const integration = integrations.find((int) => int.id === selectedIntegration);
     const isConnected = connectionList.some(
-      (connection: any) => connection?.shop?.toLowerCase() === selectedIntegration?.toLowerCase()
+      (connection) => connection?.shop?.toLowerCase() === selectedIntegration?.toLowerCase()
     );
 
     if (!isConnected || integration?.disabled) return; // Prevent action if not connected or disabled
@@ -176,7 +176,7 @@ const Integrations = () => {
     const integration = integrations.find((int) => int.id === selectedIntegration);
     if (integration?.disabled) return; // Prevent action if disabled
 
-    const data = user?.shop_list.filter((shop: any) => shop?.toLowerCase() !== selectedIntegration?.toLowerCase());
+    const data = user?.shop_list.filter((shop) => shop?.toLowerCase() !== selectedIntegration?.toLowerCase());
     updateShopList({ shop_list: data ?? [] }).unwrap();
     handleMenuClose();
   };
@@ -186,16 +186,16 @@ const Integrations = () => {
     if (integration?.disabled) return; // Prevent action if disabled
 
     const connected = connectionList.some(
-      (connection: any) => connection?.shop?.toLowerCase() === integrationId.toLowerCase()
+      (connection) => connection?.shop?.toLowerCase() === integrationId.toLowerCase()
     );
 
     if (!connected) {
       navigate(`/settings/integrations/connect/${integrationId}`);
     } else {
       const filtered = connectionList.filter(
-        (connection: any) => connection?.shop?.toLowerCase() === integrationId.toLowerCase()
+        (connection) => connection?.shop?.toLowerCase() === integrationId.toLowerCase()
       );
-      filtered.map(async (connection: any) => {
+      filtered.map(async (connection) => {
         await deleteConnection(connection.id).unwrap();
       });
       getConnectionList();
@@ -208,7 +208,7 @@ const Integrations = () => {
 
   useEffect(() => {
     getConnectionList();
-  }, []);
+  }, [getConnectionList]);
 
   // Filter integrations to only show those that exist in user's shop_list
   const filteredIntegrations = integrations.filter((integration) => {
@@ -216,7 +216,7 @@ const Integrations = () => {
       return false; // Don't show any integrations if no shop_list
     }
 
-    return user.shop_list.some((shop: any) => shop?.toLowerCase() === integration.id.toLowerCase());
+    return user.shop_list.some((shop) => shop?.toLowerCase() === integration.id.toLowerCase());
   });
 
   return (
@@ -262,7 +262,7 @@ const Integrations = () => {
 
                     <Box className="button-container">
                       {connectionList.some(
-                        (connection: any) => connection?.shop?.toLowerCase() === integration.id.toLowerCase()
+                        (connection) => connection?.shop?.toLowerCase() === integration.id.toLowerCase()
                       ) ? (
                         <Button
                           variant="outlined"
@@ -316,7 +316,7 @@ const Integrations = () => {
           className="menu-item edit"
           disabled={
             !connectionList.some(
-              (connection: any) => connection?.shop?.toLowerCase() === selectedIntegration?.toLowerCase()
+              (connection) => connection?.shop?.toLowerCase() === selectedIntegration?.toLowerCase()
             ) || integrations.find((int) => int.id === selectedIntegration)?.disabled
           }
         >
@@ -324,7 +324,7 @@ const Integrations = () => {
             sx={{
               color:
                 connectionList.some(
-                  (connection: any) => connection?.shop?.toLowerCase() === selectedIntegration?.toLowerCase()
+                  (connection) => connection?.shop?.toLowerCase() === selectedIntegration?.toLowerCase()
                 ) && !integrations.find((int) => int.id === selectedIntegration)?.disabled
                   ? '#007dfe'
                   : '#9ca3af',

@@ -165,7 +165,7 @@ const Connect = () => {
           fields: ['Key', 'Secret'],
           hasStatusSelect: true,
         };
-      default:
+      default: {
         const safeId = id ?? 'Integration';
         return {
           title: `Connect New ${safeId.charAt(0).toUpperCase() + safeId.slice(1)} Account`,
@@ -173,6 +173,7 @@ const Connect = () => {
           fields: ['sourceName'],
           hasStatusSelect: false,
         };
+      }
     }
   };
 
