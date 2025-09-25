@@ -38,7 +38,7 @@ const Settings = () => {
       icon: <img src={PaymentIcon} alt="" />,
       title: 'Payment Method',
       description: "Choose how you'll pay for the postage",
-      onClick: () => console.log('Payment Method clicked'),
+      onClick: () => navigate('/settings/payment'),
     },
     {
       icon: <img src={PackageIcon} alt="" />,
