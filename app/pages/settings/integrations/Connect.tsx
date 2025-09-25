@@ -25,7 +25,7 @@ type UserWithConnections = {
 
 const Connect = () => {
   const navigate = useNavigate();
-  const [createConnection] = useCreateConnectionMutation();
+  const [createConnection, { isLoading }] = useCreateConnectionMutation();
   const userInfo = useSelector((state: RootState) => state.auth.user) as UserWithConnections | null;
   const { id } = useParams();
   const [formData, setFormData] = useState({
@@ -42,9 +42,57 @@ const Connect = () => {
     dontImportFutureBatches: true,
     enableAutoRefresh: true,
   });
+  const [errors, setErrors] = useState<Record<string, string>>({});
+
+  const validateForm = () => {
+    const newErrors: Record<string, string> = {};
+
+    switch (id) {
+      case 'shopify':
+        if (!formData.shop.trim()) {
+          newErrors.shop = 'Shop is required';
+        }
+        break;
+      case 'woocommerce':
+        if (!formData.domain.trim()) {
+          newErrors.domain = 'Domain is required';
+        }
+        break;
+      case 'bigcommerce':
+        if (!formData.api_path.trim()) {
+          newErrors.api_path = 'API Path is required';
+        }
+        if (!formData.access_token.trim()) {
+          newErrors.access_token = 'Access Token is required';
+        }
+        break;
+      case 'shipstation':
+        if (!formData.key.trim()) {
+          newErrors.key = 'Key is required';
+        }
+        if (!formData.secret.trim()) {
+          newErrors.secret = 'Secret is required';
+        }
+        break;
+      case 'walmart':
+        if (!formData.client_id.trim()) {
+          newErrors.client_id = 'Client ID is required';
+        }
+        if (!formData.client_secret.trim()) {
+          newErrors.client_secret = 'Client Secret is required';
+        }
+        break;
+    }
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
 
   const handleInputChange = (field: string, value: string | boolean) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
+    if (errors[field]) {
+      setErrors((prev) => ({ ...prev, [field]: '' }));
+    }
   };
 
   const handleCancel = () => {
@@ -52,6 +100,9 @@ const Connect = () => {
   };
 
   const handleSaveConnection = async () => {
+    if (!validateForm()) {
+      return;
+    }
     if (id === 'shipstation' || id === 'bigcommerce' || id === 'walmart') {
       const credentials = Object.fromEntries(
         Object.entries({
@@ -211,6 +262,7 @@ const Connect = () => {
                 onChange={(e) => handleInputChange('shop', e.target.value)}
                 placeholder={'yourshop.myshopify.com'}
                 className="form-input"
+                error={!!errors.shop}
               />
             </Box>
           )}
@@ -226,6 +278,7 @@ const Connect = () => {
                 onChange={(e) => handleInputChange('domain', e.target.value)}
                 placeholder="yourdomain.com"
                 className="form-input"
+                error={!!errors.domain}
               />
             </Box>
           )}
@@ -242,6 +295,7 @@ const Connect = () => {
                   onChange={(e) => handleInputChange('api_path', e.target.value)}
                   placeholder="https://api.bigcommerce.com/stores/xxxxxxx/v3"
                   className="form-input"
+                  error={!!errors.api_path}
                 />
               </Box>
               <Typography variant="body1" className="field-label required">
@@ -253,6 +307,7 @@ const Connect = () => {
                 onChange={(e) => handleInputChange('access_token', e.target.value)}
                 placeholder="Access Token"
                 className="form-input"
+                error={!!errors.access_token}
               />
             </Box>
           )}
@@ -269,6 +324,7 @@ const Connect = () => {
                   onChange={(e) => handleInputChange('key', e.target.value)}
                   placeholder="Key"
                   className="form-input"
+                  error={!!errors.key}
                 />
               </Box>
               <Typography variant="body1" className="field-label required">
@@ -280,6 +336,7 @@ const Connect = () => {
                 onChange={(e) => handleInputChange('secret', e.target.value)}
                 placeholder="Secret"
                 className="form-input"
+                error={!!errors.secret}
               />
             </Box>
           )}
@@ -296,6 +353,7 @@ const Connect = () => {
                   onChange={(e) => handleInputChange('client_id', e.target.value)}
                   placeholder="Enter client ID"
                   className="form-input"
+                  error={!!errors.client_id}
                 />
               </Box>
 
@@ -309,6 +367,7 @@ const Connect = () => {
                   onChange={(e) => handleInputChange('client_secret', e.target.value)}
                   placeholder="Enter client secret"
                   className="form-input"
+                  error={!!errors.client_secret}
                 />
               </Box>
             </Box>
@@ -425,7 +484,7 @@ const Connect = () => {
         <Button variant="text" onClick={handleCancel} className="cancel-button">
           Cancel
         </Button>
-        <Button variant="contained" onClick={handleSaveConnection} className="save-button">
+        <Button variant="contained" onClick={handleSaveConnection} className="save-button" loading={isLoading}>
           Save Connection
         </Button>
       </Box>

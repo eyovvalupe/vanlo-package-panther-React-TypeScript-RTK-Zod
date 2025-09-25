@@ -41,7 +41,7 @@ type UserWithConnections = {
 const Integrations = () => {
   const navigate = useNavigate();
   const [getConnectionList] = useGetConnectionListMutation();
-  const [deleteConnection] = useDeleteConnectionMutation();
+  const [deleteConnection, { isLoading }] = useDeleteConnectionMutation();
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const [updateShopList] = useUpdateShopListMutation();
   const [selectedIntegration, setSelectedIntegration] = useState<string | null>(null);
@@ -270,6 +270,7 @@ const Integrations = () => {
                           className="disconnect-button"
                           disabled={integration.disabled}
                           fullWidth
+                          loading={isLoading}
                         >
                           Disconnect
                         </Button>

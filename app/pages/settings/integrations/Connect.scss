@@ -80,13 +80,9 @@
 
         .form-input {
           .MuiOutlinedInput-root {
-            border-radius: 8px;
+            border-radius: 12px;
             font-family: Inter;
             font-size: 14px;
-
-            .MuiOutlinedInput-notchedOutline {
-              border-color: #d1d5db;
-            }
 
             &:hover .MuiOutlinedInput-notchedOutline {
               border-color: #9ca3af;
