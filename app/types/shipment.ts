@@ -1,6 +1,7 @@
 // CamelCase types for frontend use
 
 export interface Address {
+  id?: number;
   name: string;
   company: string;
   street1: string;
@@ -13,12 +14,12 @@ export interface Address {
 }
 
 export interface Parcel {
-  id: number;
+  id: number | undefined;
   predefinedPackage: string;
-  weight: number;
-  width: number;
-  length: number;
-  height: number;
+  weight: number | undefined;
+  width: number | undefined;
+  length: number | undefined;
+  height: number | undefined;
 }
 
 export interface CustomsItem {

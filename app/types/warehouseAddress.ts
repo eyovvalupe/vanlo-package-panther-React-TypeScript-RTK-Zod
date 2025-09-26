@@ -14,5 +14,5 @@ export type WarehouseAddress = {
   street2?: string;
   verifications?: string;
   zip?: string;
-  name?: string;
+  name: string;
 };

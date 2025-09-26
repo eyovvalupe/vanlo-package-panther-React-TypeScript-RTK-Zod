@@ -178,6 +178,7 @@ const Address = (props: Props) => {
               value={address.state}
               onChange={(val) => onChange({ state: String(val.value) })}
               error={errorFor && errorFor('state')}
+              label="State"
             />
           )}
 
