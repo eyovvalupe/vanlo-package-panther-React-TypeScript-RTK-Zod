@@ -29,10 +29,9 @@ export default [
       ]),
       ...prefix('settings', [
         index('./pages/settings/index.tsx'),
-        route('account', './pages/settings/Account/Index.tsx'),
-        route('general', './pages/settings/General/Index.tsx'),
-        route('payment', './pages/settings/payment/Index.tsx'),
-        route('integrations', './pages/settings/Integrations/Index.tsx'),
+        route('account', './pages/settings/account/Index.tsx'),
+        route('general', './pages/settings/general/Index.tsx'),
+        route('integrations', './pages/settings/integrations/Index.tsx'),
         route('integrations/connect/:id', './pages/settings/integrations/Connect.tsx'),
         route('integrations/edit/:id', './pages/settings/integrations/Edit.tsx'),
         route('integrations/import/:id', './pages/settings/integrations/Import.tsx'),
