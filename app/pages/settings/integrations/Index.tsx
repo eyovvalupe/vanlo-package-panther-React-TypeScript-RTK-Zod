@@ -17,7 +17,7 @@ import { useGetConnectionListMutation } from 'api/connectionApi';
 import { useSelector } from 'react-redux';
 import type { RootState } from 'store';
 import Avatar from 'components/Avatar';
-import Shopify from 'assets/logos/shopify.svg';
+import Shopify from 'assets/logos/Shopify.svg';
 import Woocommerce from 'assets/logos/Woocommerce.svg';
 import Magento from 'assets/logos/Magento.svg';
 import Bigcommerce from 'assets/logos/Bigcommerce.svg';
