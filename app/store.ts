@@ -2,8 +2,9 @@ import { configureStore } from '@reduxjs/toolkit';
 import { warehouseApi } from './api/warehouseApi';
 import { authApi } from './api/authApi';
 import { connectionApi } from './api/connectionApi';
+import { paymentMethodsApi } from 'api/paymentMethodApi';
 import authReducer from './features/auth/authSlice';
-import connectionReducer from './features/connection/connectionSlice';
+import connectionReducer from './features/shopConnection/connectionSlice';
 import { useDispatch } from 'react-redux';
 
 export const store = configureStore({
@@ -11,6 +12,7 @@ export const store = configureStore({
     [warehouseApi.reducerPath]: warehouseApi.reducer,
     [authApi.reducerPath]: authApi.reducer,
     [connectionApi.reducerPath]: connectionApi.reducer,
+    [paymentMethodsApi.reducerPath]: paymentMethodsApi.reducer,
     connection: connectionReducer,
     auth: authReducer,
   },
@@ -18,7 +20,8 @@ export const store = configureStore({
     const middlewares = getDefaultMiddleware().concat(
       warehouseApi.middleware,
       authApi.middleware,
-      connectionApi.middleware
+      connectionApi.middleware,
+      paymentMethodsApi.middleware,
     );
 
     return middlewares;
