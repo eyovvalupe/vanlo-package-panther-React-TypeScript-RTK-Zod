@@ -21,7 +21,7 @@ export const store = configureStore({
       warehouseApi.middleware,
       authApi.middleware,
       connectionApi.middleware,
-      paymentMethodsApi.middleware,
+      paymentMethodsApi.middleware
     );
 
     return middlewares;

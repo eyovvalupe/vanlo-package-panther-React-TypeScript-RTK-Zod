@@ -36,7 +36,7 @@ export default [
         route('integrations/connect/:id', './pages/settings/integrations/Connect.tsx'),
         route('integrations/edit/:id', './pages/settings/integrations/Edit.tsx'),
         route('integrations/import/:id', './pages/settings/integrations/Import.tsx'),
-        route('payment-test', './pages/settings/payment/stripe/Index.tsx')
+        route('payment-test', './pages/settings/payment/stripe/Index.tsx'),
       ]),
     ]),
   ]),

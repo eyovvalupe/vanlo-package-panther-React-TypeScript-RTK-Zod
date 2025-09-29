@@ -1,5 +1,5 @@
 // services/paymentMethodsApi.ts
-import { createApi } from "@reduxjs/toolkit/query/react";
+import { createApi } from '@reduxjs/toolkit/query/react';
 import { baseQuery } from './baseQuery';
 
 export interface CreatePaymentMethodResponse {
@@ -10,34 +10,33 @@ export interface CreatePaymentMethodResponse {
 
 export interface CreatePaymentMethodRequest {
   payment_method: {
-    type: "BankCard" | "BankAccount";
-    stripe_source_id?: string;  // for card
-    account_number?: string;    // for bank
-    routing_number?: string;    // for bank
+    type: 'BankCard' | 'BankAccount';
+    stripe_source_id?: string; // for card
+    account_number?: string; // for bank
+    routing_number?: string; // for bank
     external?: boolean;
   };
 }
 
 export const paymentMethodsApi = createApi({
-  reducerPath: "paymentMethodsApi",
+  reducerPath: 'paymentMethodsApi',
   baseQuery,
-  tagTypes: ["PaymentMethod"],
+  tagTypes: ['PaymentMethod'],
 
   endpoints: (builder) => ({
     createPaymentMethod: builder.mutation<CreatePaymentMethodResponse, CreatePaymentMethodRequest>({
       query: (data) => ({
-        url: "/dashboard/payment_methods",
-        method: "POST",
+        url: '/dashboard/payment_methods',
+        method: 'POST',
         body: data,
       }),
-      invalidatesTags: ["PaymentMethod"],
+      invalidatesTags: ['PaymentMethod'],
     }),
 
     // listPaymentMethods: builder.query<any, void>({
     //   query: () => "/payment_methods",
     //   providesTags: ["PaymentMethod"],
     // }),
-
 
     // verifyPaymentMethod: builder.mutation<any, { id: string; amounts: number[] }>({
     //   query: ({ id, amounts }) => ({

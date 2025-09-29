@@ -93,8 +93,10 @@
         }
 
         .chevron-icon {
+          flex: 1;
           color: #9ca3af;
           padding: 8px;
+          text-align: right;
 
           .MuiSvgIcon-root {
             font-size: 20px;
