@@ -1,5 +1,3 @@
-import { Box, Paper, Typography, List, ListItem, ListItemIcon, ListItemText, IconButton } from '@mui/material';
-import { ChevronRight } from '@mui/icons-material';
 import PersonIcon from 'assets/icons/PersonIcon.svg';
 import SettingsIcon from 'assets/icons/SettingsIcon.svg';
 import IntegrationIcon from 'assets/icons/IntegrationIcon.svg';
@@ -10,6 +8,7 @@ import EmailIcon from 'assets/icons/EmailIcon.svg';
 import NotificationIcon from 'assets/icons/NotificationIcon.svg';
 import Avatar from 'components/Avatar';
 import { useNavigate } from 'react-router';
+import ArrowRight from 'assets/icons/ArrowRight.svg';
 import './Settings.scss';
 
 const Settings = () => {
@@ -67,39 +66,29 @@ const Settings = () => {
   ];
 
   return (
-    <Box className="settings-page">
-      <Box className="settings-header">
-        <Typography variant="h4" className="settings-title">
-          Settings
-        </Typography>
+    <div className="settings-page">
+      <div className="settings-header">
+        <h4 className="settings-title">Settings</h4>
         <Avatar isOnline={false} username={'A'} />
-      </Box>
+      </div>
 
-      <Paper className="settings-container">
-        <List className="settings-list">
+      <div className="settings-container">
+        <div className="settings-list">
           {settingsItems.map((item, index) => (
-            <ListItem key={index} className="settings-item" onClick={item.onClick}>
-              <ListItemIcon className="settings-icon">{item.icon}</ListItemIcon>
-              <ListItemText
-                primary={
-                  <Typography variant="h6" className="settings-item-title">
-                    {item.title}
-                  </Typography>
-                }
-                secondary={
-                  <Typography variant="body2" className="settings-item-description">
-                    {item.description}
-                  </Typography>
-                }
-              />
-              <IconButton className="chevron-icon">
-                <ChevronRight />
-              </IconButton>
-            </ListItem>
+            <div key={index} className="settings-item" onClick={item.onClick}>
+              <div className="settings-icon">{item.icon}</div>
+              <div>
+                <div className="settings-item-title">{item.title}</div>
+                <div className="settings-item-description">{item.description}</div>
+              </div>
+              <div className="chevron-icon">
+                <img src={ArrowRight} alt="" />
+              </div>
+            </div>
           ))}
-        </List>
-      </Paper>
-    </Box>
+        </div>
+      </div>
+    </div>
   );
 };
 

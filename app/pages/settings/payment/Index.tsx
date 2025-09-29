@@ -18,14 +18,14 @@ import PayPalIcon from 'assets/icons/PayPalIcon.svg';
 import AmexIcon from 'assets/icons/AmexIcon.svg';
 import Erase from 'assets/icons/Erase.svg';
 import Delete from 'assets/icons/Delete.svg';
-import Modal from 'components/Modal'
+import Modal from 'components/Modal';
 import './Payment.scss';
 import StripeComponent from './stripe/Index';
 
 const PaymentMethod = () => {
   const navigate = useNavigate();
   const [defaultAmount, setDefaultAmount] = useState('20');
-  const [showModal, setShowModal] = useState(false)
+  const [showModal, setShowModal] = useState(false);
 
   const paymentMethods = [
     {
@@ -150,7 +150,7 @@ const PaymentMethod = () => {
         </Box>
       </Box>
       <Modal open={showModal} onClose={() => setShowModal(false)} title="Add New Card" className="payment-modal">
-          <StripeComponent/>
+        <StripeComponent />
       </Modal>
     </Box>
   );

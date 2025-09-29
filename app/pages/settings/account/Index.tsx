@@ -1,43 +1,47 @@
-import { useState } from 'react';
-import {
-  Box,
-  Paper,
-  Typography,
-  TextField,
-  Button,
-  Switch,
-  Select,
-  MenuItem,
-  FormControl,
-  Chip,
-  IconButton,
-} from '@mui/material';
-import { ArrowBack } from '@mui/icons-material';
+import { useState, useRef } from 'react';
 import { useNavigate } from 'react-router';
-import ChangePasswordModal from 'components/ChangePasswordModal';
+import CheckPasswordModal from 'components/CheckPasswordModal';
 import Avatar from 'components/Avatar';
 import ImportantIcon from 'assets/icons/ImportantIcon.svg';
 import { useSelector } from 'react-redux';
 import type { RootState } from 'store';
-import { useChangeUserInfoMutation, useCheckPasswordMutation } from 'api/authApi';
+import { useChangeUserInfoMutation } from 'api/authApi';
 import { useForgotPasswordMutation } from 'api/authApi';
 import toast from 'react-hot-toast';
 import './Account.scss';
+import { Button, Form, FormItem, Input } from 'components';
+import ArrowBack from 'assets/icons/ArrowBack.svg';
+import { Switch } from '@mui/material';
+import { updatePersonalInfoSchema } from 'utils/validation';
+import { emailSchema } from 'utils/validation';
+import type { UseFormReturn } from 'react-hook-form';
+
+interface FormData {
+  email: string;
+  firstName: string;
+  lastName: string;
+  timezone: string;
+}
 
 const AccountSettings = () => {
   const navigate = useNavigate();
   const userInfo = useSelector((state: RootState) => state.auth.user) as { email: string; name: string };
   const [changeUserInfo, { isLoading }] = useChangeUserInfoMutation();
-  const [checkPassword] = useCheckPasswordMutation();
   const [forgotPassword, { isLoading: forgotPasswordLoading }] = useForgotPasswordMutation();
   const [showPasswordModal, setShowPasswordModal] = useState(false);
   const [isEditingEmail, setIsEditingEmail] = useState(false);
-  const [formData, setFormData] = useState({
+  const [emailLabel, setEmailLabel] = useState(userInfo.email);
+  const [prevEmail, setPrevEmail] = useState(userInfo.email);
+  const formRef = useRef<UseFormReturn | null>(null);
+  const [resError, setResError] = useState('');
+  const initialData = {
     email: userInfo.email,
     firstName: userInfo.name.split(' ')[0],
     lastName: userInfo.name.split(' ')[1],
-    timezone: 'Eastern Time - New York',
-  });
+    timezone: 'est',
+  };
+
+  const [formData, setFormData] = useState(initialData);
 
   const [securitySettings, setSecuritySettings] = useState({
     emailVerification: false,
@@ -45,24 +49,23 @@ const AccountSettings = () => {
     newLoginVerification: false,
   });
 
-  const handleInputChange = (field: string, value: string) => {
-    setFormData((prev) => ({ ...prev, [field]: value }));
-  };
-
   const handleSecurityChange = (field: string, value: boolean) => {
     setSecuritySettings((prev) => ({ ...prev, [field]: value }));
   };
 
   const handleSaveChanges = async () => {
-    setShowPasswordModal(true);
-  };
-
-  const handleUpdateEmail = () => {
-    setIsEditingEmail(false);
-  };
-
-  const handlePasswordModalClose = () => {
-    setShowPasswordModal(false);
+    const data = formRef.current?.getValues();
+    if (
+      data &&
+      (data.email !== initialData.email ||
+        data.firstName !== initialData.firstName ||
+        data.lastName !== initialData.lastName)
+    ) {
+      setFormData(data as FormData);
+      setShowPasswordModal(true);
+    } else {
+      toast.error('No info changed');
+    }
   };
 
   const handleChangePassword = async () => {
@@ -78,255 +81,201 @@ const AccountSettings = () => {
   };
 
   const handlePasswordSubmit = async (currentPassword: string) => {
-    await checkPassword({
+    setResError('');
+
+    await changeUserInfo({
+      ...formData,
       password: currentPassword,
     })
       .unwrap()
-      .then(async (res) => {
+      .then((res) => {
         if (res.success) {
-          await changeUserInfo(formData)
-            .unwrap()
-            .then((res) => {
-              if (res.success) {
-                toast.success(res.message);
-                setShowPasswordModal(false);
-              } else {
-                toast.error(res.message);
-              }
-            });
+          toast.success(res.message);
+          setShowPasswordModal(false);
         }
+      })
+      .catch((err) => {
+        setResError(err.data.message);
       });
   };
 
-  const handleEditEmail = () => {
-    setIsEditingEmail(true);
+  const handleInput = (e: React.FormEvent<HTMLInputElement>) => {
+    formRef.current?.setValue('email', e.currentTarget.value);
+    setEmailLabel(e.currentTarget.value);
   };
 
   const handleSaveEmail = () => {
-    handleUpdateEmail();
-    console.log('Saving email:', formData.email);
+    const result = emailSchema.safeParse(emailLabel);
+    if (result.success) {
+      formRef.current?.setValue('email', emailLabel);
+      setPrevEmail(emailLabel);
+      setIsEditingEmail(false);
+    }
   };
 
   const handleCancelEmailEdit = () => {
-    setFormData((prev) => ({ ...prev, email: userInfo.email }));
+    formRef.current?.clearErrors('email');
+    formRef.current?.resetField('email', { defaultValue: prevEmail });
+    setEmailLabel(prevEmail);
     setIsEditingEmail(false);
   };
 
   return (
-    <Box className="account-settings-page">
+    <div className="account-settings-page">
       {/* Header */}
-      <Box className="account-header">
-        <Box className="header-left">
-          <IconButton onClick={() => navigate('/settings')} className="back-button">
-            <ArrowBack />
-          </IconButton>
-          <Typography variant="h4" className="page-title">
-            Account Settings
-          </Typography>
-        </Box>
+      <div className="account-header">
+        <div className="header-left" onClick={() => navigate(-1)}>
+          <img src={ArrowBack} alt="" />
+          <div className="page-title">Account Settings</div>
+        </div>
         <Avatar isOnline={false} username={'A'} />
-      </Box>
+      </div>
 
-      <Box className="settings-content">
+      <div className="settings-content">
         {/* Personal Information Section */}
-        <Paper className="settings-section">
-          <Typography variant="h6" className="section-title">
-            Personal Information
-          </Typography>
+        <Form
+          ref={formRef}
+          onSubmit={handleSaveChanges}
+          schema={updatePersonalInfoSchema}
+          className="settings-section"
+          defaultValues={initialData}
+        >
+          <div className="section-title">Personal Information</div>
 
-          <Box className="form-group">
-            <Typography variant="body2" className="field-label">
-              Email Address
-            </Typography>
-            {!isEditingEmail ? (
-              <>
-                <Box className="email-field">
-                  <Typography variant="body1" className="email-value">
-                    {formData.email}
-                  </Typography>
-                  <Button variant="contained" size="small" onClick={handleEditEmail} className="edit-email-button">
-                    Update Email
-                  </Button>
-                </Box>
-                <Chip label="Verified" color="success" size="small" className="verified-chip" />
-              </>
-            ) : (
-              <Box className="email-edit-field">
-                <TextField
-                  value={formData.email}
-                  onChange={(e) => handleInputChange('email', e.target.value)}
-                  variant="outlined"
-                  size="small"
-                  fullWidth
-                  className="email-input"
-                />
-                <Box className="email-actions">
-                  <Button variant="outlined" size="small" onClick={handleCancelEmailEdit} className="cancel-button">
-                    Cancel
-                  </Button>
-                  <Button variant="contained" size="small" onClick={handleSaveEmail} className="save-email-button">
-                    Save
-                  </Button>
-                </Box>
-              </Box>
-            )}
-          </Box>
+          <div className="form-group">
+            <div className="field-label">Email Address</div>
+            <div className="email-edit-field">
+              <div className={`email-field ${!isEditingEmail ? 'edited' : ''}`}>
+                <FormItem name="email">
+                  <Input
+                    disabled={!isEditingEmail}
+                    className="email-input"
+                    onInput={handleInput}
+                    inputValue={emailLabel}
+                  />
+                </FormItem>
+                <Button
+                  onClick={() => setIsEditingEmail(true)}
+                  className={`edit-email-button ${isEditingEmail ? 'hidden' : ''}`}
+                >
+                  Update Email
+                </Button>
+              </div>
+              <div className={`verified-chip ${isEditingEmail ? 'hidden' : ''}`}>Verified</div>
+              <div className={`email-actions ${isEditingEmail ? '' : 'hidden'}`}>
+                <Button onClick={handleCancelEmailEdit} className="cancel-button">
+                  Cancel
+                </Button>
+                <Button onClick={handleSaveEmail} className="save-email-button">
+                  Save
+                </Button>
+              </div>
+            </div>
+          </div>
 
-          <Box className="form-row">
-            <Box className="form-group">
-              <Typography variant="body2" className="field-label">
-                First Name <span>*</span>
-              </Typography>
-              <TextField
-                value={formData.firstName}
-                onChange={(e) => handleInputChange('firstName', e.target.value)}
-                variant="outlined"
-                size="small"
-                className="name-input"
-                fullWidth
-              />
-            </Box>
+          <div className="form-row">
+            <div className="form-group">
+              <FormItem label="First Name" required name="firstName">
+                <Input type="text" className="name-input" />
+              </FormItem>
+            </div>
 
-            <Box className="form-group">
-              <Typography variant="body2" className="field-label">
-                Last Name <span>*</span>
-              </Typography>
-              <TextField
-                value={formData.lastName}
-                onChange={(e) => handleInputChange('lastName', e.target.value)}
-                variant="outlined"
-                size="small"
-                className="name-input"
-                fullWidth
-              />
-            </Box>
+            <div className="form-group">
+              <FormItem label="Last Name" required name="lastName">
+                <Input type="text" className="name-input" />
+              </FormItem>
+            </div>
 
-            <Box className="form-group">
-              <Typography variant="body2" className="field-label">
-                Timezone
-              </Typography>
-              <FormControl fullWidth size="small" className="form-input">
-                <Select value={formData.timezone} onChange={(e) => handleInputChange('timezone', e.target.value)}>
-                  <MenuItem value="Eastern Time - New York">Eastern Time - New York</MenuItem>
-                  <MenuItem value="Central Time - Chicago">Central Time - Chicago</MenuItem>
-                  <MenuItem value="Mountain Time - Denver">Mountain Time - Denver</MenuItem>
-                  <MenuItem value="Pacific Time - Los Angeles">Pacific Time - Los Angeles</MenuItem>
-                </Select>
-              </FormControl>
-            </Box>
-          </Box>
+            <div className="form-group">
+              <FormItem label="Timezone" name="timezone">
+                <select className="form-input">
+                  <option value="est">Eastern Time - New York</option>
+                  <option value="cst">Central Time - Chicago</option>
+                  <option value="mst">Mountain Time - Denver</option>
+                  <option value="pst">Pacific Time - Los Angeles</option>
+                </select>
+              </FormItem>
+            </div>
+          </div>
 
-          <Box className="save-button-container">
-            <Button
-              variant="contained"
-              onClick={handleSaveChanges}
-              className="save-button"
-              disabled={
-                !isLoading &&
-                formData.email === userInfo.email &&
-                formData.firstName === userInfo.name.split(' ')[0] &&
-                formData.lastName === userInfo.name.split(' ')[1]
-              }
-              loading={isLoading}
-            >
+          <div className="save-button-container">
+            <Button disabled={isEditingEmail} type="submit" className="save-button">
               Save Changes
             </Button>
-          </Box>
-        </Paper>
-
+          </div>
+        </Form>
         {/* Password Section */}
-        <Paper className="settings-section">
-          <Typography variant="h6" className="section-title-2">
-            Password
-          </Typography>
-          <Typography variant="body2" className="section-description-2">
-            Receive an email to reset your password:
-          </Typography>
-          <Button
-            variant="outlined"
-            onClick={handleChangePassword}
-            className="change-password-button"
-            loading={forgotPasswordLoading}
-          >
+        <div className="settings-section">
+          <div className="section-title-2">Password</div>
+          <div className="section-description-2">Receive an email to reset your password:</div>
+          <Button onClick={handleChangePassword} className="change-password-button" loading={forgotPasswordLoading}>
             Change Password
           </Button>
-        </Paper>
+        </div>
 
         {/* Security Section */}
-        <Paper className="settings-section">
-          <Box className="security-header">
-            <Typography variant="h6" className="section-title-2">
-              Security
-            </Typography>
-            <Typography variant="body2" className="section-description-2">
+        <div className="settings-section">
+          <div className="security-header">
+            <div className="section-title-2">Security</div>
+            <div className="section-description-2">
               Ensure your account cannot be accessed by anyone but you.{' '}
-              <Button variant="text" size="small" className="learn-more-link">
-                Learn more here.
-              </Button>
-            </Typography>
-          </Box>
+              <span className="learn-more-link">Learn more here.</span>
+            </div>
+          </div>
 
-          <Box className="security-options">
-            <Box className="security-option">
-              <Box className="option-content">
+          <div className="security-options">
+            <div className="security-option">
+              <div className="option-content">
                 <Switch
                   checked={securitySettings.emailVerification}
                   onChange={(e) => handleSecurityChange('emailVerification', e.target.checked)}
                   className="security-switch"
                 />
-                <Typography variant="body1" className="option-title">
-                  Email Verification
-                </Typography>
-                <Typography variant="body2" className="option-description">
-                  Receive verification codes via email
-                </Typography>
-              </Box>
-            </Box>
+                <div className="option-title">Email Verification</div>
+                <div className="option-description">Receive verification codes via email</div>
+              </div>
+            </div>
 
-            <Box className="security-option">
-              <Box className="option-content">
+            <div className="security-option">
+              <div className="option-content">
                 <Switch
                   checked={securitySettings.authenticationApp}
                   onChange={(e) => handleSecurityChange('authenticationApp', e.target.checked)}
                   className="security-switch"
                 />
-                <Typography variant="body1" className="option-title">
-                  Authentication App
-                </Typography>
-                <Typography variant="body2" className="option-description">
-                  Receive verification codes via a 3rd-party authentication app
-                </Typography>
-              </Box>
-            </Box>
+                <div className="option-title">Authentication App</div>
+                <div className="option-description">Receive verification codes via a 3rd-party authentication app</div>
+              </div>
+            </div>
 
-            <Box className="security-option">
-              <Box className="option-content">
+            <div className="security-option">
+              <div className="option-content">
                 <Switch
                   checked={securitySettings.newLoginVerification}
                   onChange={(e) => handleSecurityChange('newLoginVerification', e.target.checked)}
                   className="security-switch"
                 />
-                <Typography variant="body1" className="option-title">
-                  New Login Verification
-                </Typography>
-                <Typography variant="body2" className="option-description">
+                <div className="option-title">New Login Verification</div>
+                <div className="option-description">
                   Receive verification codes via email when your account is accessed by a new device
-                </Typography>
-                <Box className="option-right">
+                </div>
+                <div className="option-right">
                   <img src={ImportantIcon} alt="" />
-                </Box>
-              </Box>
-            </Box>
-          </Box>
-        </Paper>
-      </Box>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
       {/* Change Password Modal */}
-      <ChangePasswordModal
+      <CheckPasswordModal
         open={showPasswordModal}
-        onClose={handlePasswordModalClose}
+        onClose={() => setShowPasswordModal(false)}
         onSubmit={handlePasswordSubmit}
+        error={resError}
+        loading={isLoading}
       />
-    </Box>
+    </div>
   );
 };
 

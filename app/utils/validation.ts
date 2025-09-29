@@ -70,9 +70,17 @@ export const resetPasswordSchema = z
     path: ['confirmPassword'], // This will show the error on the confirmPassword field
   });
 
+export const updatePersonalInfoSchema = z.object({
+  firstName: nameSchema,
+  lastName: nameSchema,
+  email: emailSchema,
+  timezone: z.string().min(1, 'Timezone is required'),
+});
+
 // Type exports
 export type LoginFormData = z.infer<typeof loginSchema>;
 export type SignupFormData = z.infer<typeof signupSchema>;
 export type SignupDetailFormData = z.infer<typeof signupDetailSchema>;
 export type ForgotPasswordFormData = z.infer<typeof forgotPasswordSchema>;
 export type ResetPasswordFormData = z.infer<typeof resetPasswordSchema>;
+export type UpdatePersonalInfoFormData = z.infer<typeof updatePersonalInfoSchema>;

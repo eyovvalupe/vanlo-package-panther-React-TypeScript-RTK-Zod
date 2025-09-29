@@ -134,20 +134,13 @@ export interface ChangeUserInfoRequest {
   email: string;
   firstName: string;
   lastName: string;
+  password: string;
 }
 
 export interface ChangeUserInfoResponse {
   success: boolean;
   message: string;
   user: object;
-}
-
-export interface CheckPasswordRequest {
-  password: string;
-}
-
-export interface CheckPasswordResponse {
-  success: boolean;
 }
 
 export interface UpdateShopListRequest {
@@ -282,18 +275,8 @@ export const authApi = createApi({
           user: {
             name: data.firstName + ' ' + data.lastName,
             email: data.email,
+            password: data.password,
           },
-        },
-      }),
-      invalidatesTags: ['User'],
-    }),
-
-    checkPassword: builder.mutation<CheckPasswordResponse, CheckPasswordRequest>({
-      query: (data) => ({
-        url: '/dashboard/user/check_password',
-        method: 'POST',
-        body: {
-          password: data.password,
         },
       }),
       invalidatesTags: ['User'],
@@ -339,6 +322,5 @@ export const {
   useGetCurrentUserQuery,
   useUpdateSettingsMutation,
   useChangeUserInfoMutation,
-  useCheckPasswordMutation,
   useUpdateShopListMutation,
 } = authApi;

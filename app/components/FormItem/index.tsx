@@ -33,8 +33,9 @@ const FormItem = <T extends FieldValues = FieldValues>({
     formMethods = context.formMethods;
 
     // Get error from form state if name is provided
-    if (name && formMethods.formState.errors[name]) {
-      contextError = formMethods.formState.errors[name]?.message as string;
+    if (name) {
+      const fieldError = formMethods.formState.errors[name];
+      contextError = fieldError?.message as string | undefined;
     }
   } catch {
     // No form context available, use manual props
@@ -42,7 +43,7 @@ const FormItem = <T extends FieldValues = FieldValues>({
   }
 
   // Use context error if available, otherwise use manual error
-  const error = contextError || manualError;
+  const error = manualError || contextError;
 
   // Clone children and inject form registration if form context is available
   const enhancedChildren = React.Children.map(children, (child) => {
