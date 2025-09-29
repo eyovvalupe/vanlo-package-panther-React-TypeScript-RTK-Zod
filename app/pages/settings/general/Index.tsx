@@ -72,9 +72,7 @@ const GeneralSettings = () => {
         <div className="settings-section">
           {/* Label Size */}
           <div className="setting-group">
-            <div className="setting-title">
-              Label Size
-            </div>
+            <div className="setting-title">Label Size</div>
             <div className="setting-description">
               Choose standard 4×6" labels or 2×7" labels for small label printers.{' '}
               <span className="warning">Warning:</span> The 2×7" label size is only available for USPS shipments and it
@@ -103,9 +101,7 @@ const GeneralSettings = () => {
 
           {/* Label Filetype */}
           <div className="setting-group">
-            <div className="setting-title">
-              Label Filetype
-            </div>
+            <div className="setting-title">Label Filetype</div>
             <div className="setting-description">
               This is the file format your labels will be generated in. Don't choose ZPL unless you know how to open
               those files!
@@ -124,9 +120,7 @@ const GeneralSettings = () => {
 
           {/* Packing Lists and Gift Messages */}
           <div className="setting-group">
-            <div className="setting-title">
-              Packing Lists and Gift Messages
-            </div>
+            <div className="setting-title">Packing Lists and Gift Messages</div>
             <div className="setting-description">
               Print packing lists and/or gift messages for every label created from an integration. Not available when
               creating single labels from the form or uploading spreadsheets. Packing lists will be generated when
@@ -152,9 +146,7 @@ const GeneralSettings = () => {
 
           {/* Spreadsheet Export Filetype */}
           <div className="setting-group">
-            <div className="setting-title">
-              Spreadsheet Export Filetype
-            </div>
+            <div className="setting-title">Spreadsheet Export Filetype</div>
             <div className="setting-description">
               This is the format any reports or exports that you download will be in. XLSX allows for richer formatting,
               and prevents applications like Excel from automatically turning tracking numbers into scientific notation.
@@ -173,9 +165,7 @@ const GeneralSettings = () => {
 
           {/* Enable Automatic Address Correction */}
           <div className="setting-group">
-            <div className="setting-title">
-              Enable Automatic Address Correction
-            </div>
+            <div className="setting-title">Enable Automatic Address Correction</div>
             <div className="setting-description">
               This feature automatically sends every address to USPS and corrects it if USPS offers any suggestions. In
               rare occasions, USPS may have faulty data which results in an undeliverable package. This is particularly

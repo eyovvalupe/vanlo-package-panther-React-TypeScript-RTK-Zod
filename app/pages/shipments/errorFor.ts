@@ -1,7 +1,5 @@
 import { camelCase } from 'change-case';
 
-
-
 const errorFor = (errors, nameRoot, name) => {
   if (name === undefined) {
     /* carry for nameRoot */
@@ -13,13 +11,19 @@ const errorFor = (errors, nameRoot, name) => {
   }
 
   // individual error: {path: ["to_address", "zip"], text: "not a valid ZIP format"}
-  let error = errors.find((error) => error.path?.map((v) => camelCase(String(v))).join('/') === [ nameRoot, name ].map((v) => camelCase(String(v))).join('/'))?.text;
+  let error = errors.find(
+    (error) =>
+      error.path?.map((v) => camelCase(String(v))).join('/') ===
+      [nameRoot, name].map((v) => camelCase(String(v))).join('/')
+  )?.text;
   if (error !== undefined) {
     return error;
   }
 
   /* group error: { path: "parcel", text: "either id or weight must be given" } */
-  const groupError = errors.find((error) => error.path?.map((path) => camelCase(String(path))).join('/') === nameRoot)?.text;
+  const groupError = errors.find(
+    (error) => error.path?.map((path) => camelCase(String(path))).join('/') === nameRoot
+  )?.text;
   if (groupError && groupError.includes(name) && groupError.includes('must be given')) {
     return "can't be blank";
   }
@@ -34,7 +38,7 @@ const errorFor = (errors, nameRoot, name) => {
       return;
     }
 
-    const err = eachErr.Shipment.find((error) => camelCase(error).startsWith(nameRoot))
+    const err = eachErr.Shipment.find((error) => camelCase(error).startsWith(nameRoot));
     if (!err) {
       return;
     }
@@ -44,13 +48,12 @@ const errorFor = (errors, nameRoot, name) => {
       return;
     }
 
-    if (err && err.includes("parcels[0]") && nameRoot === "parcel" && err.split(' ')[ 1 ] === name) {
+    if (err && err.includes('parcels[0]') && nameRoot === 'parcel' && err.split(' ')[1] === name) {
       error = err.split(' ').splice(2).join(' ');
     }
   });
 
   return error;
-}
+};
 
 export default errorFor;
-

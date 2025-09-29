@@ -20,7 +20,9 @@
     line-height: 24px;
     min-height: 37px;
     box-shadow: none;
-    transition: border-color 0.2s, background 0.2s;
+    transition:
+      border-color 0.2s,
+      background 0.2s;
   }
   .custom-select__control--is-focused {
     border-color: #007dfe;
@@ -86,4 +88,3 @@
     color: #131927;
   }
 }
-

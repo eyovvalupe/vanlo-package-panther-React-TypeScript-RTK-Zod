@@ -37,7 +37,7 @@ const Select = <T extends Option = Option>(props: Props<T>) => {
       isClearable={props.isClearable}
       components={{
         IndicatorSeparator: () => null,
-          ...(props.components || {})
+        ...(props.components || {}),
       }}
       className={clsx('custom-select')}
       classNames={{
