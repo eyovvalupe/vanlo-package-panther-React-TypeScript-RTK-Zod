@@ -13,6 +13,10 @@
       align-items: center;
       gap: 12px;
 
+      img {
+        cursor: pointer;
+      }
+
       .back-button {
         width: 12.5px;
         height: 12px;
@@ -133,9 +137,9 @@
       .save-button-container {
         display: flex;
         justify-content: flex-end;
-        padding-top: 16px;
 
         .save-button {
+          width: max-content;
           background-color: #007dfe;
           color: white;
           padding: 12px 24px;

@@ -1,12 +1,13 @@
 import { useState } from 'react';
-import { Box, Paper, Typography, Select, MenuItem, FormControl, Button, IconButton } from '@mui/material';
-import { ArrowBack } from '@mui/icons-material';
+import { Select, MenuItem, FormControl } from '@mui/material';
 import { useNavigate } from 'react-router';
 import Avatar from 'components/Avatar';
 import { useUpdateSettingsMutation } from 'api/authApi';
 import { useSelector } from 'react-redux';
 import type { RootState } from 'store';
 import toast from 'react-hot-toast';
+import ArrowBack from 'assets/icons/ArrowBack.svg';
+import { Button } from 'components';
 import './General.scss';
 
 const GeneralSettings = () => {
@@ -57,28 +58,24 @@ const GeneralSettings = () => {
   };
 
   return (
-    <Box className="general-settings-page">
+    <div className="general-settings-page">
       {/* Header */}
-      <Box className="general-header">
-        <Box className="header-left">
-          <IconButton onClick={() => navigate('/settings')} className="back-button">
-            <ArrowBack />
-          </IconButton>
-          <Typography variant="h4" className="page-title">
-            General Settings
-          </Typography>
-        </Box>
+      <div className="general-header">
+        <div className="header-left" onClick={() => navigate(-1)}>
+          <img src={ArrowBack} alt="" />
+          <div className="page-title">General Settings</div>
+        </div>
         <Avatar isOnline={false} username={'A'} />
-      </Box>
+      </div>
 
-      <Box className="settings-content">
-        <Paper className="settings-section">
+      <div className="settings-content">
+        <div className="settings-section">
           {/* Label Size */}
-          <Box className="setting-group">
-            <Typography variant="h6" className="setting-title">
+          <div className="setting-group">
+            <div className="setting-title">
               Label Size
-            </Typography>
-            <Typography variant="body2" className="setting-description">
+            </div>
+            <div className="setting-description">
               Choose standard 4×6" labels or 2×7" labels for small label printers.{' '}
               <span className="warning">Warning:</span> The 2×7" label size is only available for USPS shipments and it
               does not support rubber stamps, customs forms for international or military shipments, packing lists or
@@ -86,7 +83,7 @@ const GeneralSettings = () => {
               <a href="#" className="learn-more">
                 Learn more about 2×7" labels!
               </a>
-            </Typography>
+            </div>
             <FormControl fullWidth className="setting-select">
               <Select
                 value={formData.labelSize}
@@ -97,22 +94,22 @@ const GeneralSettings = () => {
                 <MenuItem value="4X6">4×6" labels</MenuItem>
                 <MenuItem value="8.5X11">8.5×11" labels</MenuItem>
               </Select>
-              <Typography variant="caption" className="select-description">
+              <div className="select-description">
                 For regular desktop printers and label printers like the Brother QL-1000 models, Dymo 4XL, or Zebra that
                 print 4×6" labels
-              </Typography>
+              </div>
             </FormControl>
-          </Box>
+          </div>
 
           {/* Label Filetype */}
-          <Box className="setting-group">
-            <Typography variant="h6" className="setting-title">
+          <div className="setting-group">
+            <div className="setting-title">
               Label Filetype
-            </Typography>
-            <Typography variant="body2" className="setting-description">
+            </div>
+            <div className="setting-description">
               This is the file format your labels will be generated in. Don't choose ZPL unless you know how to open
               those files!
-            </Typography>
+            </div>
             <FormControl fullWidth className="setting-select">
               <Select
                 value={formData.labelFiletype}
@@ -123,14 +120,14 @@ const GeneralSettings = () => {
                 <MenuItem value="zpl">ZPL</MenuItem>
               </Select>
             </FormControl>
-          </Box>
+          </div>
 
           {/* Packing Lists and Gift Messages */}
-          <Box className="setting-group">
-            <Typography variant="h6" className="setting-title">
+          <div className="setting-group">
+            <div className="setting-title">
               Packing Lists and Gift Messages
-            </Typography>
-            <Typography variant="body2" className="setting-description">
+            </div>
+            <div className="setting-description">
               Print packing lists and/or gift messages for every label created from an integration. Not available when
               creating single labels from the form or uploading spreadsheets. Packing lists will be generated when
               buying labels or when you reload any previously purchased labels. Gift Messages will only be created if
@@ -138,7 +135,7 @@ const GeneralSettings = () => {
               <a href="#" className="learn-more">
                 Learn more!
               </a>
-            </Typography>
+            </div>
             <FormControl fullWidth className="setting-select">
               <Select
                 value={formData.packingLists}
@@ -151,17 +148,17 @@ const GeneralSettings = () => {
                 <MenuItem value="both">Both</MenuItem>
               </Select>
             </FormControl>
-          </Box>
+          </div>
 
           {/* Spreadsheet Export Filetype */}
-          <Box className="setting-group">
-            <Typography variant="h6" className="setting-title">
+          <div className="setting-group">
+            <div className="setting-title">
               Spreadsheet Export Filetype
-            </Typography>
-            <Typography variant="body2" className="setting-description">
+            </div>
+            <div className="setting-description">
               This is the format any reports or exports that you download will be in. XLSX allows for richer formatting,
               and prevents applications like Excel from automatically turning tracking numbers into scientific notation.
-            </Typography>
+            </div>
             <FormControl fullWidth className="setting-select">
               <Select
                 value={formData.spreadsheetExport}
@@ -172,21 +169,21 @@ const GeneralSettings = () => {
                 <MenuItem value="csv">CSV</MenuItem>
               </Select>
             </FormControl>
-          </Box>
+          </div>
 
           {/* Enable Automatic Address Correction */}
-          <Box className="setting-group">
-            <Typography variant="h6" className="setting-title">
+          <div className="setting-group">
+            <div className="setting-title">
               Enable Automatic Address Correction
-            </Typography>
-            <Typography variant="body2" className="setting-description">
+            </div>
+            <div className="setting-description">
               This feature automatically sends every address to USPS and corrects it if USPS offers any suggestions. In
               rare occasions, USPS may have faulty data which results in an undeliverable package. This is particularly
               the case for Puerto Rico. Otherwise, 99% of the time this feature will help you lessen invalid addresses!{' '}
               <a href="#" className="learn-more">
                 Learn more here.
               </a>
-            </Typography>
+            </div>
             <FormControl fullWidth className="setting-select">
               <Select
                 value={formData.addressCorrection}
@@ -197,17 +194,16 @@ const GeneralSettings = () => {
                 <MenuItem value="disable">Disabled</MenuItem>
               </Select>
             </FormControl>
-          </Box>
+          </div>
 
-          {/* Save Button */}
-          <Box className="save-button-container">
-            <Button variant="contained" onClick={handleSaveChanges} className="save-button">
+          <div className="save-button-container">
+            <Button onClick={handleSaveChanges} className="save-button">
               Save Changes
             </Button>
-          </Box>
-        </Paper>
-      </Box>
-    </Box>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 };
 
