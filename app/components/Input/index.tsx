@@ -14,13 +14,12 @@ const Input = forwardRef<HTMLInputElement, Props>((props, ref) => {
 
   const sizeClass = size !== 'medium' ? size : '';
   const errorClass = error ? 'error' : '';
-  const inputClassName = [className, sizeClass, errorClass].filter(Boolean).join(' ');
 
   return (
     <input
       {...inputProps}
       ref={ref}
-      className={inputClassName}
+      className={`${className} ${sizeClass} ${errorClass}`}
       aria-invalid={error ? 'true' : 'false'}
       aria-describedby={error ? `${inputProps.id || inputProps.name}-error` : undefined}
       value={inputValue ? inputValue : value}

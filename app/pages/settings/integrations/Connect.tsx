@@ -1,21 +1,14 @@
-import { useState } from 'react';
-import {
-  Box,
-  Typography,
-  TextField,
-  Button,
-  Checkbox,
-  FormControlLabel,
-  Link,
-  FormControl,
-  Select,
-  MenuItem,
-} from '@mui/material';
+import { useState, useRef } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { useCreateConnectionMutation } from 'api/connectionApi';
+import { useGetConnectionListMutation } from 'api/connectionApi';
 import toast from 'react-hot-toast';
 import { useSelector } from 'react-redux';
 import type { RootState } from 'store';
+import Button from 'components/Button';
+import { Form, FormItem, Input, Checkbox } from 'components';
+import type { UseFormReturn } from 'react-hook-form';
+import Select from 'components/Selector';
 import './Connect.scss';
 
 const url = import.meta.env.VITE_BACKEND_HOST;
@@ -26,60 +19,62 @@ type UserWithConnections = {
 const Connect = () => {
   const navigate = useNavigate();
   const [createConnection, { isLoading }] = useCreateConnectionMutation();
+  const [getConnectionList] = useGetConnectionListMutation();
   const userInfo = useSelector((state: RootState) => state.auth.user) as UserWithConnections | null;
   const { id } = useParams();
-  const [formData, setFormData] = useState({
+  const formRef = useRef<UseFormReturn | null>(null);
+  const defaultValue = {
     shop: '',
     domain: '',
-    client_id: '',
-    client_secret: '',
-    api_path: '',
-    access_token: '',
+    clientId: '',
+    clientSecret: '',
+    apiPath: '',
+    accessToken: '',
     key: '',
     secret: '',
-    status_to_import: 'pending',
+    statusToImport: 'pending',
     enableTrackingEmails: false,
-    dontImportFutureBatches: true,
-    enableAutoRefresh: true,
-  });
+  };
+
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   const validateForm = () => {
     const newErrors: Record<string, string> = {};
+    const formData = formRef.current?.getValues();
 
     switch (id) {
       case 'shopify':
-        if (!formData.shop.trim()) {
+        if (!formData?.shop.trim()) {
           newErrors.shop = 'Shop is required';
         }
         break;
       case 'woocommerce':
-        if (!formData.domain.trim()) {
+        if (!formData?.domain.trim()) {
           newErrors.domain = 'Domain is required';
         }
         break;
       case 'bigcommerce':
-        if (!formData.api_path.trim()) {
+        if (!formData?.apiPath.trim()) {
           newErrors.api_path = 'API Path is required';
         }
-        if (!formData.access_token.trim()) {
+        if (!formData?.accessToken.trim()) {
           newErrors.access_token = 'Access Token is required';
         }
         break;
       case 'shipstation':
-        if (!formData.key.trim()) {
+        if (!formData?.key.trim()) {
           newErrors.key = 'Key is required';
         }
-        if (!formData.secret.trim()) {
+        if (!formData?.secret.trim()) {
           newErrors.secret = 'Secret is required';
         }
         break;
       case 'walmart':
-        if (!formData.client_id.trim()) {
-          newErrors.client_id = 'Client ID is required';
+        if (!formData?.clientId.trim()) {
+          newErrors.clientId = 'Client ID is required';
         }
-        if (!formData.client_secret.trim()) {
-          newErrors.client_secret = 'Client Secret is required';
+        if (!formData?.clientSecret.trim()) {
+          newErrors.clientSecret = 'Client Secret is required';
         }
         break;
     }
@@ -88,32 +83,29 @@ const Connect = () => {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleInputChange = (field: string, value: string | boolean) => {
-    setFormData((prev) => ({ ...prev, [field]: value }));
-    if (errors[field]) {
-      setErrors((prev) => ({ ...prev, [field]: '' }));
-    }
-  };
-
   const handleCancel = () => {
     navigate('/settings/integrations');
   };
 
   const handleSaveConnection = async () => {
-    if (!validateForm()) {
-      return;
-    }
+    const formRefData = formRef.current?.getValues();
+    if (!validateForm()) return;
+
     if (id === 'shipstation' || id === 'bigcommerce' || id === 'walmart') {
+      if (!formRefData) {
+        toast.error('Form data is missing.');
+        return;
+      }
       const credentials = Object.fromEntries(
         Object.entries({
-          shop: formData.shop,
-          domain: formData.domain,
-          client_id: formData.client_id,
-          client_secret: formData.client_secret,
-          api_path: formData.api_path,
-          access_token: formData.access_token,
-          key: formData.key,
-          secret: formData.secret,
+          shop: formRefData.shop,
+          domain: formRefData.domain,
+          client_id: formRefData.clientId,
+          client_secret: formRefData.clientSecret,
+          api_path: formRefData.apiPath,
+          access_token: formRefData.accessToken,
+          key: formRefData.key,
+          secret: formRefData.secret,
         }).filter(([, value]) => value !== '' && value !== null && value !== undefined)
       );
       const data = {
@@ -128,28 +120,34 @@ const Connect = () => {
         .then((res) => {
           if (res.success) {
             toast.success(res.message);
+            getConnectionList();
             navigate('/settings/integrations');
           }
         });
       return;
     }
+    if (!formRefData) {
+      toast.error('Form data is missing.');
+      return;
+    }
     const credentials = {
-      shop: formData.shop,
-      domain: formData.domain,
-      client_id: formData.client_id,
-      client_secret: formData.client_secret,
-      api_path: formData.api_path,
-      access_token: formData.access_token,
-      key: formData.key,
-      secret: formData.secret,
+      shop: formRefData.shop,
+      domain: formRefData.domain,
+      client_id: formRefData.clientId,
+      client_secret: formRefData.clientSecret,
+      api_path: formRefData.apiPath,
+      access_token: formRefData.accessToken,
+      key: formRefData.key,
+      secret: formRefData.secret,
       user_id: userInfo!.id,
     };
+
     const qParams = Object.entries(credentials)
       .filter(([, value]) => value !== '' && value !== null && value !== undefined) // 🔥 filter empties
       .reduce((prev, [key, value]) => `${prev}${key}=${value}&`, '');
 
     const options = {
-      statu_to_import: formData.status_to_import,
+      statu_to_import: formRefData.statusToImport,
     };
 
     const optionsParams = Object.entries(options)
@@ -231,264 +229,129 @@ const Connect = () => {
   const config = getIntegrationConfig();
 
   return (
-    <Box className="connect-page">
-      <Box className="page-header">
-        <Typography variant="h4" className="page-title">
-          {config.title}
-        </Typography>
-      </Box>
-      <Box className="page-content">
-        <Typography variant="body1" className="page-description">
-          {config.description.includes('Learn more') ? (
-            <>
-              {config.description.split('Learn more')[0]}
-              <Link href="#" className="learn-more-link">
-                Learn more here!
-              </Link>
-            </>
-          ) : (
-            config.description
-          )}
-        </Typography>
-        <Box className="form-content">
-          {id !== undefined && ['shopify'].includes(id) && (
-            <Box className="form-group">
-              <Typography variant="body1" className="field-label required">
-                Shop
-              </Typography>
-              <TextField
-                fullWidth
-                value={formData.shop}
-                onChange={(e) => handleInputChange('shop', e.target.value)}
-                placeholder={'yourshop.myshopify.com'}
-                className="form-input"
-                error={!!errors.shop}
-              />
-            </Box>
-          )}
+    <div className="connect-page">
+      <Form ref={formRef} onSubmit={handleSaveConnection} defaultValues={defaultValue} className="form-container">
+        <div className="page-header">
+          <div className="page-title">{config.title}</div>
+        </div>
+        <div className="page-content">
+          <div className="page-description">
+            {config.description.includes('Learn more') ? (
+              <>
+                {config.description.split('Learn more')[0]}
+                <span className="learn-more-link">Learn more here!</span>
+              </>
+            ) : (
+              config.description
+            )}
+          </div>
+          <div className="form-content">
+            {id !== undefined && ['shopify'].includes(id) && (
+              <div className="form-group">
+                <FormItem name="shop" label="Shop" required className="field-label" error={errors.shop}>
+                  <Input className="form-input" onInput={() => setErrors((prev) => ({ ...prev, shop: '' }))} />
+                </FormItem>
+              </div>
+            )}
 
-          {id !== undefined && ['woocommerce'].includes(id) && (
-            <Box className="form-group">
-              <Typography variant="body1" className="field-label required">
-                Domain
-              </Typography>
-              <TextField
-                fullWidth
-                value={formData.domain}
-                onChange={(e) => handleInputChange('domain', e.target.value)}
-                placeholder="yourdomain.com"
-                className="form-input"
-                error={!!errors.domain}
-              />
-            </Box>
-          )}
+            {id !== undefined && ['woocommerce'].includes(id) && (
+              <div className="form-group">
+                <FormItem name="domain" label="Domain" required className="field-label" error={errors.domain}>
+                  <Input className="form-input" onInput={() => setErrors((prev) => ({ ...prev, domain: '' }))} />
+                </FormItem>
+              </div>
+            )}
 
-          {id !== undefined && ['bigcommerce'].includes(id) && (
-            <Box className="form-group">
-              <Box className="semi-box">
-                <Typography variant="body1" className="field-label required">
-                  API Path
-                </Typography>
-                <TextField
-                  fullWidth
-                  value={formData.api_path}
-                  onChange={(e) => handleInputChange('api_path', e.target.value)}
-                  placeholder="https://api.bigcommerce.com/stores/xxxxxxx/v3"
-                  className="form-input"
-                  error={!!errors.api_path}
-                />
-              </Box>
-              <Typography variant="body1" className="field-label required">
-                Access Token
-              </Typography>
-              <TextField
-                fullWidth
-                value={formData.access_token}
-                onChange={(e) => handleInputChange('access_token', e.target.value)}
-                placeholder="Access Token"
-                className="form-input"
-                error={!!errors.access_token}
-              />
-            </Box>
-          )}
-
-          {id !== undefined && ['shipstation'].includes(id) && (
-            <Box className="form-group">
-              <Box className="semi-box">
-                <Typography variant="body1" className="field-label required">
-                  Key
-                </Typography>
-                <TextField
-                  fullWidth
-                  value={formData.key}
-                  onChange={(e) => handleInputChange('key', e.target.value)}
-                  placeholder="Key"
-                  className="form-input"
-                  error={!!errors.key}
-                />
-              </Box>
-              <Typography variant="body1" className="field-label required">
-                Secret
-              </Typography>
-              <TextField
-                fullWidth
-                value={formData.secret}
-                onChange={(e) => handleInputChange('secret', e.target.value)}
-                placeholder="Secret"
-                className="form-input"
-                error={!!errors.secret}
-              />
-            </Box>
-          )}
-
-          {id !== undefined && ['walmart'].includes(id) && (
-            <Box className="form-row">
-              <Box className="form-group half-width">
-                <Typography variant="body1" className="field-label required">
-                  Client ID
-                </Typography>
-                <TextField
-                  fullWidth
-                  value={formData.client_id}
-                  onChange={(e) => handleInputChange('client_id', e.target.value)}
-                  placeholder="Enter client ID"
-                  className="form-input"
-                  error={!!errors.client_id}
-                />
-              </Box>
-
-              <Box className="form-group half-width">
-                <Typography variant="body1" className="field-label required">
-                  Client Secret
-                </Typography>
-                <TextField
-                  fullWidth
-                  value={formData.client_secret}
-                  onChange={(e) => handleInputChange('client_secret', e.target.value)}
-                  placeholder="Enter client secret"
-                  className="form-input"
-                  error={!!errors.client_secret}
-                />
-              </Box>
-            </Box>
-          )}
-
-          {config.hasStatusSelect && (
-            <Box className="form-group">
-              <Typography variant="body1" className="field-label">
-                Select statuses to import
-              </Typography>
-              <FormControl fullWidth className="form-input">
-                <Select
-                  value={formData.status_to_import}
-                  onChange={(e) => handleInputChange('status_to_import', e.target.value)}
-                  displayEmpty
+            {id !== undefined && ['bigcommerce'].includes(id) && (
+              <div className="form-group">
+                <FormItem name="apiPath" label="API Path" required className="field-label" error={errors.apiPath}>
+                  <Input className="form-input" onInput={() => setErrors((prev) => ({ ...prev, apiPath: '' }))} />
+                </FormItem>
+                <FormItem
+                  name="accessToken"
+                  label="Access Token"
+                  required
+                  className="field-label"
+                  error={errors.accessToken}
                 >
-                  <MenuItem value="receive">Payment Received</MenuItem>
-                  <MenuItem value="pending">Payment Pending</MenuItem>
-                  <MenuItem value="invoice">Invoice Sent</MenuItem>
-                  <MenuItem value="ship">Shipped</MenuItem>
-                  <MenuItem value="process">In Progress</MenuItem>
-                </Select>
-              </FormControl>
-            </Box>
-          )}
+                  <Input className="form-input" onInput={() => setErrors((prev) => ({ ...prev, accessToken: '' }))} />
+                </FormItem>
+              </div>
+            )}
 
-          <Box className="checkbox-group">
-            <FormControlLabel
-              control={
+            {id !== undefined && ['shipstation'].includes(id) && (
+              <div className="form-group">
+                <FormItem name="key" label="Key" required className="field-label" error={errors.key}>
+                  <Input className="form-input" onInput={() => setErrors((prev) => ({ ...prev, key: '' }))} />
+                </FormItem>
+                <FormItem name="secret" label="Secret" required className="field-label" error={errors.secret}>
+                  <Input className="form-input" onInput={() => setErrors((prev) => ({ ...prev, secret: '' }))} />
+                </FormItem>
+              </div>
+            )}
+
+            {id !== undefined && ['walmart'].includes(id) && (
+              <div className="form-row">
+                <div className="form-group half-width">
+                  <FormItem name="clientId" label="Client ID" required className="field-label" error={errors.clientId}>
+                    <Input className="form-input" onInput={() => setErrors((prev) => ({ ...prev, clientId: '' }))} />
+                  </FormItem>
+                </div>
+
+                <div className="form-group half-width">
+                  <FormItem
+                    name="clientSecret"
+                    label="Client Secret"
+                    required
+                    className="field-label"
+                    error={errors.clientSecret}
+                  >
+                    <Input
+                      className="form-input"
+                      onInput={() => setErrors((prev) => ({ ...prev, clientSecret: '' }))}
+                    />
+                  </FormItem>
+                </div>
+              </div>
+            )}
+
+            {config.hasStatusSelect && (
+              <div className="form-group">
+                <FormItem name="statusToImport" label="Select statuses to import" className="field-label">
+                  <Select
+                    options={[
+                      { value: 'receive', label: 'Payment Received' },
+                      { value: 'pending', label: 'Payment Pending' },
+                      { value: 'invoice', label: 'Invoice Sent' },
+                      { value: 'ship', label: 'Shipped' },
+                      { value: 'progress', label: 'In Progress' },
+                    ]}
+                    name="statusToImport"
+                  />
+                </FormItem>
+              </div>
+            )}
+
+            <div className="checkbox-group">
+              <FormItem>
                 <Checkbox
-                  checked={formData.enableTrackingEmails}
-                  onChange={(e) => handleInputChange('enableTrackingEmails', e.target.checked)}
                   className="custom-checkbox"
+                  label={`Enable Package Panther's Tracking Emails for ${(id ?? '').charAt(0).toUpperCase() + (id ?? '').slice(1)} shipments.`}
                 />
-              }
-              label={
-                <Box>
-                  <Typography variant="body2" className="checkbox-label">
-                    Enable Package Panther's Tracking Emails for{' '}
-                    {id === 'cratejoy'
-                      ? "Cratejoy's"
-                      : id === 'discogs'
-                        ? 'Discogs'
-                        : id
-                          ? id.charAt(0).toUpperCase() + id.slice(1)
-                          : 'Integration'}{' '}
-                    shipments.&nbsp;
-                    <Typography variant="caption" className="checkbox-note">
-                      {id === 'cratejoy'
-                        ? "Note: Cratejoy will automatically send its own tracking emails unless you turn them off in Cratejoy's Settings > Notifications > Shipment Notice"
-                        : id === 'subtly'
-                          ? 'Recommended. If disabled, Subtly will send a message including tracking information.'
-                          : 'Recommended. If disabled, Discogs will send a message including tracking information.'}
-                    </Typography>
-                  </Typography>
-                </Box>
-              }
-            />
-
-            {(id === 'cratejoy' || id === 'subtly' || id === 'squarespace' || id === 'discogs') && (
-              <FormControlLabel
-                control={
-                  <Checkbox
-                    checked={id === 'cratejoy' ? formData.dontImportFutureBatches : formData.enableAutoRefresh}
-                    onChange={(e) =>
-                      handleInputChange(
-                        id === 'cratejoy' ? 'dontImportFutureBatches' : 'enableAutoRefresh',
-                        e.target.checked
-                      )
-                    }
-                    className="custom-checkbox"
-                  />
-                }
-                label={
-                  <Box>
-                    <Typography variant="body2" className="checkbox-label">
-                      {id === 'cratejoy' ? "Don't Import Future Batches." : 'Enable Automatic Refresh'}
-                    </Typography>
-                    <Typography variant="caption" className="checkbox-note">
-                      {id === 'cratejoy'
-                        ? "Note: Cratejoy will automatically send its own tracking emails unless you turn them off in Cratejoy's Settings > Notifications > Shipment Notice"
-                        : 'If disabled, you will always need to manually click Refresh Data to display new orders'}
-                    </Typography>
-                  </Box>
-                }
-              />
-            )}
-
-            {id === 'cratejoy' && (
-              <FormControlLabel
-                control={
-                  <Checkbox
-                    checked={formData.enableAutoRefresh}
-                    onChange={(e) => handleInputChange('enableAutoRefresh', e.target.checked)}
-                    className="custom-checkbox"
-                  />
-                }
-                label={
-                  <Box>
-                    <Typography variant="body2" className="checkbox-label">
-                      Enable Automatic Refresh
-                    </Typography>
-                    <Typography variant="caption" className="checkbox-note">
-                      If disabled, you will always need to manually click Refresh Data to display new orders
-                    </Typography>
-                  </Box>
-                }
-              />
-            )}
-          </Box>
-        </Box>
-      </Box>
-      <Box className="page-footer">
-        <Button variant="text" onClick={handleCancel} className="cancel-button">
-          Cancel
-        </Button>
-        <Button variant="contained" onClick={handleSaveConnection} className="save-button" loading={isLoading}>
-          Save Connection
-        </Button>
-      </Box>
-    </Box>
+              </FormItem>
+            </div>
+          </div>
+        </div>
+        <div className="page-footer">
+          <div onClick={handleCancel} className="cancel-button">
+            Cancel
+          </div>
+          <Button type="submit" className="save-button" loading={isLoading}>
+            Save Connection
+          </Button>
+        </div>
+      </Form>
+    </div>
   );
 };
 

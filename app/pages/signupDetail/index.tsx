@@ -6,12 +6,13 @@ import Form from 'components/Form';
 import FormItem from 'components/FormItem';
 import { useOnboardingMutation } from 'api/authApi';
 import { signupDetailSchema } from 'utils/validation';
-import type { SignupDetailFormData } from 'utils/validation';
-import type { SubmitHandler, FieldValues } from 'react-hook-form';
 import services from 'data/services';
 import type { AppDispatch } from 'store';
 import { useDispatch } from 'react-redux';
 import { reset } from 'features/auth/authSlice';
+import type { UseFormReturn } from 'react-hook-form';
+import { useRef } from 'react';
+import { useGetCurrentUserMutation } from 'api/authApi';
 import './SignupDetail.scss';
 
 // Extended schema for signup detail form with return address option
@@ -20,6 +21,8 @@ const signupDetailFormSchema = signupDetailSchema.extend({
 });
 
 const SignupDetailPage = () => {
+  const formRef = useRef<UseFormReturn | null>(null);
+  const [getCurrentUser] = useGetCurrentUserMutation();
   const dispatch = useDispatch<AppDispatch>();
   const [onboarding, { isLoading }] = useOnboardingMutation();
   const defaultValues = {
@@ -32,23 +35,27 @@ const SignupDetailPage = () => {
     phoneNumber: '', // default empty string for PhoneNumberInput
   };
 
-  const onSubmit = async (data: SignupDetailFormData) => {
+  const onSubmit = async () => {
+    const data = formRef.current?.getValues();
+
     try {
       const formData = {
-        phone_number: data.phoneNumber,
-        address: data.address,
-        address_2: data.apartment,
-        city: data.city,
-        state: data.state,
-        zipcode: data.zipcode,
-        use_as_return_address: data.useReturnAddress,
+        phone_number: data?.phoneNumber,
+        address: data?.address,
+        address_2: data?.apartment,
+        city: data?.city,
+        state: data?.state,
+        zipcode: data?.zipcode,
+        use_as_return_address: data?.useReturnAddress,
       };
 
-      console.log(formData);
-      await onboarding(formData).unwrap();
+      await onboarding(formData)
+        .unwrap()
+        .then((res) => {
+          if (res.success) getCurrentUser();
+        });
     } catch (error) {
       console.error('Profile completion failed:', error);
-      // Errors are automatically handled by baseQuery
     }
   };
 
@@ -61,11 +68,7 @@ const SignupDetailPage = () => {
       <div className="signup-side-wrapper">
         <h2 className="signup-detail-title">Let's Get Started</h2>
 
-        <Form
-          onSubmit={onSubmit as SubmitHandler<FieldValues>}
-          schema={signupDetailFormSchema}
-          defaultValues={defaultValues}
-        >
+        <Form ref={formRef} onSubmit={onSubmit} schema={signupDetailFormSchema} defaultValues={defaultValues}>
           <FormItem name="address" label="Address" required>
             <Input size="large" type="text" placeholder="Address" />
           </FormItem>
@@ -93,7 +96,12 @@ const SignupDetailPage = () => {
           </FormItem>
 
           <FormItem name="phoneNumber" label="Phone Number" required>
-            <PhoneNumberInput size="large" placeholder="Enter phone number" defaultCountry="us" />
+            <PhoneNumberInput
+              size="large"
+              placeholder="Enter phone number"
+              defaultCountry="us"
+              onChange={(value: string) => formRef.current?.setValue('phoneNumber', value)}
+            />
           </FormItem>
 
           <Flex style={{ width: '100%' }}>

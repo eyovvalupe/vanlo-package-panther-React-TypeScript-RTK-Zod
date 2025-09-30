@@ -4,7 +4,7 @@ import { authApi } from './api/authApi';
 import { connectionApi } from './api/connectionApi';
 import { paymentMethodsApi } from 'api/paymentMethodApi';
 import authReducer from './features/auth/authSlice';
-import connectionReducer from './features/shopConnection/connectionSlice';
+import shopConnectionReducer from './features/shopConnection/shopConnectionSlice';
 import { useDispatch } from 'react-redux';
 import { shipmentApi } from './api/shipmentApi';
 
@@ -15,7 +15,7 @@ export const store = configureStore({
     [authApi.reducerPath]: authApi.reducer,
     [connectionApi.reducerPath]: connectionApi.reducer,
     [paymentMethodsApi.reducerPath]: paymentMethodsApi.reducer,
-    connection: connectionReducer,
+    connection: shopConnectionReducer,
     auth: authReducer,
   },
   middleware: (getDefaultMiddleware) => {

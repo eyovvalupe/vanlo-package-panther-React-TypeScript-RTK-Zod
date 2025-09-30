@@ -62,18 +62,21 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, Props>(
         <PhoneInput
           defaultCountry={defaultCountry}
           value={value}
-          onChange={onChange}
+          onChange={(phone) => {
+            // normalize to string only
+            onChange?.(phone);
+          }}
           onBlur={onBlur}
           placeholder={placeholder}
           disabled={disabled}
-          name={name}
           inputProps={{
             ref,
+            name, // attach name here
           }}
           inputStyle={{
             width: '100%',
-            height: height,
-            fontSize: fontSize,
+            height,
+            fontSize,
             border: '1px solid #e5e7ea',
             borderRadius: '8px',
             paddingLeft: '60px',
@@ -83,7 +86,7 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, Props>(
             buttonStyle: {
               border: '1px solid #e5e7ea',
               borderRadius: '8px 0 0 8px',
-              height: height,
+              height,
               backgroundColor: '#f9fafb',
               borderRight: 'none',
             },
@@ -97,7 +100,6 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, Props>(
             },
           }}
         />
-        {error && <div className="error-message">{error}</div>}
       </div>
     );
   }

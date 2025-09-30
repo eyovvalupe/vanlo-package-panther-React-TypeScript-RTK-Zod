@@ -1,5 +1,4 @@
 import { Outlet, Links, Meta, NavLink } from 'react-router';
-
 import support from './support.svg';
 import shipments from './shipments.svg';
 import settings from './settings.svg';
@@ -34,7 +33,7 @@ const MainLayout = () => {
       </head>
       <body>
         <div className="layout">
-          <div className={['m-nav-sidebar', hide && 'hide-sidebar'].filter(Boolean).join(' ')}>
+          <div className={`m-nav-sidebar ${hide && 'hide-sidebar'}`}>
             <div className="container">
               <div className="a-logo">
                 <img className="subtract-icon" alt="" src={logo} />

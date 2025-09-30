@@ -1,0 +1,58 @@
+.custom-menu {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border: 1px solid #e5e7ea;
+  min-width: 120px;
+  padding: 4px 0;
+  animation: menuFadeIn 0.15s ease-out;
+
+  .menu-item {
+    padding: 8px 16px;
+    cursor: pointer;
+    font-family: Inter;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+    color: #131927;
+    transition: background-color 0.15s ease;
+
+    &:hover:not(.menu-item--disabled) {
+      background-color: #f3f4f6;
+    }
+
+    &--disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      color: #9ca3af;
+    }
+
+    // Style variants for different menu items
+    &.edit {
+      color: #007dfe;
+    }
+
+    &.disable {
+      color: #007dfe;
+    }
+
+    &.view-orders {
+      color: #10b981;
+    }
+
+    &.delete {
+      color: #ef4444;
+    }
+  }
+}
+
+@keyframes menuFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

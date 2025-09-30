@@ -30,14 +30,14 @@ const AccountSettings = () => {
   const [forgotPassword, { isLoading: forgotPasswordLoading }] = useForgotPasswordMutation();
   const [showPasswordModal, setShowPasswordModal] = useState(false);
   const [isEditingEmail, setIsEditingEmail] = useState(false);
-  const [emailLabel, setEmailLabel] = useState(userInfo.email);
-  const [prevEmail, setPrevEmail] = useState(userInfo.email);
+  const [emailLabel, setEmailLabel] = useState(userInfo?.email);
+  const [prevEmail, setPrevEmail] = useState(userInfo?.email);
   const formRef = useRef<UseFormReturn | null>(null);
   const [resError, setResError] = useState('');
   const initialData = {
-    email: userInfo.email,
-    firstName: userInfo.name.split(' ')[0],
-    lastName: userInfo.name.split(' ')[1],
+    email: userInfo?.email,
+    firstName: userInfo?.name.split(' ')[0],
+    lastName: userInfo?.name.split(' ')[1],
     timezone: 'est',
   };
 
@@ -84,7 +84,9 @@ const AccountSettings = () => {
     setResError('');
 
     await changeUserInfo({
-      ...formData,
+      email: formData.email,
+      first_name: formData.firstName,
+      last_name: formData.lastName,
       password: currentPassword,
     })
       .unwrap()
@@ -124,7 +126,7 @@ const AccountSettings = () => {
     <div className="account-settings-page">
       {/* Header */}
       <div className="account-header">
-        <div className="header-left" onClick={() => navigate(-1)}>
+        <div className="header-left" onClick={() => navigate('/settings')}>
           <img src={ArrowBack} alt="" />
           <div className="page-title">Account Settings</div>
         </div>

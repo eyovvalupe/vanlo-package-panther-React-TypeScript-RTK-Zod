@@ -126,31 +126,58 @@ export interface UpdateSettingsRequest {
 export interface UpdateSettingsResponse {
   success: boolean;
   message: string;
-  settings: object;
-  user: object;
+  settings: GetSettingsResponse;
 }
 
 export interface ChangeUserInfoRequest {
   email: string;
-  firstName: string;
-  lastName: string;
+  first_name: string;
+  last_name: string;
   password: string;
 }
 
 export interface ChangeUserInfoResponse {
   success: boolean;
   message: string;
-  user: object;
+  user: GetCurrentUserResponse;
 }
 
-export interface UpdateShopListRequest {
-  shop_list: Array<string>;
+export interface GetCurrentUserResponse {
+  id: number;
+  public_id: string;
+  is_primary: boolean;
+  name: string;
+  email: string;
+  phone: string;
+  billing_eq_contact: string;
+  settings: object;
+  keys: {
+    stripe: {
+      pk: string;
+    };
+    plaid: {
+      pk: string;
+      env: string;
+    };
+  };
+  externally_billed: boolean | null;
+  sales_channel: string | null;
+  billing_type: string | null;
+  person: object | null;
+  tos_to_accept: boolean;
+  is_onboard: boolean;
 }
 
-export interface UpdateShopListResponse {
-  success: boolean;
-  message: string;
-  user: object;
+export type SettingType = 'boolean' | 'string' | 'integer';
+
+export interface SettingOption {
+  type: SettingType;
+  value: string | number | boolean | null;
+  options?: Array<string | number | [string, number]>;
+}
+
+export interface GetSettingsResponse {
+  [key: string]: SettingOption;
 }
 
 export const authApi = createApi({
@@ -273,21 +300,10 @@ export const authApi = createApi({
         method: 'PATCH',
         body: {
           user: {
-            name: data.firstName + ' ' + data.lastName,
+            name: data.first_name + ' ' + data.last_name,
             email: data.email,
             password: data.password,
           },
-        },
-      }),
-      invalidatesTags: ['User'],
-    }),
-
-    updateShopList: builder.mutation<UpdateShopListResponse, UpdateShopListRequest>({
-      query: (data) => ({
-        url: '/dashboard/shop_connections/shop_list',
-        method: 'POST',
-        body: {
-          shop_list: data.shop_list,
         },
       }),
       invalidatesTags: ['User'],
@@ -303,9 +319,15 @@ export const authApi = createApi({
     }),
 
     // Get current user (if needed)
-    getCurrentUser: builder.query<{ user: LoginResponse['data']['user'] }, void>({
-      query: () => '/users/me',
-      providesTags: ['User'],
+    getCurrentUser: builder.mutation<GetCurrentUserResponse, void>({
+      query: () => '/dashboard/user',
+      invalidatesTags: ['User'],
+    }),
+
+    //Get user settings
+    getSettings: builder.mutation<GetSettingsResponse, void>({
+      query: () => '/dashboard/user/settings',
+      invalidatesTags: ['User'],
     }),
   }),
 });
@@ -319,8 +341,8 @@ export const {
   useGoogleLoginMutation,
   useVerifyEmailMutation,
   useLogoutMutation,
-  useGetCurrentUserQuery,
   useUpdateSettingsMutation,
   useChangeUserInfoMutation,
-  useUpdateShopListMutation,
+  useGetCurrentUserMutation,
+  useGetSettingsMutation,
 } = authApi;

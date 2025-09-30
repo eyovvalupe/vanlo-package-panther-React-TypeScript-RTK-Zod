@@ -42,11 +42,18 @@ const New = () => {
   const [fromAddress, setFromAddress] = useState<Address>(EMPTY_ADDRESS);
   const [toAddress, setToAddress] = useState<Address>(EMPTY_ADDRESS);
   const [returnAddress] = useState<Address | undefined>(undefined);
-  const [parcel, setParcel] = useState<Parcel>({ id: undefined, predefinedPackage: '', weight: undefined, width: undefined, length: undefined, height: undefined });
+  const [parcel, setParcel] = useState<Parcel>({
+    id: undefined,
+    predefinedPackage: '',
+    weight: undefined,
+    width: undefined,
+    length: undefined,
+    height: undefined,
+  });
   const [customsInfo, setCustomsInfo] = useState<CustomsInfo>(DEFAULT_CUSTOMS_INFO);
   const [options, setOptions] = useState<ShipmentOptions>({});
 
-  const [ errors, setErrors ] = useState<Error[]>([]);
+  const [errors, setErrors] = useState<Error[]>([]);
 
   const [extraServicesActive, setExtraServicesActive] = useState(false);
 
@@ -54,25 +61,28 @@ const New = () => {
 
   const errorFor = (nameRoot: string, name: string) => {
     return genericErrorFor(errors, nameRoot, name);
-  }
+  };
 
   const onWarehouseChange = (warehouseAddress: WarehouseAddress | null) => {
     if (!warehouseAddress) {
       setFromAddress(EMPTY_ADDRESS);
       return;
     }
-    setFromAddress({ ...fromAddress, ...{
-      name:    warehouseAddress.name,
-      street1: warehouseAddress.street1,
-      street2: warehouseAddress.street2,
-      city:    warehouseAddress.city,
-      phone:   warehouseAddress.phone,
-      zip:     warehouseAddress.zip,
-      state:   warehouseAddress.state,
-      company: warehouseAddress.company,
-      id:      warehouseAddress.id,
-    }});
-  }
+    setFromAddress({
+      ...fromAddress,
+      ...{
+        name: warehouseAddress.name,
+        street1: warehouseAddress.street1,
+        street2: warehouseAddress.street2,
+        city: warehouseAddress.city,
+        phone: warehouseAddress.phone,
+        zip: warehouseAddress.zip,
+        state: warehouseAddress.state,
+        company: warehouseAddress.company,
+        id: warehouseAddress.id,
+      },
+    });
+  };
 
   const save = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -102,36 +112,37 @@ const New = () => {
       <Section>
         <h2>Shipment Address</h2>
 
-      <Flex>
-        <WarehouseSelect 
-          label="Ship From"
-          value={fromAddress.id} i
-          onChange={(o) => onWarehouseChange(o && o.warehouseAddress)} />
-      </Flex>
+        <Flex>
+          <WarehouseSelect
+            label="Ship From"
+            value={fromAddress.id}
+            i
+            onChange={(o) => onWarehouseChange(o && o.warehouseAddress)}
+          />
+        </Flex>
 
-      <h2>Recipient Address</h2>
-      <AddressComponent
-        address={toAddress}
-        errorFor={errorFor('toAddress')}
-        onChange={(newData: Partial<Address>) => setToAddress((prev) => ({ ...prev, ...newData }))}
-      />
+        <h2>Recipient Address</h2>
+        <AddressComponent
+          address={toAddress}
+          errorFor={errorFor('toAddress')}
+          onChange={(newData: Partial<Address>) => setToAddress((prev) => ({ ...prev, ...newData }))}
+        />
 
         <h2>Package Details</h2>
 
-      <Flex>
-        <label>
-          Type of Packing
-          {/* TODO: Replace with correct value/onChange as required by PackageSelect */}
-          <PackageSelect value={parcel.predefinedPackage} onChange={() => {}} />
-        </label>
+        <Flex>
+          <label>
+            Type of Packing
+            {/* TODO: Replace with correct value/onChange as required by PackageSelect */}
+            <PackageSelect value={parcel.predefinedPackage} onChange={() => {}} />
+          </label>
+        </Flex>
 
-      </Flex>
-
-      <ParcelComponent
-        onChange={(newData) => setParcel((prevState) => ({...prevState, ...newData}))}
-        parcel={parcel}
-        errorFor={errorFor('parcel')}
-      />
+        <ParcelComponent
+          onChange={(newData) => setParcel((prevState) => ({ ...prevState, ...newData }))}
+          parcel={parcel}
+          errorFor={errorFor('parcel')}
+        />
 
         <h2>Additional Options</h2>
         <Options

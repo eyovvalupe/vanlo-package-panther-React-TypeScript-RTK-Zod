@@ -1,23 +1,14 @@
 import { useState } from 'react';
 import { useSelector } from 'react-redux';
 import type { RootState } from 'store';
-import {
-  Dialog,
-  DialogTitle,
-  DialogContent,
-  DialogActions,
-  Typography,
-  Button,
-  IconButton,
-  TextField,
-  Box,
-  Checkbox,
-  FormControlLabel,
-} from '@mui/material';
-import { Close } from '@mui/icons-material';
-import { useUpdateShopListMutation } from 'api/authApi';
+import { Dialog } from '@mui/material';
+import { useUpdateShopListMutation } from 'api/connectionApi';
 import SuccessIcon from 'assets/icons/SuccessIcon.svg';
+import CrossIcon from 'assets/icons/CrossIcon.svg';
+import Button from 'components/Button';
+import Checkbox from 'components/Checkbox';
 import './Share.scss';
+import { Input } from 'components';
 
 interface ShareModalProps {
   open: boolean;
@@ -30,9 +21,7 @@ const ShareModal = ({ open, onClose }: ShareModalProps) => {
   const [selectedIntegrations, setSelectedIntegrations] = useState<string[]>([]);
   const [otherText, setOtherText] = useState('');
 
-  const user = useSelector((state: RootState) => state.auth.user) as {
-    shop_list?: string[];
-  } | null;
+  const shopList = useSelector((state: RootState) => state.connection.shopList);
 
   const allIntegrations = [
     {
@@ -95,10 +84,10 @@ const ShareModal = ({ open, onClose }: ShareModalProps) => {
     if (integration.id === 'other') return true;
 
     // If no shop_list, show all integrations
-    if (!user?.shop_list || user.shop_list.length === 0) return true;
+    if (!shopList || shopList.length === 0) return true;
 
     // Only show integrations that are NOT in the user's shop_list
-    return !user.shop_list.some((shop) => (shop as string).toLowerCase() === integration.id.toLowerCase());
+    return !shopList.some((shop) => (shop as string).toLowerCase() === integration.id.toLowerCase());
   });
 
   const handleIntegrationChange = (integration: string, checked: boolean) => {
@@ -131,7 +120,7 @@ const ShareModal = ({ open, onClose }: ShareModalProps) => {
   };
 
   const handleDone = async () => {
-    const data = user?.shop_list?.concat(selectedIntegrations) || selectedIntegrations;
+    const data = shopList?.concat(selectedIntegrations) || selectedIntegrations;
     await updateShopList({ shop_list: data })
       .unwrap()
       .then((res) => {
@@ -151,84 +140,74 @@ const ShareModal = ({ open, onClose }: ShareModalProps) => {
 
   return (
     <Dialog open={open} onClose={handleCancel} className="share-modal" maxWidth="sm" fullWidth>
-      <DialogTitle className="modal-header">
-        <Typography className="modal-title">Share You're Thoughts</Typography>
-        <IconButton onClick={handleCancel} className="close-button">
-          <Close />
-        </IconButton>
-      </DialogTitle>
+      <div className="modal-header">
+        <div className="modal-title">Share You're Thoughts</div>
+        <div onClick={handleCancel} className="close-button">
+          <img src={CrossIcon} alt="" />
+        </div>
+      </div>
 
-      <DialogContent className="modal-content">
+      <div className="modal-content">
         {step === 'form' ? (
           <>
-            <Typography variant="body1" className="modal-description">
-              Which integration would you most like to see Pirate Ship add next?
-            </Typography>
+            <div className="modal-description">Which integration would you most like to see Pirate Ship add next?</div>
 
-            <Box className="integration-list">
+            <div className="integration-list">
               {integrations.map((integration) => (
-                <Box key={integration.id}>
-                  <Box className={integration.id === 'other' && isOtherSelected ? 'other-input-section' : ''}>
-                    <FormControlLabel
-                      control={
-                        <Checkbox
-                          checked={selectedIntegrations.includes(integration.id)}
-                          onChange={(e) => handleIntegrationChange(integration.id, e.target.checked)}
-                          className="custom-checkbox"
-                        />
-                      }
+                <div key={integration.id}>
+                  <div
+                    className={integration.id === 'other' && isOtherSelected ? 'other-input-section' : 'input-section'}
+                  >
+                    <Checkbox
+                      checked={selectedIntegrations.includes(integration.id)}
+                      onChange={(e) => handleIntegrationChange(integration.id, e.target.checked)}
+                      className="custom-checkbox"
                       label={integration.name}
-                      className={integration.id === 'other' && isOtherSelected ? '' : 'integration-option'}
                     />
                     {integration.id === 'other' && isOtherSelected && (
                       <>
-                        <Typography variant="body2" className="input-label">
+                        <div className="input-label">
                           Enter text <span>*</span>
-                        </Typography>
-                        <TextField
-                          fullWidth
-                          multiline
-                          rows={1}
+                        </div>
+                        <Input
                           value={otherText}
-                          onChange={(e) => setOtherText(e.target.value)}
+                          onInput={(e) => setOtherText((e.target as HTMLInputElement).value)}
                           className="other-input"
                         />
                         Please provide the name of the integration you're interested in
                       </>
                     )}
-                  </Box>
-                </Box>
+                  </div>
+                </div>
               ))}
-            </Box>
+            </div>
           </>
         ) : (
-          <Box className="success-content">
-            <Box>
+          <div className="success-content">
+            <div>
               <img src={SuccessIcon} alt="" />
-            </Box>
-            <Typography variant="body1" className="success-message">
-              If we move forward with this integration, we'll let you know!
-            </Typography>
-          </Box>
+            </div>
+            <div className="success-message">If we move forward with this integration, we'll let you know!</div>
+          </div>
         )}
-      </DialogContent>
+      </div>
 
-      <DialogActions className="modal-actions">
+      <div className="modal-actions">
         {step === 'form' ? (
-          <>
-            <Button variant="text" onClick={handleCancel} className="cancel-button">
+          <div className="button-container">
+            <div onClick={handleCancel} className="cancel-button">
               Cancel
-            </Button>
-            <Button variant="contained" onClick={handleSubmit} disabled={!canSubmit} className="submit-button">
+            </div>
+            <Button onClick={handleSubmit} disabled={!canSubmit} className="submit-button">
               Submit
             </Button>
-          </>
+          </div>
         ) : (
-          <Button variant="contained" onClick={handleDone} className="done-button" loading={isLoading}>
+          <Button onClick={handleDone} className="done-button" loading={isLoading}>
             Done
           </Button>
         )}
-      </DialogActions>
+      </div>
     </Dialog>
   );
 };

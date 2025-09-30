@@ -1,276 +1,283 @@
 .edit-integration-page {
-  min-height: calc(100vh - 32px);
   background-color: #f8fafc;
   display: flex;
   flex-direction: column;
 
-  .edit-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+  .form-container {
+    min-height: calc(100vh - 32px);
 
-    .header-left {
+    .edit-header {
       display: flex;
+      justify-content: space-between;
       align-items: center;
-      gap: 16px;
 
-      .back-button {
-        padding: 8px;
-        color: #6d717f;
+      .header-left {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+
+        .back-button {
+          padding: 8px;
+          color: #6d717f;
+
+          &:hover {
+            background-color: #f3f4f6;
+          }
+        }
+
+        .page-title {
+          color: var(--text_color-text-primary-black, #131927);
+          font-family: Inter;
+          font-size: 16px;
+          font-style: normal;
+          font-weight: 600;
+          line-height: 24px;
+        }
+      }
+    }
+
+    .edit-content {
+      width: 100%;
+      margin: 0 auto;
+      flex: 1;
+
+      .form-select {
+        width: 100%;
+        display: flex;
+        padding: 12px;
+        align-items: center;
+        gap: 12px;
+        align-self: stretch;
+        border-radius: var(--spacing_system-radius-sm, 12px);
+        border: 1.5px solid var(--Grey-200, #e5e7ea);
+        background: var(--Grey-50, #f9fafb);
+      }
+
+      .form-group {
+        margin-bottom: 16px;
+
+        .field-label {
+          color: var(--text_color-text-primary-black, #131927);
+          font-family: Inter;
+          font-size: 16px;
+          font-style: normal;
+          font-weight: 500;
+          line-height: 24px;
+
+          &.required::after {
+            content: ' *';
+            color: #ef4444;
+          }
+        }
+
+        .form-input {
+          display: flex;
+          padding: 12px;
+          align-items: center;
+          gap: 12px;
+          align-self: stretch;
+          border-radius: var(--spacing_system-radius-sm, 12px);
+          background: var(--Grey-50, #f9fafb);
+          color: var(--text_color-text-primary-black, #131927);
+          align-self: stretch;
+          font-family: Inter;
+          font-size: 16px;
+          font-style: normal;
+          font-weight: 400;
+          line-height: 24px;
+        }
+
+        .form-select {
+          .MuiSelect-select {
+            font-family: Inter;
+            font-size: 14px;
+            color: #131927;
+            padding: 12px;
+          }
+
+          .MuiOutlinedInput-root {
+            background-color: white;
+            border-radius: 8px;
+
+            &:hover .MuiOutlinedInput-notchedOutline {
+              border-color: #d1d5db;
+            }
+
+            &.Mui-focused .MuiOutlinedInput-notchedOutline {
+              border-color: #007dfe;
+            }
+          }
+        }
+
+        .checkbox-control {
+          margin: 0;
+          align-items: center;
+          gap: 16px;
+
+          .MuiButtonBase-root {
+            padding: 0;
+          }
+
+          .custom-checkbox {
+            color: #d1d5db;
+            margin-top: -2px;
+
+            &.Mui-checked {
+              color: #007dfe;
+            }
+          }
+
+          .checkbox-label {
+            color: var(--text_color-text-primary-black, #131927);
+            font-family: Inter;
+            font-size: 16px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: 24px;
+            display: flex;
+            align-items: center;
+
+            .checkbox-description {
+              color: var(--text_color-text-secondary-dark-grey, #6d717f);
+              font-family: Inter;
+              font-size: 14px;
+              font-style: normal;
+              font-weight: 400;
+              line-height: 20px;
+            }
+          }
+        }
+      }
+
+      .print-info-section {
+        margin-top: 8px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+
+        .section-title {
+          color: var(--text_color-text-primary-black, #131927);
+          font-family: Inter;
+          font-size: 18px;
+          font-style: normal;
+          font-weight: 600;
+          line-height: 28px;
+        }
+
+        .section-description {
+          color: var(--text_color-text-secondary-dark-grey, #6d717f);
+          font-family: Inter;
+          font-size: 14px;
+          font-style: normal;
+          font-weight: 400;
+          line-height: 20px;
+        }
+
+        .section-note {
+          color: var(--text_color-text-secondary-dark-grey, #6d717f);
+
+          /* Text Font/B3. Body */
+          font-family: Inter;
+          font-size: 14px;
+          font-style: normal;
+          font-weight: 400;
+          line-height: 20px;
+          /* 142.857% */
+
+          .learn-more-link {
+            color: var(--button_color-Primery, #007dfe);
+            text-decoration-line: underline;
+            text-decoration-style: solid;
+            text-decoration-skip-ink: none;
+            text-decoration-thickness: auto;
+            text-underline-offset: auto;
+            text-underline-position: from-font;
+
+            &:hover {
+              text-decoration: underline;
+            }
+          }
+        }
+
+        .rubber-stamps-grid {
+          margin-top: 20px;
+          display: flex;
+
+          .stamp-container {
+            flex: 1;
+
+            .stamp-label {
+              color: var(--text_color-text-primary-black, #131927);
+              font-family: Inter;
+              font-size: 16px;
+              font-style: normal;
+              font-weight: 500;
+              line-height: 24px;
+            }
+
+            .stamp-select {
+              .MuiSelect-select {
+                color: var(--text_color-text-primary-black, #131927);
+                font-family: Inter;
+                font-size: 16px;
+                font-style: normal;
+                font-weight: 400;
+                line-height: 24px;
+                padding: 12px;
+              }
+
+              .MuiOutlinedInput-root {
+                background-color: white;
+                border-radius: 8px;
+
+                &:hover .MuiOutlinedInput-notchedOutline {
+                  border-color: #d1d5db;
+                }
+
+                &.Mui-focused .MuiOutlinedInput-notchedOutline {
+                  border-color: #007dfe;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+
+    .form-actions {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 40px;
+      padding-top: 24px;
+      align-items: center;
+
+      .cancel-button {
+        color: #007dfe;
+        font-family: Inter;
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 16px;
+        text-transform: none;
+        padding: 0;
+        cursor: pointer;
 
         &:hover {
           background-color: #f3f4f6;
         }
       }
 
-      .page-title {
-        color: var(--text_color-text-primary-black, #131927);
+      .save-button {
+        width: max-content;
+        background-color: #007dfe;
+        color: white;
         font-family: Inter;
         font-size: 16px;
-        font-style: normal;
         font-weight: 600;
-        line-height: 24px;
-      }
-    }
-  }
-
-  .edit-content {
-    width: 100%;
-    margin: 0 auto;
-    flex: 1;
-
-    .form-group {
-      margin-bottom: 16px;
-
-      .field-label {
-        color: var(--text_color-text-primary-black, #131927);
-        font-family: Inter;
-        font-size: 16px;
-        font-style: normal;
-        font-weight: 500;
-        line-height: 24px;
-
-        &.required::after {
-          content: ' *';
-          color: #ef4444;
-        }
-      }
-
-      .form-input {
-        .MuiOutlinedInput-root {
-          background-color: white;
-          border-radius: 8px;
-
-          &:hover .MuiOutlinedInput-notchedOutline {
-            border-color: #d1d5db;
-          }
-
-          &.Mui-focused .MuiOutlinedInput-notchedOutline {
-            border-color: #007dfe;
-          }
-        }
-
-        .MuiInputBase-input {
-          color: var(--text_color-text-primary-black, #131927);
-          font-family: Inter;
-          font-size: 16px;
-          font-style: normal;
-          font-weight: 400;
-          line-height: 24px;
-          padding: 12px;
-        }
-      }
-
-      .form-select {
-        .MuiSelect-select {
-          font-family: Inter;
-          font-size: 14px;
-          color: #131927;
-          padding: 12px;
-        }
-
-        .MuiOutlinedInput-root {
-          background-color: white;
-          border-radius: 8px;
-
-          &:hover .MuiOutlinedInput-notchedOutline {
-            border-color: #d1d5db;
-          }
-
-          &.Mui-focused .MuiOutlinedInput-notchedOutline {
-            border-color: #007dfe;
-          }
-        }
-      }
-
-      .checkbox-control {
-        margin: 0;
-        align-items: center;
-        gap: 16px;
-
-        .MuiButtonBase-root {
-          padding: 0;
-        }
-
-        .custom-checkbox {
-          color: #d1d5db;
-          margin-top: -2px;
-
-          &.Mui-checked {
-            color: #007dfe;
-          }
-        }
-
-        .checkbox-label {
-          color: var(--text_color-text-primary-black, #131927);
-          font-family: Inter;
-          font-size: 16px;
-          font-style: normal;
-          font-weight: 400;
-          line-height: 24px;
-          display: flex;
-          align-items: center;
-
-          .checkbox-description {
-            color: var(--text_color-text-secondary-dark-grey, #6d717f);
-            font-family: Inter;
-            font-size: 14px;
-            font-style: normal;
-            font-weight: 400;
-            line-height: 20px;
-          }
-        }
-      }
-    }
-
-    .print-info-section {
-      margin-top: 8px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-
-      .section-title {
-        color: var(--text_color-text-primary-black, #131927);
-        font-family: Inter;
-        font-size: 18px;
-        font-style: normal;
-        font-weight: 600;
-        line-height: 28px;
-      }
-
-      .section-description {
-        color: var(--text_color-text-secondary-dark-grey, #6d717f);
-        font-family: Inter;
-        font-size: 14px;
-        font-style: normal;
-        font-weight: 400;
-        line-height: 20px;
-      }
-
-      .section-note {
-        color: var(--text_color-text-secondary-dark-grey, #6d717f);
-
-        /* Text Font/B3. Body */
-        font-family: Inter;
-        font-size: 14px;
-        font-style: normal;
-        font-weight: 400;
-        line-height: 20px;
-        /* 142.857% */
-
-        .learn-more-link {
-          color: var(--button_color-Primery, #007dfe);
-          text-decoration-line: underline;
-          text-decoration-style: solid;
-          text-decoration-skip-ink: none;
-          text-decoration-thickness: auto;
-          text-underline-offset: auto;
-          text-underline-position: from-font;
-
-          &:hover {
-            text-decoration: underline;
-          }
-        }
-      }
-
-      .rubber-stamps-grid {
-        margin-top: 20px;
-        display: flex;
-
-        .stamp-container {
-          flex: 1;
-
-          .stamp-label {
-            color: var(--text_color-text-primary-black, #131927);
-            font-family: Inter;
-            font-size: 16px;
-            font-style: normal;
-            font-weight: 500;
-            line-height: 24px;
-          }
-
-          .stamp-select {
-            .MuiSelect-select {
-              color: var(--text_color-text-primary-black, #131927);
-              font-family: Inter;
-              font-size: 16px;
-              font-style: normal;
-              font-weight: 400;
-              line-height: 24px;
-              padding: 12px;
-            }
-
-            .MuiOutlinedInput-root {
-              background-color: white;
-              border-radius: 8px;
-
-              &:hover .MuiOutlinedInput-notchedOutline {
-                border-color: #d1d5db;
-              }
-
-              &.Mui-focused .MuiOutlinedInput-notchedOutline {
-                border-color: #007dfe;
-              }
-            }
-          }
-        }
-      }
-    }
-  }
-
-  .form-actions {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 40px;
-    padding-top: 24px;
-
-    .cancel-button {
-      color: #007dfe;
-      font-family: Inter;
-      font-size: 14px;
-      font-weight: 600;
-      line-height: 16px;
-      text-transform: none;
-      padding: 0;
-
-      &:hover {
-        background-color: #f3f4f6;
-      }
-    }
-
-    .save-button {
-      background-color: #007dfe;
-      color: white;
-      font-family: Inter;
-      font-size: 14px;
-      font-weight: 600;
-      line-height: 16px;
-      text-transform: none;
-      padding: 12px 24px;
-      border-radius: 8px;
-
-      &:hover {
-        background-color: #0066cc;
+        line-height: 16px;
+        text-transform: none;
+        padding: 12px 24px;
+        border-radius: 8px;
+        margin-top: 0;
       }
     }
   }

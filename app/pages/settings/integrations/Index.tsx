@@ -1,17 +1,5 @@
-import { useState, useEffect } from 'react';
-import {
-  Box,
-  Typography,
-  Button,
-  IconButton,
-  Grid,
-  Card,
-  CardContent,
-  Menu,
-  MenuItem,
-  ListItemText,
-} from '@mui/material';
-import { ArrowBack, MoreVert } from '@mui/icons-material';
+import { useState } from 'react';
+import { Grid } from '@mui/material';
 import { useNavigate } from 'react-router';
 import { useGetConnectionListMutation } from 'api/connectionApi';
 import { useSelector } from 'react-redux';
@@ -30,106 +18,96 @@ import Weebly from 'assets/logos/Weebly.svg';
 import Volusion from 'assets/logos/Volusion.svg';
 import Ecwid from 'assets/logos/Ecwid.svg';
 import ShareModal from './Share';
-import { useUpdateShopListMutation } from 'api/authApi';
+import { useUpdateShopListMutation } from 'api/connectionApi';
 import { useDeleteConnectionMutation } from 'api/connectionApi';
+import ArrowBack from 'assets/icons/ArrowBack.svg';
+import Button from 'components/Button';
+import MoreIcon from 'assets/icons/MoreIcon.svg';
+import Menu, { MenuItem } from 'components/Menu';
+import ListItemText from 'components/ListItemText';
 import './Integrations.scss';
-
-type UserWithConnections = {
-  shop_list: Array<string>;
-};
 
 const Integrations = () => {
   const navigate = useNavigate();
   const [getConnectionList] = useGetConnectionListMutation();
   const [deleteConnection, { isLoading }] = useDeleteConnectionMutation();
+  const [loadingIntegration, setLoadingIntegration] = useState<string | null>(null);
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const [updateShopList] = useUpdateShopListMutation();
   const [selectedIntegration, setSelectedIntegration] = useState<string | null>(null);
-  const user = useSelector((state: RootState) => state.auth.user) as UserWithConnections | null;
-  const connectionList = useSelector((state: RootState) => state.connection.connectionList);
+  const connectionList = useSelector((state: RootState) => state.connection.shopConnection);
+  const shopList = useSelector((state: RootState) => state.connection.shopList);
   const [integrations, setIntegrations] = useState([
     {
       id: 'shopify',
       name: 'Shopify',
       logo: Shopify,
-      status: 'disconnected',
       disabled: false,
     },
     {
       id: 'woocommerce',
       name: 'WooCommerce',
       logo: Woocommerce,
-      status: 'disconnected',
       disabled: false,
     },
     {
       id: 'magento',
       name: 'Magento',
       logo: Magento,
-      status: 'disconnected',
       disabled: false,
     },
     {
       id: 'bigcommerce',
       name: 'BigCommerce',
       logo: Bigcommerce,
-      status: 'disconnected',
       disabled: false,
     },
     {
       id: 'squarespace',
       name: 'Squarespace',
       logo: Squarespace,
-      status: 'disconnected',
       disabled: false,
     },
     {
       id: 'prestashop',
       name: 'PrestaShop',
       logo: Prestashop,
-      status: 'disconnected',
       disabled: false,
     },
     {
       id: 'shipstation',
       name: 'ShipStation',
       logo: Zencart,
-      status: 'disconnected',
       disabled: false,
     },
     {
       id: 'opencart',
       name: 'OpenCart',
       logo: Opencart,
-      status: 'disconnected',
       disabled: false,
     },
     {
       id: 'wix',
       name: 'Wix',
       logo: Wix,
-      status: 'disconnected',
       disabled: false,
     },
     {
       id: 'weebly',
       name: 'Weebly',
       logo: Weebly,
-      status: 'disconnected',
       disabled: false,
     },
     {
       id: 'volusion',
       name: 'Volusion',
       logo: Volusion,
-      status: 'disconnected',
       disabled: false,
     },
     {
       id: 'walmart',
       name: 'Walmart',
       logo: Ecwid,
-      status: 'disconnected',
       disabled: false,
     },
   ]);
@@ -176,12 +154,13 @@ const Integrations = () => {
     const integration = integrations.find((int) => int.id === selectedIntegration);
     if (integration?.disabled) return; // Prevent action if disabled
 
-    const data = user?.shop_list.filter((shop) => shop?.toLowerCase() !== selectedIntegration?.toLowerCase());
+    const data = shopList.filter((shop) => shop?.toLowerCase() !== selectedIntegration?.toLowerCase());
     updateShopList({ shop_list: data ?? [] }).unwrap();
     handleMenuClose();
   };
 
   const toggleConnection = (integrationId: string) => {
+    setLoadingIntegration(integrationId);
     const integration = integrations.find((int) => int.id === integrationId);
     if (integration?.disabled) return; // Prevent action if disabled
 
@@ -196,9 +175,14 @@ const Integrations = () => {
         (connection) => connection?.shop?.toLowerCase() === integrationId.toLowerCase()
       );
       filtered.map(async (connection) => {
-        await deleteConnection(connection.id).unwrap();
+        await deleteConnection({ id: connection.id })
+          .unwrap()
+          .then((res) => {
+            if (res.success) {
+              getConnectionList();
+            }
+          });
       });
-      getConnectionList();
     }
   };
 
@@ -206,97 +190,83 @@ const Integrations = () => {
     setShowShareModal(true);
   };
 
-  useEffect(() => {
-    getConnectionList();
-  }, [getConnectionList]);
-
   // Filter integrations to only show those that exist in user's shop_list
   const filteredIntegrations = integrations.filter((integration) => {
-    if (!user?.shop_list || user.shop_list.length === 0) {
+    if (!shopList || shopList.length === 0) {
       return false; // Don't show any integrations if no shop_list
     }
 
-    return user.shop_list.some((shop) => shop?.toLowerCase() === integration.id.toLowerCase());
+    return shopList.some((shop) => shop?.toLowerCase() === integration.id.toLowerCase());
   });
 
   return (
-    <Box className="integrations-page">
+    <div className="integrations-page">
       {/* Header */}
-      <Box className="integrations-header">
-        <Box className="header-left">
-          <IconButton onClick={() => navigate('/settings')} className="back-button">
-            <ArrowBack />
-          </IconButton>
-          <Typography variant="h4" className="page-title">
-            Integrations
-          </Typography>
-        </Box>
-        <Box className="header-right">
-          <Button variant="contained" onClick={handleRequestIntegration} className="request-button">
+      <div className="integrations-header">
+        <div className="header-left" onClick={() => navigate('/settings')}>
+          <img src={ArrowBack} alt="" />
+          <div className="page-title">Integrations</div>
+        </div>
+        <div className="header-right">
+          <Button onClick={handleRequestIntegration} className="request-button">
             Request Integration
           </Button>
           <Avatar isOnline={false} username={'A'} />
-        </Box>
-      </Box>
+        </div>
+      </div>
 
       {/* Integrations Grid */}
-      <Box className="integrations-content">
+      <div className="integrations-content">
         <Grid container spacing={2}>
           {filteredIntegrations.length ? (
             filteredIntegrations.map((integration) => (
               <Grid key={integration.id} className="integration-grid">
-                <Card className={`integration-card ${integration.disabled ? 'disabled' : ''}`}>
-                  <CardContent className="card-content">
-                    <Box className="card-header">
-                      <Box className="logo-container">
+                <div className={`integration-card ${integration.disabled ? 'disabled' : ''}`}>
+                  <div className="card-content">
+                    <div className="card-header">
+                      <div className="logo-container">
                         <img src={integration.logo} alt={integration.name} className="logo" />
-                      </Box>
-                      <IconButton className="menu-button" onClick={(e) => handleMenuOpen(e, integration.id)}>
-                        <MoreVert />
-                      </IconButton>
-                    </Box>
+                      </div>
+                      <div className="menu-button" onClick={(e) => handleMenuOpen(e, integration.id)}>
+                        <img src={MoreIcon} alt="" />
+                      </div>
+                    </div>
 
-                    <Typography variant="h6" className="integration-name">
-                      {integration.name}
-                    </Typography>
+                    <div className="integration-name">{integration.name}</div>
 
-                    <Box className="button-container">
+                    <div className="button-container">
                       {connectionList.some(
                         (connection) => connection?.shop?.toLowerCase() === integration.id.toLowerCase()
                       ) ? (
                         <Button
-                          variant="outlined"
                           onClick={() => toggleConnection(integration.id)}
                           className="disconnect-button"
                           disabled={integration.disabled}
-                          fullWidth
-                          loading={isLoading}
+                          loading={loadingIntegration == integration.id && isLoading}
                         >
                           Disconnect
                         </Button>
                       ) : (
                         <Button
-                          variant="contained"
                           onClick={() => toggleConnection(integration.id)}
                           className="connect-button"
                           disabled={integration.disabled}
-                          fullWidth
                         >
                           Connect
                         </Button>
                       )}
-                    </Box>
-                  </CardContent>
-                </Card>
+                    </div>
+                  </div>
+                </div>
               </Grid>
             ))
           ) : (
-            <Box>
-              <Typography>No integration added, please add integrations</Typography>
-            </Box>
+            <div>
+              <div>No integration added, please add integrations</div>
+            </div>
           )}
         </Grid>
-      </Box>
+      </div>
 
       <Menu
         anchorEl={anchorEl}
@@ -350,7 +320,7 @@ const Integrations = () => {
         </MenuItem>
       </Menu>
       <ShareModal open={showShareModal} onClose={() => setShowShareModal(false)} />
-    </Box>
+    </div>
   );
 };
 

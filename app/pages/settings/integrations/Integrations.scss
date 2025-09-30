@@ -12,6 +12,7 @@
       display: flex;
       align-items: center;
       gap: 12px;
+      cursor: pointer;
 
       .back-button {
         width: 12.5px;
@@ -47,10 +48,6 @@
         font-size: 16px;
         font-weight: 600;
         text-transform: none;
-
-        &:hover {
-          background-color: #1d4ed8;
-        }
       }
     }
   }
@@ -61,11 +58,10 @@
 
       .integration-card {
         position: relative;
-        border-radius: 12px;
+        border-radius: 4px;
         border: 1px solid #e5e7ea;
         background: white;
         box-shadow: none;
-        height: 184px;
         width: 100%;
         transition: all 0.2s ease;
 
@@ -131,8 +127,14 @@
             }
 
             .menu-button {
+              width: 28px;
+              height: 28px;
               color: #1c2537;
-              padding: 4px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              cursor: pointer;
+              border-radius: 50%;
 
               &:hover {
                 background-color: #f3f4f6;

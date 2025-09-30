@@ -4,11 +4,11 @@ import type { RootState } from 'store';
 
 export default function AuthRouter() {
   // ✅ Use useSelector to get token from Redux store
-  const isOnboarded = useSelector((state: RootState) => state.auth?.isOnboarded);
+  const isOnboarding = useSelector((state: RootState) => state.auth?.isOnboarding);
   const token = useSelector((state: RootState) => state.auth.token);
   if (!token) {
     return <Outlet />;
-  } else if (token && !isOnboarded) {
+  } else if (token && !isOnboarding) {
     return <Navigate to="/signup-detail" replace />;
   } else {
     return <Navigate to="/" replace />;
