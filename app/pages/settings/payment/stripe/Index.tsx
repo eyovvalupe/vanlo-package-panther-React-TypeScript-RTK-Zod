@@ -5,14 +5,15 @@ import { CheckoutForm } from './CheckoutForm';
 
 interface CheckoutFormProps {
   onSuccess?: () => void;
+  onClose: () => void;
 }
 
 const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PK);
 
-const StripeComponent: React.FC<CheckoutFormProps> = () => {
+const StripeComponent: React.FC<CheckoutFormProps> = ({onClose}) => {
   return (
     <Elements stripe={stripePromise}>
-      <CheckoutForm />
+      <CheckoutForm onClose={onClose} />
     </Elements>
   );
 };

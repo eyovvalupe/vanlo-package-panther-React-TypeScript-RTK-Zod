@@ -1,48 +1,56 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { CardNumberElement, CardExpiryElement, CardCvcElement, useStripe, useElements } from '@stripe/react-stripe-js';
 import type { CreatePaymentMethodRequest } from 'api/paymentMethodApi';
 import { useCreatePaymentMethodMutation } from 'api/paymentMethodApi';
 import toast from 'react-hot-toast';
-import { Button, Form, Input } from 'components';
+import { Button, Form, FormItem, Input } from 'components';
+import type { UseFormReturn } from 'react-hook-form';
+import CrossIcon from 'assets/icons/CrossIcon.svg'
 import './CheckoutForm.scss';
+import Selector from 'components/Selector';
+import BackIcon from 'assets/icons/ArrowBack.svg'
+import { stripeSchema } from 'utils/validation';
 
 const ELEMENT_OPTIONS = {
   style: {
     base: {
       fontSize: '16px',
-      color: '#1a202c',
+      color: '#131927',
       '::placeholder': { color: '#a0aec0' },
     },
     invalid: { color: '#e53e3e' },
   },
 };
 
-export const CheckoutForm: React.FC = () => {
+interface CheckoutFormProps {
+  onSuccess?: () => void;
+  onClose: () => void;
+}
+
+export const CheckoutForm: React.FC<CheckoutFormProps> = ({onClose}) => {
   const stripe = useStripe();
   const elements = useElements();
+  const formRef = useRef<UseFormReturn | null>(null);
 
-  const [name, setName] = useState('');
-  const [country, setCountry] = useState('US');
-  const [zip, setZip] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [createPaymentMethod] = useCreatePaymentMethodMutation();
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleSubmit = async () => {
     if (!stripe || !elements) return;
 
     setLoading(true);
     setError(null);
 
+    const data = formRef.current?.getValues();
+
     const cardElement = elements.getElement(CardNumberElement);
     if (!cardElement) return;
 
-    // 🔑 Use createToken instead of createPaymentMethod
     const { error: stripeError, token } = await stripe.createToken(cardElement, {
-      name,
-      address_country: country,
-      address_zip: zip,
+      name: data?.name,
+      address_country: data?.country,
+      address_zip: data?.zipcode,
     });
 
     if (stripeError) {
@@ -75,91 +83,98 @@ export const CheckoutForm: React.FC = () => {
   };
 
   return (
-    <Form onSubmit={handleSubmit} className="check-container">
-      {/* Card Number */}
-      <div>
-        <label className="block text-sm font-medium">Card Number</label>
-        <div className="mt-1 p-2 border rounded-lg bg-gray-50">
-          <CardNumberElement options={ELEMENT_OPTIONS} />
-        </div>
+    <div className='check-container'>
+      <div className='stripe-header'>
+        <div className='header-title'>Add New Card</div>
+        <div className='close-icon' onClick={() => {onClose; console.log('close');}}><img src={CrossIcon} alt="" /></div>
       </div>
-
-      {/* CVV + Expiration */}
-      <div className="grid grid-cols-2 gap-4">
-        <div>
-          <label className="block text-sm font-medium">
-            CVV <span className="text-red-500">*</span>
-          </label>
-          <div className="mt-1 p-2 border rounded-lg bg-gray-50">
-            <CardCvcElement options={ELEMENT_OPTIONS} />
+      <Form ref={formRef} onSubmit={handleSubmit} className="stripe-form" schema={stripeSchema}>
+        {/* Card Number */}
+        <div className='stripe-card'>
+          <label className="card-title">Card Number</label>
+          <div className="stripe-input">
+            <CardNumberElement options={ELEMENT_OPTIONS} />
           </div>
         </div>
-        <div>
-          <label className="block text-sm font-medium">
-            Expiration date <span className="text-red-500">*</span>
-          </label>
-          <div className="mt-1 p-2 border rounded-lg bg-gray-50">
-            <CardExpiryElement options={ELEMENT_OPTIONS} />
+
+        {/* CVV + Expiration */}
+        <div className="cvv-expiration">
+          <div className='cvv'>
+            <label className="card-title">
+              CVV <span>*</span>
+            </label>
+            <div className="stripe-input">
+              <CardCvcElement options={ELEMENT_OPTIONS} />
+            </div>
+          </div>
+          <div className='expire'>
+            <label className="card-title">
+              Expiration date <span>*</span>
+            </label>
+            <div className="stripe-input">
+              <CardExpiryElement options={ELEMENT_OPTIONS} />
+            </div>
           </div>
         </div>
-      </div>
 
-      {/* Name on Card */}
-      <div>
-        <label className="block text-sm font-medium">
-          Name On Card <span className="text-red-500">*</span>
-        </label>
-        <Input
-          type="text"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          required
-          className="mt-1 block w-full rounded-lg border p-2 bg-gray-50"
-        />
-      </div>
+        {/* Name on Card */}
+        <div className='name-on-card'>
+          <label className="card-title">
+            Name On Card <span>*</span>
+          </label>
+          <FormItem name='name'>
+            <Input
+              type="text"
+              required
+              className="card-number"
+            />
+          </FormItem>
+        </div>
 
-      {/* Country */}
-      <div>
-        <label className="block text-sm font-medium">Country</label>
-        <select
-          value={country}
-          onChange={(e) => setCountry(e.target.value)}
-          className="mt-1 block w-full rounded-lg border p-2 bg-gray-50"
-        >
-          <option value="US">United States</option>
-          <option value="CA">Canada</option>
-          <option value="GB">United Kingdom</option>
-          {/* Add more countries */}
-        </select>
-      </div>
+        {/* Country */}
+        <div className='country'>
+          <label className="card-title">Country</label>
+          <FormItem name='country'>
+            <Selector
+              options={[
+                { value: 'us', label: 'United States' },
+                { value: 'ca', label: 'Canada' },
+                { value: 'uk', label: 'United Kingdom' },
+              ]}
+            />
+          </FormItem>
+        </div>
 
-      {/* Billing Zipcode */}
-      <div>
-        <label className="block text-sm font-medium">
-          Billing Zipcode <span className="text-red-500">*</span>
-        </label>
-        <Input
-          type="text"
-          value={zip}
-          onChange={(e) => setZip(e.target.value)}
-          required
-          className="mt-1 block w-full rounded-lg border p-2 bg-gray-50"
-        />
-      </div>
+        {/* Billing Zipcode */}
+        <div className='zipcode'>
+          <label className="card-title">
+            Billing Zipcode <span>*</span>
+          </label>
+          <FormItem name='zipcode'>
+            <Input
+              type="text"
+              className="card-number"
+            />
+          </FormItem>
+        </div>
 
-      {/* Error Message */}
-      {error && <p className="text-red-500 text-sm">{error}</p>}
+        {/* Error Message */}
+        {error && <p className="text-red-500 text-sm">{error}</p>}
 
-      <div className="flex">
-        <p>{'<- Back'}</p>
-        <Button
-          type="submit"
-          disabled={loading || !stripe}
-          className="w-full rounded-lg bg-blue-600 text-white py-2 font-medium hover:bg-blue-700 disabled:opacity-50"
-        >
-          {loading ? 'Processing...' : 'Submit Payment'}
-        </Button>
-      </div>
-    </Form>
+        <div className="stripe-action">
+          <div className='back-button' onClick={() => {}}>
+            <img src={BackIcon} alt="" />
+            <span>Back</span>
+          </div>
+          <Button
+            type="submit"
+            disabled={loading || !stripe}
+            className="submit-button"
+          >
+            {loading ? 'Processing...' : 'Pay & Add Card'}
+          </Button>
+        </div>
+      </Form>
+    </div>
   );
 };

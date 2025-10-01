@@ -11,6 +11,8 @@
     .header-left {
       display: flex;
       align-items: center;
+      gap: 10px;
+      cursor: pointer;
 
       .back-button {
         color: #014cfa;
@@ -47,10 +49,6 @@
         font-weight: 600;
         line-height: 16px;
         text-transform: none;
-
-        &:hover {
-          background-color: #2563eb;
-        }
       }
     }
   }
@@ -135,6 +133,7 @@
             }
 
             .make-default-button {
+              white-space: nowrap;
               display: flex;
               height: 32px;
               padding: 4px 12px;

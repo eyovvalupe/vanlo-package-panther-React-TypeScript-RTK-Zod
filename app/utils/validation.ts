@@ -77,6 +77,12 @@ export const updatePersonalInfoSchema = z.object({
   timezone: z.string().min(1, 'Timezone is required'),
 });
 
+export const stripeSchema = z.object({
+  name: nameSchema,
+  country: z.string().min(1, 'Country is required'),
+  zipcode: z.string().min(1, 'Zipcode is required'),
+});
+
 // Type exports
 export type LoginFormData = z.infer<typeof loginSchema>;
 export type SignupFormData = z.infer<typeof signupSchema>;

@@ -40,7 +40,7 @@ const Selector = forwardRef<HTMLInputElement, SelectorProps>(
     ref
   ) => {
     const [isOpen, setIsOpen] = useState(false);
-    const [selectedValue, setSelectedValue] = useState(value || '');
+    const [selectedValue, setSelectedValue] = useState(value || options[0]?.value || '');
     const selectorRef = useRef<HTMLDivElement>(null);
     const hiddenInputRef = useRef<HTMLInputElement>(null);
     const selectedOption = options.find((option) => option.value === selectedValue);
