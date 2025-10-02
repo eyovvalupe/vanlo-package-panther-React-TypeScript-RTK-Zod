@@ -1,10 +1,12 @@
+import { useRef } from 'react';
 import { z } from 'zod';
-import toast from 'react-hot-toast';
-import { Input, Button, FormItem, Checkbox } from 'components';
-import Form from 'components/Form';
-import GoogleButton from 'components/GoogleButton';
-import { useSignupMutation, useGoogleLoginMutation } from 'api/authApi';
 import { signupSchema } from 'utils/validation';
+import { useSignupMutation, useGoogleLoginMutation } from 'api/authApi';
+import type { GoogleError, Signup } from 'types/auth';
+import { Input, Button, FormItem, Checkbox, Form } from 'components';
+import type { UseFormReturn } from 'react-hook-form';
+import GoogleButton from 'components/GoogleButton';
+import toast from 'react-hot-toast';
 import './Signup.scss';
 
 // Extended schema for signup form with terms acceptance
@@ -14,20 +16,21 @@ const signupFormSchema = signupSchema.extend({
   }),
 });
 
-type SignupFormWithTerms = z.infer<typeof signupFormSchema>;
-
 const SignupPage = () => {
   const [signup, { isLoading }] = useSignupMutation();
   const [googleLogin, { isLoading: isGoogleLoading }] = useGoogleLoginMutation();
+  const formRef = useRef<UseFormReturn | null>(null);
 
-  const onSubmit = async (data: SignupFormWithTerms) => {
+  const onSubmit = async () => {
     try {
-      const result = await signup({
-        email: data.email,
-        password: data.password,
-        name: data.fullName,
-        accept_terms_and_conditions: data.acceptTerms,
-      }).unwrap();
+      const data = formRef.current?.getValues();
+      const submitData: Signup = {
+        email: data?.email,
+        password: data?.password,
+        name: data?.fullName,
+        acceptTermsAndConditions: data?.acceptTerms,
+      };
+      const result = await signup(submitData).unwrap();
       toast.success(result.message);
     } catch {
       // Errors are automatically handled by baseQuery
@@ -40,6 +43,11 @@ const SignupPage = () => {
       const userInfoResponse = await fetch(
         `https://www.googleapis.com/oauth2/v2/userinfo?access_token=${tokenResponse.access_token}`
       );
+
+      if (!userInfoResponse.ok) {
+        throw new Error('Failed to fetch user info from Google');
+      }
+
       const userInfo = await userInfoResponse.json();
 
       // Send access token and user info to backend
@@ -47,14 +55,33 @@ const SignupPage = () => {
         credential: tokenResponse.access_token,
         userInfo: userInfo,
       }).unwrap();
-    } catch {
-      // Errors are automatically handled by baseQuery
+    } catch (error) {
+      console.error('Google signup error:', error);
+      // Errors are automatically handled by baseQuery, but we can add specific handling here
+      if (error instanceof Error && error.message.includes('fetch user info')) {
+        toast.error('Failed to get user information from Google. Please try again.');
+      }
     }
   };
 
-  const handleGoogleError = () => {
-    console.error('Google signup error - check if Client ID is valid');
-    toast.error('Google signup failed. Please try again.');
+  const handleGoogleError = (error?: GoogleError) => {
+    console.error('Google signup error:', error);
+
+    // Check if it's a configuration issue
+    const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
+    if (!clientId || clientId.includes('your-google-client-id')) {
+      toast.error('Google signup is not configured. Please contact support.');
+      return;
+    }
+
+    // Provide more specific error messages
+    if (error?.error === 'popup_closed_by_user') {
+      toast.error('Google signup was cancelled.');
+    } else if (error?.error === 'access_denied') {
+      toast.error('Google signup access was denied.');
+    } else {
+      toast.error('Google signup failed. Please try again.');
+    }
   };
 
   return (
@@ -72,7 +99,7 @@ const SignupPage = () => {
         <span>or</span>
       </div>
 
-      <Form onSubmit={onSubmit} schema={signupFormSchema} className="signup-form">
+      <Form ref={formRef} onSubmit={onSubmit} schema={signupFormSchema} className="signup-form">
         <FormItem label="Full name" required name="fullName">
           <Input size="large" type="text" placeholder="Enter your full name" />
         </FormItem>

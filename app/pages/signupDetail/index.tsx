@@ -1,18 +1,14 @@
+import { useRef } from 'react';
 import { z } from 'zod';
-import Input from 'components/Input';
-import Button from 'components/Button';
-import { Checkbox, Flex, PhoneNumberInput } from 'components';
-import Form from 'components/Form';
-import FormItem from 'components/FormItem';
-import { useOnboardingMutation } from 'api/authApi';
+import { Checkbox, Flex, PhoneNumberInput, Input, Button, FormItem, Form } from 'components';
 import { signupDetailSchema } from 'utils/validation';
 import services from 'data/services';
 import type { AppDispatch } from 'store';
 import { useDispatch } from 'react-redux';
 import { reset } from 'features/auth/authSlice';
 import type { UseFormReturn } from 'react-hook-form';
-import { useRef } from 'react';
-import { useGetCurrentUserMutation } from 'api/authApi';
+import { useGetCurrentUserMutation, useOnboardingMutation } from 'api/authApi';
+import type { Onboarding } from 'types/auth';
 import './SignupDetail.scss';
 
 // Extended schema for signup detail form with return address option
@@ -39,14 +35,14 @@ const SignupDetailPage = () => {
     const data = formRef.current?.getValues();
 
     try {
-      const formData = {
-        phone_number: data?.phoneNumber,
+      const formData: Onboarding = {
+        phoneNumber: data?.phoneNumber,
         address: data?.address,
-        address_2: data?.apartment,
+        address2: data?.apartment,
         city: data?.city,
         state: data?.state,
         zipcode: data?.zipcode,
-        use_as_return_address: data?.useReturnAddress,
+        useAsReturnAddress: data?.useReturnAddress,
       };
 
       await onboarding(formData)

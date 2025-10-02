@@ -10,7 +10,7 @@ interface CheckoutFormProps {
 
 const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PK);
 
-const StripeComponent: React.FC<CheckoutFormProps> = ({onClose}) => {
+const StripeComponent: React.FC<CheckoutFormProps> = ({ onClose }) => {
   return (
     <Elements stripe={stripePromise}>
       <CheckoutForm onClose={onClose} />

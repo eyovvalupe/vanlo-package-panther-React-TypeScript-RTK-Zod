@@ -44,6 +44,10 @@
     }
   }
 
+  .custom-selector-radius {
+    border-radius: var(--spacing_system-radius-sm, 8px);
+  }
+
   .selector-dropdown {
     position: absolute;
     top: 100%;

@@ -121,7 +121,7 @@ const ShareModal = ({ open, onClose }: ShareModalProps) => {
 
   const handleDone = async () => {
     const data = shopList?.concat(selectedIntegrations) || selectedIntegrations;
-    await updateShopList({ shop_list: data })
+    await updateShopList({ shopList: data })
       .unwrap()
       .then((res) => {
         if (res.success) {

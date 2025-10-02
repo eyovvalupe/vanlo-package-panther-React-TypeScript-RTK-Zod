@@ -166,7 +166,24 @@
           background: none;
 
           span {
-            padding: 0;
+            color: var(--text_color-text-primary-black, #131927);
+            font-family: Inter;
+            font-size: 14px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: 20px;
+            display: flex;
+
+            strong {
+              color: var(--text_color-text-error, #ee443f);
+              font-weight: 700;
+            }
+
+            p {
+              color: var(--button_color-Primery, #007dfe);
+              font-weight: 700;
+              cursor: pointer;
+            }
           }
         }
 
@@ -295,6 +312,11 @@
             }
           }
         }
+      }
+
+      .timezone {
+        display: flex;
+        align-items: end;
       }
 
       .form-row {

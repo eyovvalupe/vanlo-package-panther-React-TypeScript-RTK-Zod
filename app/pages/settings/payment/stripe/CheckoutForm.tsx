@@ -1,14 +1,14 @@
 import React, { useState, useRef } from 'react';
 import { CardNumberElement, CardExpiryElement, CardCvcElement, useStripe, useElements } from '@stripe/react-stripe-js';
-import type { CreatePaymentMethodRequest } from 'api/paymentMethodApi';
+import type { CreatePaymentMethod } from 'types/payment';
 import { useCreatePaymentMethodMutation } from 'api/paymentMethodApi';
 import toast from 'react-hot-toast';
 import { Button, Form, FormItem, Input } from 'components';
 import type { UseFormReturn } from 'react-hook-form';
-import CrossIcon from 'assets/icons/CrossIcon.svg'
+import CrossIcon from 'assets/icons/CrossIcon.svg';
 import './CheckoutForm.scss';
 import Selector from 'components/Selector';
-import BackIcon from 'assets/icons/ArrowBack.svg'
+import BackIcon from 'assets/icons/ArrowBack.svg';
 import { stripeSchema } from 'utils/validation';
 
 const ELEMENT_OPTIONS = {
@@ -27,7 +27,7 @@ interface CheckoutFormProps {
   onClose: () => void;
 }
 
-export const CheckoutForm: React.FC<CheckoutFormProps> = ({onClose}) => {
+export const CheckoutForm: React.FC<CheckoutFormProps> = ({ onClose }) => {
   const stripe = useStripe();
   const elements = useElements();
   const formRef = useRef<UseFormReturn | null>(null);
@@ -60,10 +60,10 @@ export const CheckoutForm: React.FC<CheckoutFormProps> = ({onClose}) => {
     }
 
     if (token) {
-      const data: CreatePaymentMethodRequest = {
-        payment_method: {
+      const data: CreatePaymentMethod = {
+        paymentMethod: {
           type: 'BankCard',
-          stripe_source_id: token.id, // use the token ID
+          stripeSourceId: token.id, // use the token ID
         },
       };
 
@@ -83,14 +83,16 @@ export const CheckoutForm: React.FC<CheckoutFormProps> = ({onClose}) => {
   };
 
   return (
-    <div className='check-container'>
-      <div className='stripe-header'>
-        <div className='header-title'>Add New Card</div>
-        <div className='close-icon' onClick={() => {onClose; console.log('close');}}><img src={CrossIcon} alt="" /></div>
+    <div className="check-container">
+      <div className="stripe-header">
+        <div className="header-title">Add New Card</div>
+        <div className="close-icon" onClick={onClose}>
+          <img src={CrossIcon} alt="" />
+        </div>
       </div>
       <Form ref={formRef} onSubmit={handleSubmit} className="stripe-form" schema={stripeSchema}>
         {/* Card Number */}
-        <div className='stripe-card'>
+        <div className="stripe-card">
           <label className="card-title">Card Number</label>
           <div className="stripe-input">
             <CardNumberElement options={ELEMENT_OPTIONS} />
@@ -99,7 +101,7 @@ export const CheckoutForm: React.FC<CheckoutFormProps> = ({onClose}) => {
 
         {/* CVV + Expiration */}
         <div className="cvv-expiration">
-          <div className='cvv'>
+          <div className="cvv">
             <label className="card-title">
               CVV <span>*</span>
             </label>
@@ -107,7 +109,7 @@ export const CheckoutForm: React.FC<CheckoutFormProps> = ({onClose}) => {
               <CardCvcElement options={ELEMENT_OPTIONS} />
             </div>
           </div>
-          <div className='expire'>
+          <div className="expire">
             <label className="card-title">
               Expiration date <span>*</span>
             </label>
@@ -118,23 +120,19 @@ export const CheckoutForm: React.FC<CheckoutFormProps> = ({onClose}) => {
         </div>
 
         {/* Name on Card */}
-        <div className='name-on-card'>
+        <div className="name-on-card">
           <label className="card-title">
             Name On Card <span>*</span>
           </label>
-          <FormItem name='name'>
-            <Input
-              type="text"
-              required
-              className="card-number"
-            />
+          <FormItem name="name">
+            <Input type="text" required className="card-number" />
           </FormItem>
         </div>
 
         {/* Country */}
-        <div className='country'>
+        <div className="country">
           <label className="card-title">Country</label>
-          <FormItem name='country'>
+          <FormItem name="country">
             <Selector
               options={[
                 { value: 'us', label: 'United States' },
@@ -146,15 +144,12 @@ export const CheckoutForm: React.FC<CheckoutFormProps> = ({onClose}) => {
         </div>
 
         {/* Billing Zipcode */}
-        <div className='zipcode'>
+        <div className="zipcode">
           <label className="card-title">
             Billing Zipcode <span>*</span>
           </label>
-          <FormItem name='zipcode'>
-            <Input
-              type="text"
-              className="card-number"
-            />
+          <FormItem name="zipcode">
+            <Input type="text" className="card-number" />
           </FormItem>
         </div>
 
@@ -162,15 +157,11 @@ export const CheckoutForm: React.FC<CheckoutFormProps> = ({onClose}) => {
         {error && <p className="text-red-500 text-sm">{error}</p>}
 
         <div className="stripe-action">
-          <div className='back-button' onClick={() => {}}>
+          <div className="back-button" onClick={() => {}}>
             <img src={BackIcon} alt="" />
             <span>Back</span>
           </div>
-          <Button
-            type="submit"
-            disabled={loading || !stripe}
-            className="submit-button"
-          >
+          <Button type="submit" disabled={loading || !stripe} className="submit-button">
             {loading ? 'Processing...' : 'Pay & Add Card'}
           </Button>
         </div>

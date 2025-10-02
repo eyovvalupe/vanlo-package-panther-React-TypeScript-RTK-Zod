@@ -8,6 +8,7 @@ import Delete from 'assets/icons/Delete.svg';
 import Modal from 'components/Modal';
 import './Payment.scss';
 import StripeComponent from './stripe/Index';
+// import PlaidCheckoutFormComponent from './plaid/Index';
 import { Button } from 'components';
 import ArrowBack from 'assets/icons/ArrowBack.svg';
 import Selector from 'components/Selector';
@@ -56,7 +57,7 @@ const PaymentMethod = () => {
         <div className="header-left" onClick={() => navigate('/settings')}>
           <div className="header-left">
             <img src={ArrowBack} alt="" />
-            <div className="page-title">General Settings</div>
+            <div className="page-title">Payment Method</div>
           </div>
         </div>
         <div className="header-right">
@@ -78,12 +79,8 @@ const PaymentMethod = () => {
                     <img src={method.icon} alt={method.name} />
                   </div>
                   <div className="payment-details">
-                    <div className="payment-name">
-                      {method.name}
-                    </div>
-                    <div className="payment-subtitle">
-                      {method.email || method.details}
-                    </div>
+                    <div className="payment-name">{method.name}</div>
+                    <div className="payment-subtitle">{method.email || method.details}</div>
                   </div>
                 </div>
                 <div className="payment-actions">
@@ -113,9 +110,7 @@ const PaymentMethod = () => {
 
         {/* Default Payment Amount Section */}
         <div className="default-amount-section">
-          <div className="section-title">
-            Choose Your Default Payment Amount
-          </div>
+          <div className="section-title">Choose Your Default Payment Amount</div>
           <div className="section-description">
             Tired of tons of small transactions on your statement? Set a default payment amount to add extra funds to
             your account balance by default, so you don't need to fund your account as often.{' '}
@@ -136,7 +131,8 @@ const PaymentMethod = () => {
         </div>
       </div>
       <Modal open={showModal} showCloseButton={false} disableBackdropClick={true} onClose={() => {}}>
-        <StripeComponent onClose={() => setShowModal(false)}/>
+        <StripeComponent onClose={() => setShowModal(false)} />
+        {/* <PlaidCheckoutFormComponent publicKey={import.meta.env.VITE_PLAID_PK} /> */}
       </Modal>
     </div>
   );

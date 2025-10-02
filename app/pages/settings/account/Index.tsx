@@ -5,8 +5,7 @@ import Avatar from 'components/Avatar';
 import ImportantIcon from 'assets/icons/ImportantIcon.svg';
 import { useSelector } from 'react-redux';
 import type { RootState } from 'store';
-import { useChangeUserInfoMutation } from 'api/authApi';
-import { useForgotPasswordMutation } from 'api/authApi';
+import { useChangeUserInfoMutation, useForgotPasswordMutation } from 'api/authApi';
 import toast from 'react-hot-toast';
 import './Account.scss';
 import { Button, Form, FormItem, Input } from 'components';
@@ -15,33 +14,27 @@ import { Switch } from '@mui/material';
 import { updatePersonalInfoSchema } from 'utils/validation';
 import { emailSchema } from 'utils/validation';
 import type { UseFormReturn } from 'react-hook-form';
-
-interface FormData {
-  email: string;
-  firstName: string;
-  lastName: string;
-  timezone: string;
-}
+import Selector from 'components/Selector';
 
 const AccountSettings = () => {
   const navigate = useNavigate();
-  const userInfo = useSelector((state: RootState) => state.auth.user) as { email: string; name: string };
+  const userInfo = useSelector((state: RootState) => state.auth.user);
   const [changeUserInfo, { isLoading }] = useChangeUserInfoMutation();
   const [forgotPassword, { isLoading: forgotPasswordLoading }] = useForgotPasswordMutation();
   const [showPasswordModal, setShowPasswordModal] = useState(false);
   const [isEditingEmail, setIsEditingEmail] = useState(false);
-  const [emailLabel, setEmailLabel] = useState(userInfo?.email);
-  const [prevEmail, setPrevEmail] = useState(userInfo?.email);
+  const [emailLabel, setEmailLabel] = useState(
+    userInfo.unconfirmed_email ? userInfo.unconfirmed_email : userInfo.email
+  );
+  const [prevEmail, setPrevEmail] = useState(userInfo.unconfirmed_email ? userInfo.unconfirmed_email : userInfo.email);
   const formRef = useRef<UseFormReturn | null>(null);
   const [resError, setResError] = useState('');
   const initialData = {
-    email: userInfo?.email,
-    firstName: userInfo?.name.split(' ')[0],
-    lastName: userInfo?.name.split(' ')[1],
+    email: userInfo.unconfirmed_email ? userInfo.unconfirmed_email : userInfo.email,
+    firstName: userInfo.name.split(' ')[0],
+    lastName: userInfo.name.split(' ')[1],
     timezone: 'est',
   };
-
-  const [formData, setFormData] = useState(initialData);
 
   const [securitySettings, setSecuritySettings] = useState({
     emailVerification: false,
@@ -55,20 +48,34 @@ const AccountSettings = () => {
 
   const handleSaveChanges = async () => {
     const data = formRef.current?.getValues();
+
     if (
       data &&
       (data.email !== initialData.email ||
         data.firstName !== initialData.firstName ||
         data.lastName !== initialData.lastName)
     ) {
-      setFormData(data as FormData);
-      setShowPasswordModal(true);
+      await changeUserInfo({
+        firstName: data.firstName,
+        lastName: data.lastName,
+      })
+        .unwrap()
+        .then((res) => {
+          if (res.success) {
+            toast.success('Profile has been updated!');
+            setShowPasswordModal(false);
+            setIsEditingEmail(false);
+          }
+        })
+        .catch((err) => {
+          setResError(err.data.message);
+        });
     } else {
       toast.error('No info changed');
     }
   };
 
-  const handleChangePassword = async () => {
+  const handleCheckPassword = async () => {
     await forgotPassword({
       email: userInfo.email,
     })
@@ -81,19 +88,36 @@ const AccountSettings = () => {
   };
 
   const handlePasswordSubmit = async (currentPassword: string) => {
-    setResError('');
+    const data = formRef.current?.getValues();
+    console.log(data);
 
     await changeUserInfo({
-      email: formData.email,
-      first_name: formData.firstName,
-      last_name: formData.lastName,
+      email: data?.email,
       password: currentPassword,
     })
       .unwrap()
       .then((res) => {
         if (res.success) {
-          toast.success(res.message);
+          toast.success('Email updated successfully!');
           setShowPasswordModal(false);
+          setIsEditingEmail(false);
+        }
+      })
+      .catch((err) => {
+        setResError(err.data.message);
+      });
+  };
+
+  const resendVerifyEmail = async () => {
+    const data = formRef.current?.getValues();
+
+    await changeUserInfo({
+      email: data?.email,
+    })
+      .unwrap()
+      .then((res) => {
+        if (res.success) {
+          toast.success('Resent verify email to your new email address!');
         }
       })
       .catch((err) => {
@@ -111,7 +135,7 @@ const AccountSettings = () => {
     if (result.success) {
       formRef.current?.setValue('email', emailLabel);
       setPrevEmail(emailLabel);
-      setIsEditingEmail(false);
+      setShowPasswordModal(true);
     }
   };
 
@@ -163,7 +187,16 @@ const AccountSettings = () => {
                   Update Email
                 </Button>
               </div>
-              <div className={`verified-chip ${isEditingEmail ? 'hidden' : ''}`}>Verified</div>
+              <div className={`verified-chip ${isEditingEmail ? 'hidden' : ''}`}>
+                {userInfo.unconfirmed_email ? (
+                  <span>
+                    <strong>Not verified yet.&nbsp;</strong>
+                    <p onClick={resendVerifyEmail}>Send</p>&nbsp;email verification link again.
+                  </span>
+                ) : (
+                  'Verified'
+                )}
+              </div>
               <div className={`email-actions ${isEditingEmail ? '' : 'hidden'}`}>
                 <Button onClick={handleCancelEmailEdit} className="cancel-button">
                   Cancel
@@ -188,20 +221,29 @@ const AccountSettings = () => {
               </FormItem>
             </div>
 
-            <div className="form-group">
-              <FormItem label="Timezone" name="timezone">
-                <select className="form-input">
-                  <option value="est">Eastern Time - New York</option>
-                  <option value="cst">Central Time - Chicago</option>
-                  <option value="mst">Mountain Time - Denver</option>
-                  <option value="pst">Pacific Time - Los Angeles</option>
-                </select>
+            <div className="form-group timezone">
+              <FormItem name="timezone">
+                <Selector
+                  name="timezone"
+                  radius={true}
+                  options={[
+                    { value: 'est', label: 'Eastern Time - New York' },
+                    { value: 'cst', label: 'Central Time - Chicago' },
+                    { value: 'mst', label: 'Mountain Time - Denver' },
+                    { value: 'pst', label: 'Pacific Time - Los Angeles' },
+                  ]}
+                />
               </FormItem>
             </div>
           </div>
 
           <div className="save-button-container">
-            <Button disabled={isEditingEmail} type="submit" className="save-button">
+            <Button
+              loading={!isEditingEmail && isLoading}
+              disabled={isEditingEmail}
+              type="submit"
+              className="save-button"
+            >
               Save Changes
             </Button>
           </div>
@@ -210,7 +252,7 @@ const AccountSettings = () => {
         <div className="settings-section">
           <div className="section-title-2">Password</div>
           <div className="section-description-2">Receive an email to reset your password:</div>
-          <Button onClick={handleChangePassword} className="change-password-button" loading={forgotPasswordLoading}>
+          <Button onClick={handleCheckPassword} className="change-password-button" loading={forgotPasswordLoading}>
             Change Password
           </Button>
         </div>

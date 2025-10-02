@@ -1,42 +1,54 @@
 import { useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router';
-import Avatar from 'components/Avatar';
-import { useUpdateSettingsMutation } from 'api/authApi';
 import { useSelector } from 'react-redux';
-import type { RootState } from 'store';
-import toast from 'react-hot-toast';
-import ArrowBack from 'assets/icons/ArrowBack.svg';
-import { Button, Form, FormItem } from 'components';
-import './General.scss';
 import Selector from 'components/Selector';
+import { useUpdateSettingsMutation } from 'api/authApi';
+import { useGetSettingsMutation } from 'api/authApi';
+import type { RootState } from 'store';
 import type { UseFormReturn } from 'react-hook-form';
+import type { UpdateSettings } from 'types/settings';
+import Avatar from 'components/Avatar';
+import { Button, Form, FormItem } from 'components';
+import ArrowBack from 'assets/icons/ArrowBack.svg';
+import toast from 'react-hot-toast';
+import './General.scss';
 
 const GeneralSettings = () => {
   const navigate = useNavigate();
   const [updateSettings, { isLoading }] = useUpdateSettingsMutation();
+  const [getSettings] = useGetSettingsMutation();
   const formRef = useRef<UseFormReturn | null>(null);
+  const hasInitialized = useRef(false);
   const settings = useSelector((state: RootState) => state.auth.settings);
 
   useEffect(() => {
-    formRef.current?.reset({
-      labelSize: settings.labelLayout.value || '4X6',
-      labelFiletype: settings.labelFormat.value || 'pdf',
-      packingLists: settings.packingGift.value || 'disable',
-      spreadsheetExport: settings.spreadsheetExportFormat.value || 'xlsx',
-      addressCorrection: settings.automaticAddressCorrection.value || 'enable',
-    });
+    getSettings();
+  }, [getSettings]);
+
+  useEffect(() => {
+    if (!hasInitialized.current) {
+      hasInitialized.current = true;
+      formRef.current?.reset({
+        labelSize: settings.labelLayout?.value || '4X6',
+        labelFiletype: settings.labelFormat?.value || 'pdf',
+        packingLists: settings.packingGift?.value || 'disable',
+        spreadsheetExport: settings.spreadsheetExportFormat?.value || 'xlsx',
+        addressCorrection: settings.automaticAddressCorrection?.value || 'enable',
+      });
+    }
   }, [settings]);
 
   const handleSaveChanges = async () => {
     const formData = formRef.current?.getValues();
+    const submitData: UpdateSettings = {
+      labelSize: formData?.labelSize,
+      labelFiletype: formData?.labelFiletype,
+      packingLists: formData?.packingLists,
+      spreadsheetExport: formData?.spreadsheetExport,
+      addressCorrection: formData?.addressCorrection,
+    };
     try {
-      await updateSettings({
-        label_size: formData?.labelSize,
-        label_filetype: formData?.labelFiletype,
-        packing_lists: formData?.packingLists,
-        spreadsheet_export: formData?.spreadsheetExport,
-        address_correction: formData?.addressCorrection,
-      })
+      await updateSettings(submitData)
         .unwrap()
         .then((res) => {
           if (res.success) {

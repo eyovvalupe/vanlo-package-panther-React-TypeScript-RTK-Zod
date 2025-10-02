@@ -67,7 +67,7 @@
         cursor: pointer;
 
         span {
-          color: var(--button_color-Primery, #007DFE);
+          color: var(--button_color-Primery, #007dfe);
           text-align: center;
           font-family: Inter;
           font-size: 16px;
@@ -85,8 +85,8 @@
 
     .stripe-input {
       border-radius: var(--spacing_system-radius-sm, 12px);
-      border: 1.5px solid var(--Grey-200, #E5E7EA);
-      background: var(--Grey-50, #F9FAFB);
+      border: 1.5px solid var(--Grey-200, #e5e7ea);
+      background: var(--Grey-50, #f9fafb);
       padding: 12px;
     }
 
@@ -99,7 +99,7 @@
       line-height: 24px;
 
       span {
-        color: var(--text_color-text-warning, #FF6F00);
+        color: var(--text_color-text-warning, #ff6f00);
       }
     }
 
@@ -110,7 +110,7 @@
       gap: 12px;
       align-self: stretch;
       border-radius: var(--spacing_system-radius-sm, 12px);
-      background: var(--Grey-50, #F9FAFB);
+      background: var(--Grey-50, #f9fafb);
     }
   }
 }

@@ -1,24 +1,27 @@
-import Input from 'components/Input';
-import Button from 'components/Button';
-import Form from 'components/Form';
-import FormItem from 'components/FormItem';
+import { useRef } from 'react';
 import { Link, useNavigate } from 'react-router';
+import type { UseFormReturn } from 'react-hook-form';
 import { useForgotPasswordMutation } from 'api/authApi';
-import { forgotPasswordSchema, type ForgotPasswordFormData } from 'utils/validation';
+import { forgotPasswordSchema } from 'utils/validation';
+import { FormItem, Form, Button, Input } from 'components';
 import './ForgotPassword.scss';
+import type { ForgotPassword } from 'types/auth';
 
 const ForgotPasswordPage = () => {
   const navigate = useNavigate();
   const [forgotPassword, { isLoading }] = useForgotPasswordMutation();
+  const formRef = useRef<UseFormReturn | null>(null);
 
-  const onSubmit = async (data: ForgotPasswordFormData) => {
+  const onSubmit = async () => {
     try {
-      const result = await forgotPassword({
-        email: data.email,
-      }).unwrap();
+      const data = formRef.current?.getValues();
+      const submitData: ForgotPassword = {
+        email: data?.email,
+      };
+      const result = await forgotPassword(submitData).unwrap();
 
       if (result.success === true) {
-        navigate(`/reset-link?email=${encodeURIComponent(data.email)}`);
+        navigate(`/reset-link?email=${encodeURIComponent(data?.email)}`);
       }
     } catch {
       // Errors are automatically handled by baseQuery
@@ -29,7 +32,7 @@ const ForgotPasswordPage = () => {
     <div className="forgot-password-card">
       <h2 className="forgot-password-title">Forgot Password?</h2>
 
-      <Form onSubmit={onSubmit} schema={forgotPasswordSchema}>
+      <Form ref={formRef} onSubmit={onSubmit} schema={forgotPasswordSchema}>
         <FormItem label="Email" required name="email">
           <Input size="large" type="email" placeholder="Enter your email" />
         </FormItem>

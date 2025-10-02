@@ -1,18 +1,18 @@
+import { useEffect, useRef } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
-import { useEffect } from 'react';
+import type { UseFormReturn } from 'react-hook-form';
 import toast from 'react-hot-toast';
-import Input from 'components/Input';
-import Button from 'components/Button';
-import Form from 'components/Form';
-import FormItem from 'components/FormItem';
 import { useResetPasswordMutation } from 'api/authApi';
-import { resetPasswordSchema, type ResetPasswordFormData } from 'utils/validation';
+import { resetPasswordSchema } from 'utils/validation';
+import { Button, Input, Form, FormItem } from 'components';
 import './ResetPassword.scss';
+import type { ResetPassword } from 'types/auth';
 
 const ResetPasswordPage = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const [resetPassword, { isLoading }] = useResetPasswordMutation();
+  const formRef = useRef<UseFormReturn | null>(null);
 
   const token = searchParams.get('reset_password_token');
 
@@ -23,18 +23,20 @@ const ResetPasswordPage = () => {
     }
   }, [token, navigate]);
 
-  const onSubmit = async (data: ResetPasswordFormData) => {
+  const onSubmit = async () => {
     try {
+      const data = formRef.current?.getValues();
+      const submitData: ResetPassword = {
+        password: data?.password,
+        passwordConfirmation: data?.confirmPassword,
+        token: token ?? undefined,
+      };
       if (!token) {
         toast.error('Invalid reset link. Please request a new password reset.');
         return;
       }
 
-      const result = await resetPassword({
-        password: data.password,
-        password_confirmation: data.confirmPassword,
-        token: token,
-      }).unwrap();
+      const result = await resetPassword(submitData).unwrap();
 
       if (result.success === true) {
         toast.success('Password reset successfully! You can now log in with your new password.');
@@ -51,7 +53,7 @@ const ResetPasswordPage = () => {
     <div className="reset-password-card">
       <h2 className="reset-password-title">Set new password</h2>
 
-      <Form onSubmit={onSubmit} schema={resetPasswordSchema}>
+      <Form ref={formRef} onSubmit={onSubmit} schema={resetPasswordSchema}>
         <FormItem label="Password" required name="password">
           <Input size="large" type="password" placeholder="Enter your password" />
         </FormItem>

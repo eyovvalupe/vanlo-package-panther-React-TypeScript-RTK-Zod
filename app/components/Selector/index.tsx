@@ -20,6 +20,7 @@ interface SelectorProps {
   error?: boolean;
   name?: string;
   id?: string;
+  radius?: boolean;
 }
 
 const Selector = forwardRef<HTMLInputElement, SelectorProps>(
@@ -35,6 +36,7 @@ const Selector = forwardRef<HTMLInputElement, SelectorProps>(
       error = false,
       name,
       id,
+      radius,
       ...rest
     },
     ref
@@ -123,7 +125,12 @@ const Selector = forwardRef<HTMLInputElement, SelectorProps>(
           {...rest}
         />
 
-        <div className="selector-trigger" onClick={handleToggle}>
+        <div
+          className={clsx('selector-trigger', {
+            'custom-selector-radius': radius,
+          })}
+          onClick={handleToggle}
+        >
           <span
             className={clsx('selector-value', {
               'selector-value--placeholder': !selectedOption,
