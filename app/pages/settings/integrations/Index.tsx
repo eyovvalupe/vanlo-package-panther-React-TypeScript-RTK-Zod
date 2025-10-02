@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Grid } from '@mui/material';
 import { useNavigate } from 'react-router';
 import { useGetConnectionListMutation } from 'api/connectionApi';
+import { useGetShopListMutation } from 'api/connectionApi';
 import { useSelector } from 'react-redux';
 import type { RootState } from 'store';
 import Avatar from 'components/Avatar';
@@ -31,6 +32,7 @@ const Integrations = () => {
   const navigate = useNavigate();
   const [getConnectionList] = useGetConnectionListMutation();
   const [deleteConnection, { isLoading }] = useDeleteConnectionMutation();
+  const [getShopList] = useGetShopListMutation();
   const [loadingIntegration, setLoadingIntegration] = useState<string | null>(null);
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const [updateShopList] = useUpdateShopListMutation();
@@ -114,6 +116,11 @@ const Integrations = () => {
 
   const [showShareModal, setShowShareModal] = useState(false);
 
+  useEffect(() => {
+    getShopList();
+    getConnectionList();
+  }, [getShopList, getConnectionList]);
+
   const handleMenuOpen = (event: React.MouseEvent<HTMLElement>, integrationId: string) => {
     setAnchorEl(event.currentTarget);
     setSelectedIntegration(integrationId);
@@ -155,7 +162,7 @@ const Integrations = () => {
     if (integration?.disabled) return; // Prevent action if disabled
 
     const data = shopList.filter((shop) => shop?.toLowerCase() !== selectedIntegration?.toLowerCase());
-    updateShopList({ shop_list: data ?? [] }).unwrap();
+    updateShopList({ shopList: data ?? [] }).unwrap();
     handleMenuClose();
   };
 

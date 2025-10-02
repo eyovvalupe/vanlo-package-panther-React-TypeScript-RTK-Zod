@@ -2,7 +2,8 @@ import { useEffect, useState, useRef } from 'react';
 import { Grid } from '@mui/material';
 import Avatar from 'components/Avatar';
 import { useNavigate, useParams } from 'react-router';
-import { useUpdateConnectionMutation, type UpdateConnectionRequest } from 'api/connectionApi';
+import { useUpdateConnectionMutation } from 'api/connectionApi';
+import { useGetConnectionListMutation } from 'api/connectionApi';
 import { useSelector } from 'react-redux';
 import type { RootState } from 'store';
 import { Form, FormItem, Input, Checkbox, Button } from 'components';
@@ -10,15 +11,21 @@ import type { UseFormReturn } from 'react-hook-form';
 import Select from 'components/Selector';
 import './Edit.scss';
 import toast from 'react-hot-toast';
+import type { UpdateConnection } from 'types/settings';
 
 const EditIntegration = () => {
   const navigate = useNavigate();
   const [updateConnection, { isLoading }] = useUpdateConnectionMutation();
+  const [getConnectionList] = useGetConnectionListMutation();
   const connectionList = useSelector((state: RootState) => state.connection.shopConnection);
   const { id } = useParams();
   const formRef = useRef<UseFormReturn | null>(null);
   const integration = connectionList.find((connection) => connection?.shop?.toLowerCase() === id?.toLowerCase());
   const [errors, setErrors] = useState<Record<string, string>>({});
+
+  useEffect(() => {
+    getConnectionList();
+  }, [getConnectionList]);
 
   useEffect(() => {
     formRef.current?.reset({
@@ -115,17 +122,17 @@ const EditIntegration = () => {
         rubber_stamp_3: formData?.rubberStamp3,
       }).filter(([, value]) => value !== '' && value !== null && value !== undefined)
     );
-    const data: UpdateConnectionRequest = {
+    const data: UpdateConnection = {
       id: integration?.id,
       credentials,
       internal: {},
       options,
       shop: id!,
-      shop_connection: {
+      shopConnection: {
         credentials,
         internal: {},
         options,
-        shop: id,
+        shop: id || '',
       },
     };
     await updateConnection(data)

@@ -114,7 +114,7 @@ const Connect = () => {
       };
       await createConnection({
         ...data,
-        shop_connection: data,
+        shopConnection: data,
       })
         .unwrap()
         .then((res) => {
