@@ -32,6 +32,7 @@ interface InitialState {
     person: object | null;
     tosToAccept: boolean;
     isOnboard: boolean;
+    unconfirmed_email: string | null;
   };
   settings: GetSettingsResponse;
 }
@@ -64,6 +65,7 @@ const initialState: InitialState = {
     person: null,
     tosToAccept: false,
     isOnboard: false,
+    unconfirmed_email: null,
   },
   settings: {},
 };
@@ -105,6 +107,7 @@ const authSlice = createSlice({
         person: payload.person,
         tosToAccept: payload.tos_to_accept,
         isOnboard: payload.is_onboard,
+        unconfirmed_email: payload.unconfirmed_email,
       };
     });
 
@@ -164,6 +167,7 @@ const authSlice = createSlice({
         person: payload.user.person,
         tosToAccept: payload.user.tos_to_accept,
         isOnboard: payload.user.is_onboard,
+        unconfirmed_email: payload.user.unconfirmed_email,
       };
     });
 

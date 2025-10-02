@@ -1,11 +1,8 @@
 import { createApi } from '@reduxjs/toolkit/query/react';
 import { baseQuery } from './baseQuery';
-
-// Types for authentication requests and responses
-export interface LoginRequest {
-  email: string;
-  password: string;
-}
+import type { Login, Signup, Onboarding, ForgotPassword, ResetPassword, GoogleLogin, VerifyEmail } from 'types/auth';
+import type { UpdateSettings, ChangeUserInfo } from 'types/settings';
+// Types for authentication responses
 
 export interface LoginResponse {
   success: boolean;
@@ -19,29 +16,12 @@ export interface LoginResponse {
   errors?: string[];
 }
 
-export interface SignupRequest {
-  email: string;
-  password: string;
-  name: string;
-  accept_terms_and_conditions: boolean;
-}
-
 export interface SignupResponse {
   success: boolean;
   message: string;
   errors?: {
     [key: string]: string[];
   };
-}
-
-export interface OnboardingRequest {
-  phone?: string;
-  address?: string;
-  address_2?: string;
-  city?: string;
-  state?: string;
-  zipcode?: string;
-  use_as_return_address?: boolean;
 }
 
 export interface OnboardingResponse {
@@ -58,36 +38,16 @@ export interface OnboardingResponse {
   };
 }
 
-export interface ForgotPasswordRequest {
-  email: string;
-}
-
 export interface ForgotPasswordResponse {
   success: boolean;
   message?: string;
   errors?: string[];
 }
 
-export interface ResetPasswordRequest {
-  password_confirmation: string;
-  password: string;
-  token?: string; // Reset token from email link
-}
-
 export interface ResetPasswordResponse {
   success: boolean;
   message?: string;
   errors?: string[];
-}
-
-export interface GoogleLoginRequest {
-  credential: string; // Google access token
-  userInfo?: {
-    id: string;
-    email: string;
-    name: string;
-    picture?: string;
-  };
 }
 
 export interface GoogleLoginResponse {
@@ -106,34 +66,15 @@ export interface GoogleLoginResponse {
   errors?: string[];
 }
 
-export interface VerifyEmailRequest {
-  confirmation_token: string;
-}
-
 export interface VerifyEmailResponse {
   success: boolean;
   message: string;
-}
-
-export interface UpdateSettingsRequest {
-  label_size?: string;
-  label_filetype?: string;
-  packing_lists?: string;
-  spreadsheet_export?: string;
-  address_correction?: string;
 }
 
 export interface UpdateSettingsResponse {
   success: boolean;
   message: string;
   settings: GetSettingsResponse;
-}
-
-export interface ChangeUserInfoRequest {
-  email: string;
-  first_name: string;
-  last_name: string;
-  password: string;
 }
 
 export interface ChangeUserInfoResponse {
@@ -166,6 +107,7 @@ export interface GetCurrentUserResponse {
   person: object | null;
   tos_to_accept: boolean;
   is_onboard: boolean;
+  unconfirmed_email: string | null;
 }
 
 export type SettingType = 'boolean' | 'string' | 'integer';
@@ -186,7 +128,7 @@ export const authApi = createApi({
   tagTypes: ['User'],
   endpoints: (builder) => ({
     // Login endpoint
-    login: builder.mutation<LoginResponse, LoginRequest>({
+    login: builder.mutation<LoginResponse, Login>({
       query: (credentials) => ({
         url: '/users/sign_in',
         method: 'POST',
@@ -205,27 +147,40 @@ export const authApi = createApi({
     }),
 
     // Signup endpoint
-    signup: builder.mutation<SignupResponse, SignupRequest>({
+    signup: builder.mutation<SignupResponse, Signup>({
       query: (userData) => ({
         url: '/users/sign_up',
         method: 'POST',
-        body: userData,
+        body: {
+          email: userData.email,
+          password: userData.password,
+          name: userData.name,
+          accept_terms_and_conditions: userData.acceptTermsAndConditions,
+        },
       }),
       invalidatesTags: ['User'],
     }),
 
     // Onboarding endpoint
-    onboarding: builder.mutation<OnboardingResponse, OnboardingRequest>({
+    onboarding: builder.mutation<OnboardingResponse, Onboarding>({
       query: (data) => ({
         url: '/users/onboarding',
         method: 'POST',
-        body: data,
+        body: {
+          phone_number: data.phoneNumber,
+          address: data.address,
+          address_2: data.address2,
+          city: data.city,
+          state: data.state,
+          zipcode: data.zipcode,
+          use_as_return_address: data.useAsReturnAddress,
+        },
       }),
       invalidatesTags: ['User'],
     }),
 
     // Forgot password endpoint
-    forgotPassword: builder.mutation<ForgotPasswordResponse, ForgotPasswordRequest>({
+    forgotPassword: builder.mutation<ForgotPasswordResponse, ForgotPassword>({
       query: (data) => ({
         url: '/users/password',
         method: 'POST',
@@ -238,13 +193,13 @@ export const authApi = createApi({
     }),
 
     // Reset password endpoint
-    resetPassword: builder.mutation<ResetPasswordResponse, ResetPasswordRequest>({
+    resetPassword: builder.mutation<ResetPasswordResponse, ResetPassword>({
       query: (data) => ({
         url: '/users/password',
         method: 'PUT',
         body: {
           user: {
-            password_confirmation: data.password_confirmation,
+            password_confirmation: data.passwordConfirmation,
             password: data.password,
             reset_password_token: data.token,
           },
@@ -253,7 +208,7 @@ export const authApi = createApi({
     }),
 
     // Google login endpoint
-    googleLogin: builder.mutation<GoogleLoginResponse, GoogleLoginRequest>({
+    googleLogin: builder.mutation<GoogleLoginResponse, GoogleLogin>({
       query: (data) => ({
         url: '/users/google_sign_in',
         method: 'POST',
@@ -266,46 +221,61 @@ export const authApi = createApi({
     }),
 
     //Verify Email registerd
-    verifyEmail: builder.mutation<VerifyEmailResponse, VerifyEmailRequest>({
+    verifyEmail: builder.mutation<VerifyEmailResponse, VerifyEmail>({
       query: (data) => ({
         url: '/users/confirmation',
         method: 'POST',
         body: {
-          confirmation_token: data.confirmation_token,
+          confirmation_token: data.confirmationToken,
         },
       }),
       invalidatesTags: ['User'],
     }),
 
-    updateSettings: builder.mutation<UpdateSettingsResponse, UpdateSettingsRequest>({
+    updateSettings: builder.mutation<UpdateSettingsResponse, UpdateSettings>({
       query: (data) => ({
         url: '/dashboard/user/settings',
         method: 'PATCH',
         body: {
           settings: {
-            label_layout: data.label_size,
-            label_format: data.label_filetype,
-            packing_gift: data.packing_lists,
-            spreadsheet_export_format: data.spreadsheet_export,
-            automatic_address_correction: data.address_correction,
+            label_layout: data.labelSize,
+            label_format: data.labelFiletype,
+            packing_gift: data.packingLists,
+            spreadsheet_export_format: data.spreadsheetExport,
+            automatic_address_correction: data.addressCorrection,
           },
         },
       }),
       invalidatesTags: ['User'],
     }),
 
-    changeUserInfo: builder.mutation<ChangeUserInfoResponse, ChangeUserInfoRequest>({
-      query: (data) => ({
-        url: '/dashboard/user',
-        method: 'PATCH',
-        body: {
-          user: {
-            name: data.first_name + ' ' + data.last_name,
+    changeUserInfo: builder.mutation<ChangeUserInfoResponse, ChangeUserInfo>({
+      query: (data) => {
+        let body: Record<string, unknown> = {};
+
+        if ('email' in data && 'password' in data) {
+          // Case 1: update email/password
+          body = {
             email: data.email,
             password: data.password,
-          },
-        },
-      }),
+          };
+        } else if ('firstName' in data && 'lastName' in data) {
+          // Case 2: update name
+          body = {
+            name: `${data.firstName} ${data.lastName}`,
+          };
+        } else {
+          body = {
+            email: data.email,
+          };
+        }
+
+        return {
+          url: '/dashboard/user',
+          method: 'PATCH',
+          body: { user: body },
+        };
+      },
       invalidatesTags: ['User'],
     }),
 

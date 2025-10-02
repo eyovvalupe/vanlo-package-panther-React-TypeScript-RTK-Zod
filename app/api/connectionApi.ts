@@ -1,5 +1,6 @@
 import { createApi } from '@reduxjs/toolkit/query/react';
 import { baseQuery } from './baseQuery';
+import type { CreateConnection, UpdateConnection, DeleteConnection, UpdateShopList } from 'types/settings';
 
 export interface GetConnectionListResponse {
   id: number;
@@ -24,25 +25,10 @@ export interface GetConnectionListResponse {
   shop_orders_count: number;
 }
 
-export interface CreateConnectionRequest {
-  credentials: object;
-  shop: string;
-  shop_connection: object;
-}
-
 export interface CreateConnectionResponse {
   success: boolean;
   message: string;
   shop_connection: object;
-}
-
-export interface UpdateConnectionRequest {
-  id: number | undefined;
-  credentials: object;
-  shop: string;
-  shop_connection: object;
-  internal: object;
-  options: object;
 }
 
 export interface UpdateConnectionResponse {
@@ -53,14 +39,6 @@ export interface UpdateConnectionResponse {
 
 export interface DeleteConnectionResponse {
   success: boolean;
-}
-
-export interface DeleteConnectionResquest {
-  id: number;
-}
-
-export interface UpdateShopListRequest {
-  shop_list: Array<string>;
 }
 
 export interface UpdateShopListResponse {
@@ -79,21 +57,36 @@ export const connectionApi = createApi({
         method: 'GET',
       }),
     }),
-    createConnection: builder.mutation<CreateConnectionResponse, CreateConnectionRequest>({
+    createConnection: builder.mutation<CreateConnectionResponse, CreateConnection>({
       query: (data) => ({
         url: '/dashboard/shop_connections',
         method: 'POST',
-        body: data,
+        body: {
+          shop: data.shop,
+          credentials: data.credentials,
+          shop_connection: data.shopConnection,
+        },
       }),
     }),
-    updateConnection: builder.mutation<UpdateConnectionResponse, UpdateConnectionRequest>({
+    updateConnection: builder.mutation<UpdateConnectionResponse, UpdateConnection>({
       query: ({ id, ...data }) => ({
         url: `/dashboard/shop_connections/${id}`,
         method: 'PATCH',
-        body: data,
+        body: {
+          credentials: data.credentials,
+          internal: data.internal,
+          options: data.options,
+          shop: data.shop,
+          shop_connection: {
+            credentials: data.shopConnection.credentials,
+            internal: data.shopConnection.internal,
+            options: data.shopConnection.options,
+            shop: data.shopConnection.shop,
+          },
+        },
       }),
     }),
-    deleteConnection: builder.mutation<DeleteConnectionResponse, DeleteConnectionResquest>({
+    deleteConnection: builder.mutation<DeleteConnectionResponse, DeleteConnection>({
       query: ({ id }) => ({
         url: `/dashboard/shop_connections/${id}`,
         method: 'DELETE',
@@ -105,12 +98,12 @@ export const connectionApi = createApi({
         method: 'GET',
       }),
     }),
-    updateShopList: builder.mutation<UpdateShopListResponse, UpdateShopListRequest>({
+    updateShopList: builder.mutation<UpdateShopListResponse, UpdateShopList>({
       query: (data) => ({
         url: '/dashboard/shop_connections/shop_list',
         method: 'POST',
         body: {
-          shop_list: data.shop_list,
+          shop_list: data.shopList,
         },
       }),
     }),

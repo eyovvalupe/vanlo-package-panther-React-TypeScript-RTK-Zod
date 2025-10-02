@@ -1,21 +1,28 @@
 // services/paymentMethodsApi.ts
 import { createApi } from '@reduxjs/toolkit/query/react';
 import { baseQuery } from './baseQuery';
+import type { CreatePaymentMethod, CreatePaymentMethodResponse, LinkTokenResponse } from 'types/payment';
 
-export interface CreatePaymentMethodResponse {
+// Raw API response (snake_case)
+export interface CreatePaymentMethodApiResponse {
   success: boolean;
   message: string;
-  payment_method: object;
+  payment_method: {
+    id: number;
+    created_at: string;
+    card_type: string;
+    // add more fields if your API returns them
+  };
 }
 
-export interface CreatePaymentMethodRequest {
-  payment_method: {
-    type: 'BankCard' | 'BankAccount';
-    stripe_source_id?: string; // for card
-    account_number?: string; // for bank
-    routing_number?: string; // for bank
-    external?: boolean;
-  };
+// Raw API response (snake_case)
+export interface LinkTokenApiResponse {
+  link_token: string;
+  user: object;
+  client_name: string;
+  products: Array<string>;
+  country_codes: Array<string>;
+  language: string;
 }
 
 export const paymentMethodsApi = createApi({
@@ -24,18 +31,73 @@ export const paymentMethodsApi = createApi({
   tagTypes: ['PaymentMethod'],
 
   endpoints: (builder) => ({
-    createPaymentMethod: builder.mutation<CreatePaymentMethodResponse, CreatePaymentMethodRequest>({
-      query: (data) => ({
-        url: '/dashboard/payment_methods',
-        method: 'POST',
-        body: data,
+    createPaymentMethod: builder.mutation<CreatePaymentMethodResponse, CreatePaymentMethod>({
+      query: (data) => {
+        const { paymentMethod } = data;
+
+        let body: {
+          payment_method:
+            | {
+                type: 'BankCard';
+                stripe_source_id: string;
+                name?: string;
+                external?: boolean;
+              }
+            | {
+                type: 'BankAccount';
+                name: string;
+                account_number?: string;
+                routing_number?: string;
+                plaid_token?: string;
+                plaid_id?: string;
+                external?: boolean;
+              };
+        };
+
+        if (paymentMethod.type === 'BankCard') {
+          body = {
+            payment_method: {
+              type: 'BankCard',
+              stripe_source_id: paymentMethod.stripeSourceId,
+              name: paymentMethod.name,
+              external: paymentMethod.external,
+            },
+          };
+        } else {
+          body = {
+            payment_method: {
+              type: 'BankAccount',
+              name: paymentMethod.name,
+              account_number: paymentMethod.accountNumber,
+              routing_number: paymentMethod.routingNumber,
+              plaid_token: paymentMethod.plaidToken,
+              plaid_id: paymentMethod.plaidId,
+              external: paymentMethod.external,
+            },
+          };
+        }
+
+        return {
+          url: '/dashboard/payment_methods',
+          method: 'POST',
+          body,
+        };
+      },
+      transformResponse: (response: CreatePaymentMethodApiResponse) => ({
+        success: response.success,
+        message: response.message,
+        paymentMethod: {
+          id: response.payment_method.id,
+          createdAt: response.payment_method.created_at,
+          cardType: response.payment_method.card_type,
+        },
       }),
       invalidatesTags: ['PaymentMethod'],
     }),
 
-    // listPaymentMethods: builder.query<any, void>({
+    // listPaymentMethods: builder.mutation<LinkTokenResponse, void>({
     //   query: () => "/payment_methods",
-    //   providesTags: ["PaymentMethod"],
+    //   invalidatesTags: ["PaymentMethod"],
     // }),
 
     // verifyPaymentMethod: builder.mutation<any, { id: string; amounts: number[] }>({
@@ -47,18 +109,26 @@ export const paymentMethodsApi = createApi({
     //   invalidatesTags: ["PaymentMethod"],
     // }),
 
-    // linkToken: builder.mutation<any, void>({
-    //   query: () => ({
-    //     url: "/payment_methods/link_token",
-    //     method: "POST",
-    //   }),
-    // }),
+    linkToken: builder.mutation<LinkTokenResponse, void>({
+      query: () => ({
+        url: '/dashboard/payment_methods/link_token',
+        method: 'POST',
+      }),
+      transformResponse: (res: LinkTokenApiResponse) => ({
+        linkToken: res.link_token,
+        user: res.user,
+        clientName: res.client_name,
+        products: res.products,
+        countryCodes: res.country_codes,
+        language: res.language,
+      }),
+    }),
   }),
 });
 
 export const {
   useCreatePaymentMethodMutation,
-  // useListPaymentMethodsQuery,
+  // useListPaymentMethodsMutation,
   // useVerifyPaymentMethodMutation,
-  // useLinkTokenMutation,
+  useLinkTokenMutation,
 } = paymentMethodsApi;
