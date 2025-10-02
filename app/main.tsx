@@ -1,51 +1,77 @@
-import { Outlet } from 'react-router';
-import { GoogleOAuthProvider } from '@react-oauth/google';
-import { Toaster } from 'react-hot-toast';
-import './styles/global.css';
-import { useGetCurrentUserMutation, useGetSettingsMutation } from 'api/authApi';
-import { useGetConnectionListMutation, useGetShopListMutation } from 'api/connectionApi';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useCallback } from 'react';
 import { useSelector } from 'react-redux';
-import type { RootState } from 'store';
+import { Outlet, Navigate, useLocation } from 'react-router';
+import { useGetCurrentUserMutation, useVerifyEmailMutation } from 'api/authApi';
+import { GoogleOAuthProvider } from '@react-oauth/google';
 import LoadingSpinner from 'components/LoadingSpinner';
+import { Toaster } from 'react-hot-toast';
+import toast from 'react-hot-toast';
+import type { RootState } from 'store';
+import './styles/global.css';
 
 const Main = () => {
   const hasInitialized = useRef(false);
+  const confirmationTokenProcessed = useRef(false);
   const token = useSelector((state: RootState) => state.auth.token);
+  const location = useLocation();
   const [getCurrentUser] = useGetCurrentUserMutation();
-  const [getConnectionList] = useGetConnectionListMutation();
-  const [getSettings] = useGetSettingsMutation();
-  const [getShopList] = useGetShopListMutation();
+  const [verifyEmail] = useVerifyEmailMutation();
   const [loaded, setLoaded] = useState<{ [key: string]: boolean }>({});
+
+  const initializeState = useCallback(() => {
+    getCurrentUser()
+      .unwrap()
+      .then(() => {
+        setLoaded((prev) => ({ ...prev, getCurrentUser: true }));
+      });
+  }, [getCurrentUser]);
+
+  // Handle confirmation token from URL
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const confirmationToken = params.get('confirmation_token');
+
+    if (confirmationToken && !confirmationTokenProcessed.current) {
+      confirmationTokenProcessed.current = true;
+
+      const handleEmailVerification = async () => {
+        try {
+          const result = await verifyEmail({ confirmationToken: confirmationToken }).unwrap();
+
+          if (result.success) {
+            toast.success(result.message || 'Email verified successfully!');
+          } else {
+            toast.error(result.message || 'Email verification failed');
+          }
+
+          // Remove the confirmation_token from URL after processing
+          const newUrl = new URL(window.location.href);
+          newUrl.searchParams.delete('confirmation_token');
+          window.history.replaceState({}, '', newUrl.toString());
+        } catch (error) {
+          console.error('Email verification failed:', error);
+          toast.error('Email verification failed. Please try again.');
+        }
+      };
+
+      handleEmailVerification();
+      initializeState();
+    }
+  }, [verifyEmail, initializeState]);
 
   useEffect(() => {
     if (!hasInitialized.current && token) {
       hasInitialized.current = true;
-
-      getCurrentUser()
-        .unwrap()
-        .then(() => {
-          setLoaded((prev) => ({ ...prev, getCurrentUser: true }));
-        });
-      getConnectionList()
-        .unwrap()
-        .then(() => {
-          setLoaded((prev) => ({ ...prev, getConnectionList: true }));
-        });
-      getSettings()
-        .unwrap()
-        .then(() => {
-          setLoaded((prev) => ({ ...prev, getSettings: true }));
-        });
-      getShopList()
-        .unwrap()
-        .then(() => {
-          setLoaded((prev) => ({ ...prev, getShopList: true }));
-        });
+      initializeState();
     }
-  }, [token, getCurrentUser, getConnectionList, getSettings, getShopList]);
+  }, [token, initializeState]);
 
-  const allApisLoaded = loaded.getCurrentUser && loaded.getConnectionList && loaded.getSettings && loaded.getShopList;
+  const allApisLoaded = !token || loaded.getCurrentUser;
+
+  // Redirect to login if no token and on root path
+  if (!token && location.pathname === '/') {
+    return <Navigate to="/login" replace />;
+  }
 
   const mainField = (
     <GoogleOAuthProvider clientId={import.meta.env.VITE_GOOGLE_CLIENT_ID || ''}>
