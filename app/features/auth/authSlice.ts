@@ -1,6 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit';
 import { authApi } from 'api/authApi';
-import type { GetSettingsResponse } from 'api/authApi';
+import type { GetCurrentUser, GetSettings } from 'types/auth';
 
 const TOKEN_KEY = 'PACKAGE-PANTHER-X-API-TOKEN';
 
@@ -8,33 +8,8 @@ interface InitialState {
   token: string | null;
   isOnboarding: boolean;
   messages: { [key: string]: string };
-  user: {
-    id: number;
-    publicId: string;
-    isPrimary: boolean;
-    name: string;
-    email: string;
-    phone: string;
-    billingEqContact: string;
-    settings: object;
-    keys: {
-      stripe: {
-        pk: string;
-      };
-      plaid: {
-        pk: string;
-        env: string;
-      };
-    };
-    externallyBilled: boolean | null;
-    salesChannel: string | null;
-    billingType: string | null;
-    person: object | null;
-    tosToAccept: boolean;
-    isOnboard: boolean;
-    unconfirmed_email: string | null;
-  };
-  settings: GetSettingsResponse;
+  user: GetCurrentUser;
+  settings: GetSettings;
 }
 
 const initialState: InitialState = {
@@ -65,7 +40,7 @@ const initialState: InitialState = {
     person: null,
     tosToAccept: false,
     isOnboard: false,
-    unconfirmed_email: null,
+    unconfirmedEmail: null,
   },
   settings: {},
 };
@@ -82,15 +57,15 @@ const authSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder.addMatcher(authApi.endpoints.getCurrentUser.matchFulfilled, (state, { payload }) => {
-      state.isOnboarding = payload.is_onboard ?? false;
+      state.isOnboarding = payload.isOnboard ?? false;
       state.user = {
         id: payload.id,
-        publicId: payload.public_id,
-        isPrimary: payload.is_primary,
+        publicId: payload.publicId,
+        isPrimary: payload.isPrimary,
         name: payload.name,
         email: payload.email,
         phone: payload.phone,
-        billingEqContact: payload.billing_eq_contact,
+        billingEqContact: payload.billingEqContact,
         settings: payload.settings,
         keys: {
           stripe: {
@@ -101,13 +76,13 @@ const authSlice = createSlice({
             env: payload.keys.plaid.env,
           },
         },
-        externallyBilled: payload.externally_billed,
-        salesChannel: payload.sales_channel,
-        billingType: payload.billing_type,
+        externallyBilled: payload.externallyBilled,
+        salesChannel: payload.salesChannel,
+        billingType: payload.billingType,
         person: payload.person,
-        tosToAccept: payload.tos_to_accept,
-        isOnboard: payload.is_onboard,
-        unconfirmed_email: payload.unconfirmed_email,
+        tosToAccept: payload.tosToAccept,
+        isOnboard: payload.isOnboard,
+        unconfirmedEmail: payload.unconfirmedEmail,
       };
     });
 
@@ -116,8 +91,8 @@ const authSlice = createSlice({
     });
 
     builder.addMatcher(authApi.endpoints.login.matchFulfilled, (state, { payload }) => {
-      state.token = payload.data.api_token ?? null;
-      state.isOnboarding = payload.data.is_onboard ?? false;
+      state.token = payload.data.apiToken ?? null;
+      state.isOnboarding = payload.data.isOnboard ?? false;
 
       if (typeof window !== 'undefined' && state.token !== null) {
         localStorage.setItem(TOKEN_KEY, state.token);
@@ -125,8 +100,8 @@ const authSlice = createSlice({
     });
 
     builder.addMatcher(authApi.endpoints.googleLogin.matchFulfilled, (state, { payload }) => {
-      state.token = payload.data.api_token ?? null;
-      state.isOnboarding = payload.data.is_onboard ?? false;
+      state.token = payload.data.apiToken ?? null;
+      state.isOnboarding = payload.data.isOnboard ?? false;
 
       if (typeof window !== 'undefined' && state.token !== null) {
         localStorage.setItem(TOKEN_KEY, state.token);
@@ -134,8 +109,8 @@ const authSlice = createSlice({
     });
 
     builder.addMatcher(authApi.endpoints.onboarding.matchFulfilled, (state, { payload }) => {
-      state.token = payload.data.api_token ?? null;
-      state.isOnboarding = payload.data.is_onboard ?? false;
+      state.token = payload.data.apiToken ?? null;
+      state.isOnboarding = payload.data.isOnboard ?? false;
 
       if (typeof window !== 'undefined' && state.token !== null) {
         localStorage.setItem(TOKEN_KEY, state.token);
@@ -145,12 +120,12 @@ const authSlice = createSlice({
     builder.addMatcher(authApi.endpoints.changeUserInfo.matchFulfilled, (state, { payload }) => {
       state.user = state.user = {
         id: payload.user.id,
-        publicId: payload.user.public_id,
-        isPrimary: payload.user.is_primary,
+        publicId: payload.user.publicId,
+        isPrimary: payload.user.isPrimary,
         name: payload.user.name,
         email: payload.user.email,
         phone: payload.user.phone,
-        billingEqContact: payload.user.billing_eq_contact,
+        billingEqContact: payload.user.billingEqContact,
         settings: payload.user.settings,
         keys: {
           stripe: {
@@ -161,35 +136,35 @@ const authSlice = createSlice({
             env: payload.user.keys.plaid.env,
           },
         },
-        externallyBilled: payload.user.externally_billed,
-        salesChannel: payload.user.sales_channel,
-        billingType: payload.user.billing_type,
+        externallyBilled: payload.user.externallyBilled,
+        salesChannel: payload.user.salesChannel,
+        billingType: payload.user.billingType,
         person: payload.user.person,
-        tosToAccept: payload.user.tos_to_accept,
-        isOnboard: payload.user.is_onboard,
-        unconfirmed_email: payload.user.unconfirmed_email,
+        tosToAccept: payload.user.tosToAccept,
+        isOnboard: payload.user.isOnboard,
+        unconfirmedEmail: payload.user.unconfirmedEmail,
       };
     });
 
     builder.addMatcher(authApi.endpoints.getSettings.matchFulfilled, (state, { payload }) => {
       state.settings = {
         ...state.settings,
-        labelLayout: payload.label_layout,
-        labelFormat: payload.label_format,
-        packingGift: payload.packing_gift,
-        spreadsheetExportFormat: payload.spreadsheet_export_format,
-        automaticAddressCorrection: payload.automatic_address_correction,
+        labelLayout: payload.labelLayout,
+        labelFormat: payload.labelFormat,
+        packingGift: payload.packingGift,
+        spreadsheetExportFormat: payload.spreadsheetExportFormat,
+        automaticAddressCorrection: payload.automaticAddressCorrection,
       };
     });
 
     builder.addMatcher(authApi.endpoints.updateSettings.matchFulfilled, (state, { payload }) => {
       state.settings = {
         ...state.settings,
-        labelLayout: payload.settings.label_layout,
-        labelFormat: payload.settings.label_format,
-        packingGift: payload.settings.packing_gift,
-        spreadsheetExportFormat: payload.settings.spreadsheet_export_format,
-        automaticAddressCorrection: payload.settings.automatic_address_correction,
+        labelLayout: payload.settings.labelLayout,
+        labelFormat: payload.settings.labelFormat,
+        packingGift: payload.settings.packingGift,
+        spreadsheetExportFormat: payload.settings.spreadsheetExportFormat,
+        automaticAddressCorrection: payload.settings.automaticAddressCorrection,
       };
     });
   },

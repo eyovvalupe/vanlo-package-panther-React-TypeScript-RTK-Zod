@@ -25,12 +25,12 @@ interface ShopConnection {
 }
 
 interface InitialState {
-  shopConnection: ShopConnection[];
+  shopConnections: ShopConnection[];
   shopList: Array<string>;
 }
 
 const initialState: InitialState = {
-  shopConnection: [],
+  shopConnections: [],
   shopList: [],
 };
 
@@ -39,34 +39,34 @@ const shopConnectionSlice = createSlice({
   initialState,
   reducers: {
     reset: (state) => {
-      state.shopConnection = [];
+      state.shopConnections = [];
       state.shopList = [];
     },
   },
   extraReducers: (builder) => {
     builder.addMatcher(connectionApi.endpoints.getConnectionList.matchFulfilled, (state, { payload }) => {
-      state.shopConnection = payload.map(
+      state.shopConnections = payload.map(
         (item): ShopConnection => ({
           id: item.id,
           shop: item.shop,
           credentials: {
             shop: item.credentials.shop,
             domain: item.credentials.domain,
-            clientId: item.credentials.client_id,
-            clientSecret: item.credentials.client_secret,
-            apiPath: item.credentials.api_path,
-            accessToken: item.credentials.access_token,
+            clientId: item.credentials.clientId,
+            clientSecret: item.credentials.clientSecret,
+            apiPath: item.credentials.apiPath,
+            accessToken: item.credentials.accessToken,
             key: item.credentials.key,
             secret: item.credentials.secret,
           },
           options: {
-            statusToImport: item.options.status_to_import,
-            rubberStamp1: item.options.rubber_stamp_1,
-            rubberStamp2: item.options.rubber_stamp_2,
-            rubberStamp3: item.options.rubber_stamp_3,
+            statusToImport: item.options.statusToImport,
+            rubberStamp1: item.options.rubberStamp1,
+            rubberStamp2: item.options.rubberStamp2,
+            rubberStamp3: item.options.rubberStamp3,
           },
           internal: item.internal,
-          shopOrdersCount: item.shop_orders_count,
+          shopOrdersCount: item.shopOrdersCount,
         })
       );
     });
