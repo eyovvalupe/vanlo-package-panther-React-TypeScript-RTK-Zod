@@ -8,7 +8,7 @@ import type { RootState } from 'store';
 import { useChangeUserInfoMutation, useForgotPasswordMutation } from 'api/authApi';
 import toast from 'react-hot-toast';
 import './Account.scss';
-import { Button, Form, FormItem, Input } from 'components';
+import { Button, Form, FormItem, Input, useNotificationHelpers } from 'components';
 import ArrowBack from 'assets/icons/ArrowBack.svg';
 import { Switch } from '@mui/material';
 import { updatePersonalInfoSchema } from 'utils/validation';
@@ -23,13 +23,13 @@ const AccountSettings = () => {
   const [changeUserInfo, { isLoading }] = useChangeUserInfoMutation();
   const [forgotPassword, { isLoading: forgotPasswordLoading }] = useForgotPasswordMutation();
   const [showPasswordModal, setShowPasswordModal] = useState(false);
-  const [isEditingEmail, setIsEditingEmail] = useState(false);
-  const [emailLabel, setEmailLabel] = useState(
-    userInfo.unconfirmedEmail ? userInfo.unconfirmedEmail : userInfo.email
-  );
-  const [prevEmail, setPrevEmail] = useState(userInfo.unconfirmedEmail ? userInfo.unconfirmedEmail : userInfo.email);
+  const [emailLabel, setEmailLabel] = useState(userInfo.unconfirmedEmail ? userInfo.unconfirmedEmail : userInfo.email);
   const formRef = useRef<UseFormReturn | null>(null);
   const [resError, setResError] = useState('');
+  const [emailError, setEmailError] = useState('');
+
+  const { showSuccess, showInfo } = useNotificationHelpers();
+
   const initialData = {
     email: userInfo.unconfirmedEmail ? userInfo.unconfirmedEmail : userInfo.email,
     firstName: userInfo.name.split(' ')[0],
@@ -65,11 +65,10 @@ const AccountSettings = () => {
           if (res.success) {
             toast.success('Profile has been updated!');
             setShowPasswordModal(false);
-            setIsEditingEmail(false);
           }
         })
         .catch((err) => {
-          setResError(err.data.message);
+          console.error(err)
         });
     } else {
       toast.error('No info changed');
@@ -83,7 +82,7 @@ const AccountSettings = () => {
       .unwrap()
       .then((res) => {
         if (res.success) {
-          toast.success('Reset password email sent');
+          showInfo('Check your inbox (and spam folder if you don\'t see it', 'We\'ve sent a password reset link to your email.')
         }
       });
   };
@@ -98,13 +97,20 @@ const AccountSettings = () => {
       .unwrap()
       .then((res) => {
         if (res.success) {
-          toast.success('Email updated successfully!');
+          showSuccess('Please verify your email to continue shipping', 'Your email was updated successfully')
           setShowPasswordModal(false);
-          setIsEditingEmail(false);
         }
       })
       .catch((err) => {
-        setResError(err.data.message);
+        if (Object.keys(err.data?.errors)[0] == 'password') {
+          setResError(err.data.message);
+        }
+        if (Object.keys(err.data?.errors)[0] == 'email') {
+          setShowPasswordModal(false);
+          setTimeout(() => {
+            setEmailError('Email already exists');
+          }, 500);
+        }
       });
   };
 
@@ -117,7 +123,7 @@ const AccountSettings = () => {
       .unwrap()
       .then((res) => {
         if (res.success) {
-          toast.success('Resent verify email to your new email address!');
+          showInfo('Check your inbox (and spam folder if you don\'t see it', 'We\'ve resent a verify email to your email.')
         }
       })
       .catch((err) => {
@@ -127,6 +133,7 @@ const AccountSettings = () => {
 
   const handleInput = (e: React.FormEvent<HTMLInputElement>) => {
     formRef.current?.setValue('email', e.currentTarget.value);
+    setEmailError('');
     setEmailLabel(e.currentTarget.value);
   };
 
@@ -134,16 +141,8 @@ const AccountSettings = () => {
     const result = emailSchema.safeParse(emailLabel);
     if (result.success) {
       formRef.current?.setValue('email', emailLabel);
-      setPrevEmail(emailLabel);
       setShowPasswordModal(true);
-    }
-  };
-
-  const handleCancelEmailEdit = () => {
-    formRef.current?.clearErrors('email');
-    formRef.current?.resetField('email', { defaultValue: prevEmail });
-    setEmailLabel(prevEmail);
-    setIsEditingEmail(false);
+    } else setEmailError(result.error.issues[0].message);
   };
 
   return (
@@ -171,39 +170,31 @@ const AccountSettings = () => {
           <div className="form-group">
             <div className="field-label">Email Address</div>
             <div className="email-edit-field">
-              <div className={clsx('email-field', { 'edited': !isEditingEmail })}>
-                <FormItem name="email">
+              <div className='email-field'>
+                <FormItem name="email" error={emailError}>
                   <Input
-                    disabled={!isEditingEmail}
                     className="email-input"
                     onInput={handleInput}
                     inputValue={emailLabel}
                   />
                 </FormItem>
                 <Button
-                  onClick={() => setIsEditingEmail(true)}
-                  className={clsx('edit-email-button', { 'hidden': isEditingEmail })}
+                  disabled={!!((userInfo.email === emailLabel) || (userInfo.unconfirmedEmail && userInfo.unconfirmedEmail === emailLabel))}
+                  onClick={handleSaveEmail}
+                  className={clsx('edit-email-button', { 'button-margin': emailError })}
                 >
                   Update Email
                 </Button>
               </div>
-              <div className={clsx('verified-chip', { 'hidden': isEditingEmail })}>
-                {userInfo.unconfirmedEmail ? (
+              <div className={clsx('verified-chip', { 'hidden': (userInfo.email !== emailLabel) && userInfo.unconfirmedEmail && (userInfo.unconfirmedEmail !== emailLabel) })}>
+                {userInfo.unconfirmedEmail && (emailLabel == userInfo.unconfirmedEmail) ? (
                   <span>
                     <strong>Not verified yet.&nbsp;</strong>
                     <p onClick={resendVerifyEmail}>Send</p>&nbsp;email verification link again.
                   </span>
-                ) : (
+                ) : (emailLabel == userInfo.email) ? (
                   'Verified'
-                )}
-              </div>
-              <div className={clsx('email-actions', { 'hidden': !isEditingEmail })}>
-                <Button onClick={handleCancelEmailEdit} className="cancel-button">
-                  Cancel
-                </Button>
-                <Button onClick={handleSaveEmail} className="save-email-button">
-                  Save
-                </Button>
+                ) : ''}
               </div>
             </div>
           </div>
@@ -240,8 +231,7 @@ const AccountSettings = () => {
 
           <div className="save-button-container">
             <Button
-              loading={!isEditingEmail && isLoading}
-              disabled={isEditingEmail}
+              loading={isLoading}
               type="submit"
               className="save-button"
             >

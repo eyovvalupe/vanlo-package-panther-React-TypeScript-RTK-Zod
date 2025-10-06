@@ -13,3 +13,5 @@ export { default as Grid } from './Grid';
 export { default as WarehouseSelect } from './WarehouseSelect';
 export { default as Alert } from './Alert';
 export { default as PhoneNumberInput } from './PhoneNumberInput';
+export { default as Notification } from './Notification';
+export { NotificationProvider, useNotification, useNotificationHelpers } from './Notification/NotificationProvider';

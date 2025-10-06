@@ -237,6 +237,15 @@
               font-weight: 600;
               line-height: 16px;
               margin: 0;
+
+              &:disabled {
+                cursor: not-allowed;
+              }
+            }
+
+            .button-margin {
+              margin-bottom: 20px;
+              transition: none;
             }
           }
 
@@ -257,27 +266,11 @@
 
           .email-input {
             height: 36px;
+            border-top-right-radius: 0;
+            border-bottom-right-radius: 0;
 
             input {
               padding: 8px 12px;
-            }
-
-            .MuiInputBase-root {
-              border-radius: var(--spacing_system-radius-sm, 12px);
-              border: 1.5px solid var(--Grey-200, #e5e7ea);
-              background: var(--Grey-50, #f9fafb);
-            }
-
-            .MuiOutlinedInput-root {
-              background-color: white;
-
-              &:hover .MuiOutlinedInput-notchedOutline {
-                border-color: #d1d5db;
-              }
-
-              &.Mui-focused .MuiOutlinedInput-notchedOutline {
-                border-color: #2563eb;
-              }
             }
           }
 

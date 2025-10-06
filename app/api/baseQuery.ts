@@ -52,14 +52,14 @@ export const baseQuery: typeof rawBaseQuery = async (args, api, extraOptions) =>
       errors?: string[] | string;
     };
 
-    if (data.message) {
-      toast.error(data.message);
-    } else if (data.errors) {
-      const errorMessage = Array.isArray(data.errors) ? data.errors.join(', ') : data.errors;
-      toast.error(errorMessage);
-    } else {
-      toast.error('Operation failed. Please try again.');
-    }
+    // if (data.message) {
+    //   toast.error(data.message);
+    // } else if (data.errors) {
+    //   const errorMessage = Array.isArray(data.errors) ? data.errors.join(', ') : data.errors;
+    //   toast.error(errorMessage);
+    // } else {
+    //   toast.error('Operation failed. Please try again.');
+    // }
 
     // Return the result as-is, the toast has already shown the error
     // Components can check result.success === false to handle the error

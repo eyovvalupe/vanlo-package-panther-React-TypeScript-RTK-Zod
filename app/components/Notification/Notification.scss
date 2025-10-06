@@ -1,0 +1,149 @@
+.notification {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  z-index: 9999;
+  min-width: 320px;
+  max-width: 480px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e5e7eb;
+  padding: 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-family: Inter, sans-serif;
+  transform: translateX(100%);
+  opacity: 0;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+  &--visible {
+    transform: translateX(0);
+    opacity: 1;
+  }
+
+  &--exiting {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+  }
+
+  &__content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__title {
+    color: var(--text_color-text-primary-black, #131927);
+    font-family: Inter;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 24px;
+  }
+
+  &__message {
+    color: var(--text_color-text-secondary-dark-grey, #6D717F);
+    font-family: Inter;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 20px;
+  }
+
+  &__close {
+    flex-shrink: 0;
+    background: none;
+    border: none;
+    padding: 4px;
+    cursor: pointer;
+    color: #9ca3af;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: -2px;
+
+    &:hover {
+      background: #f3f4f6;
+      color: #6b7280;
+    }
+
+    &:focus {
+      outline: none;
+      background: #f3f4f6;
+      color: #6b7280;
+    }
+  }
+
+  // Type-specific styles
+  &--success {
+    border: 1px solid #10b981;
+  }
+
+  &--error {
+    border: 1px solid #ef4444;
+  }
+
+  &--warning {
+    border: 1px solid #f59e0b;
+  }
+
+  &--info {
+    border: 1px solid #3b82f6;
+  }
+}
+
+// Container for multiple notifications
+.notification-container {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  pointer-events: none;
+
+  .notification {
+    position: relative;
+    top: auto;
+    right: auto;
+    pointer-events: auto;
+  }
+}
+
+// Responsive adjustments
+@media (max-width: 640px) {
+  .notification {
+    left: 16px;
+    right: 16px;
+    top: 16px;
+    min-width: auto;
+    max-width: none;
+    transform: translateY(-100%);
+
+    &--visible {
+      transform: translateY(0);
+    }
+
+    &--exiting {
+      transform: translateY(-100%);
+    }
+  }
+
+  .notification-container {
+    left: 16px;
+    right: 16px;
+    top: 16px;
+  }
+}

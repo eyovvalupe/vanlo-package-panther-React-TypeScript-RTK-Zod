@@ -6,6 +6,7 @@ import { GoogleOAuthProvider } from '@react-oauth/google';
 import LoadingSpinner from 'components/LoadingSpinner';
 import { Toaster } from 'react-hot-toast';
 import toast from 'react-hot-toast';
+import { NotificationProvider } from 'components';
 import type { RootState } from 'store';
 import './styles/global.css';
 
@@ -75,35 +76,37 @@ const Main = () => {
 
   const mainField = (
     <GoogleOAuthProvider clientId={import.meta.env.VITE_GOOGLE_CLIENT_ID || ''}>
-      <Outlet />
-      <Toaster
-        position="top-center"
-        toastOptions={{
-          duration: 5000,
-          style: {
-            background: 'white',
-            color: '#1f2937',
-            borderRadius: '12px',
-            boxShadow: '0 4px 20px rgba(0, 0, 0, 0.08)',
-            padding: '16px',
-            fontSize: '14px',
-            fontWeight: '500',
-            maxWidth: '480px',
-          },
-          success: {
-            iconTheme: {
-              primary: '#10b981',
-              secondary: 'white',
+      <NotificationProvider>
+        <Outlet />
+        <Toaster
+          position="top-center"
+          toastOptions={{
+            duration: 5000,
+            style: {
+              background: 'white',
+              color: '#1f2937',
+              borderRadius: '12px',
+              boxShadow: '0 4px 20px rgba(0, 0, 0, 0.08)',
+              padding: '16px',
+              fontSize: '14px',
+              fontWeight: '500',
+              maxWidth: '480px',
             },
-          },
-          error: {
-            iconTheme: {
-              primary: '#ef4444',
-              secondary: 'white',
+            success: {
+              iconTheme: {
+                primary: '#10b981',
+                secondary: 'white',
+              },
             },
-          },
-        }}
-      />
+            error: {
+              iconTheme: {
+                primary: '#ef4444',
+                secondary: 'white',
+              },
+            },
+          }}
+        />
+      </NotificationProvider>
     </GoogleOAuthProvider>
   );
 

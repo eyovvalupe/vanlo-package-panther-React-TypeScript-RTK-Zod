@@ -30,36 +30,6 @@ export interface ChangeUserInfoRes {
   user: GetCurrentUser;
 }
 
-export interface CreateConnection {
-  credentials: object;
-  shop: string;
-  options: {
-    statusToImport: string;
-  };
-}
-
-export interface UpdateConnection {
-  id: number | undefined;
-  credentials: object;
-  shop: string;
-  shopConnection: {
-    credentials: object;
-    internal: object;
-    options: object;
-    shop: string;
-  };
-  internal: object;
-  options: object;
-}
-
-export interface DeleteConnection {
-  id: number;
-}
-
-export interface UpdateShopList {
-  shopList: Array<string>;
-}
-
 export type SettingType = 'boolean' | 'string' | 'integer';
 
 export interface SettingOption {
