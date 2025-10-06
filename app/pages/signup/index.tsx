@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import { z } from 'zod';
 import { signupSchema } from 'utils/validation';
 import { useSignupMutation, useGoogleLoginMutation } from 'api/authApi';
-import type { GoogleError, Signup } from 'types/auth';
+import type { GoogleError, Signup, SignupData } from 'types/auth';
 import { Input, Button, FormItem, Checkbox, Form } from 'components';
 import type { UseFormReturn } from 'react-hook-form';
 import GoogleButton from 'components/GoogleButton';
@@ -23,7 +23,7 @@ const SignupPage = () => {
 
   const onSubmit = async () => {
     try {
-      const data = formRef.current?.getValues();
+      const data = formRef.current?.getValues() as SignupData;
       const submitData: Signup = {
         email: data?.email,
         password: data?.password,

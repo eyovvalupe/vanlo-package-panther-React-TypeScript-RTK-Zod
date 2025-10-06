@@ -5,8 +5,8 @@ import toast from 'react-hot-toast';
 import { useResetPasswordMutation } from 'api/authApi';
 import { resetPasswordSchema } from 'utils/validation';
 import { Button, Input, Form, FormItem } from 'components';
+import type { ResetPassword, ResetPasswordData } from 'types/auth';
 import './ResetPassword.scss';
-import type { ResetPassword } from 'types/auth';
 
 const ResetPasswordPage = () => {
   const navigate = useNavigate();
@@ -25,7 +25,7 @@ const ResetPasswordPage = () => {
 
   const onSubmit = async () => {
     try {
-      const data = formRef.current?.getValues();
+      const data = formRef.current?.getValues() as ResetPasswordData;
       const submitData: ResetPassword = {
         password: data?.password,
         passwordConfirmation: data?.confirmPassword,

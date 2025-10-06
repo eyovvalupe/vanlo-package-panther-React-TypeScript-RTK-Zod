@@ -15,6 +15,7 @@ import { updatePersonalInfoSchema } from 'utils/validation';
 import { emailSchema } from 'utils/validation';
 import type { UseFormReturn } from 'react-hook-form';
 import Selector from 'components/Selector';
+import type { AccountFormData } from 'types/settings';
 import clsx from 'clsx';
 
 const AccountSettings = () => {
@@ -48,7 +49,7 @@ const AccountSettings = () => {
   };
 
   const handleSaveChanges = async () => {
-    const data = formRef.current?.getValues();
+    const data = formRef.current?.getValues() as AccountFormData;
 
     if (
       data &&

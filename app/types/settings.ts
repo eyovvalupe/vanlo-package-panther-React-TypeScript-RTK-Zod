@@ -63,3 +63,18 @@ export interface UpdateSettingsRes {
   message: string;
   settings: GetSettingsRes;
 }
+
+export interface AccountFormData {
+  email: string;
+  firstName: string;
+  lastName: string;
+  timezone: string;
+}
+
+export interface GeneralFormData {
+  labelSize: string;
+  labelFiletype: string;
+  packingLists: string;
+  spreadsheetExport: string;
+  addressCorrection: string;
+}

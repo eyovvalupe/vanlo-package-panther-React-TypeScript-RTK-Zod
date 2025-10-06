@@ -8,7 +8,7 @@ import { useGetCurrentUserQuery, useOnboardingMutation } from 'api/authApi';
 import { signupDetailSchema } from 'utils/validation';
 import { Checkbox, Flex, PhoneNumberInput, Input, Button, FormItem, Form } from 'components';
 import type { AppDispatch } from 'store';
-import type { Onboarding } from 'types/auth';
+import type { Onboarding, SignupDetailData } from 'types/auth';
 import { z } from 'zod';
 import './SignupDetail.scss';
 
@@ -34,7 +34,7 @@ const SignupDetailPage = () => {
   };
 
   const onSubmit = async () => {
-    const data = formRef.current?.getValues();
+    const data = formRef.current?.getValues() as SignupDetailData;
 
     try {
       const formData: Onboarding = {

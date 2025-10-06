@@ -126,3 +126,31 @@ export interface SettingOption {
 export interface GetSettings {
   [key: string]: SettingOption;
 }
+
+export interface LoginData {
+  email: string;
+  password: string;
+}
+
+export interface ResetPasswordData {
+  password: string;
+  confirmPassword: string;
+  token?: string;
+}
+
+export interface SignupData {
+  email: string;
+  password: string;
+  fullName: string;
+  acceptTerms: boolean;
+}
+
+export interface SignupDetailData {
+  address: string;
+  apartment: string;
+  city: string;
+  state: string;
+  zipcode: string;
+  phoneNumber: string;
+  useReturnAddress: boolean;
+}

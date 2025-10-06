@@ -11,6 +11,7 @@ import Avatar from 'components/Avatar';
 import { Button, Form, FormItem } from 'components';
 import ArrowBack from 'assets/icons/ArrowBack.svg';
 import toast from 'react-hot-toast';
+import type { GeneralFormData } from 'types/settings';
 import './General.scss';
 
 const GeneralSettings = () => {
@@ -39,7 +40,7 @@ const GeneralSettings = () => {
   }, [settings]);
 
   const handleSaveChanges = async () => {
-    const formData = formRef.current?.getValues();
+    const formData = formRef.current?.getValues() as GeneralFormData;
     const submitData: UpdateSettings = {
       labelSize: formData?.labelSize,
       labelFiletype: formData?.labelFiletype,

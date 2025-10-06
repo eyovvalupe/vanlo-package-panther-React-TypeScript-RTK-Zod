@@ -7,6 +7,7 @@ import { Input, Button, Form, FormItem } from 'components';
 import { useLoginMutation, useGoogleLoginMutation } from 'api/authApi';
 import { loginSchema } from 'utils/validation';
 import toast from 'react-hot-toast';
+import type { LoginData } from 'types/auth';
 import './Login.scss';
 
 const LoginPage = () => {
@@ -17,7 +18,7 @@ const LoginPage = () => {
 
   const onSubmit = async () => {
     try {
-      const data = formRef.current?.getValues();
+      const data = formRef.current?.getValues() as LoginData;
       const submitData: Login = {
         email: data?.email,
         password: data?.password,
