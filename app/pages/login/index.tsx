@@ -23,9 +23,9 @@ const LoginPage = () => {
         email: data?.email,
         password: data?.password,
       };
-      await login(submitData).unwrap()
+      await login(submitData).unwrap();
       navigate('/');
-    } catch (err) {
+    } catch {
       // Network errors and other exceptions are handled by baseQuery
     }
   };
