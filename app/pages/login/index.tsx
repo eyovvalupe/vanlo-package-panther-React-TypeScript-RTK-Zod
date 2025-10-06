@@ -91,11 +91,11 @@ const LoginPage = () => {
 
       <Form ref={formRef} onSubmit={onSubmit} schema={loginSchema}>
         <FormItem label="Email" required name="email">
-          <Input size="large" type="email" placeholder="Enter your email" />
+          <Input className='login-input' size="large" type="email" placeholder="Enter your email" />
         </FormItem>
 
         <FormItem label="Password" required name="password">
-          <Input size="large" type="password" placeholder="Enter your Password" />
+          <Input className='login-input' size="large" type="password" placeholder="Enter your Password" />
         </FormItem>
 
         <Link to="/forgot-password" className="login-forgot">

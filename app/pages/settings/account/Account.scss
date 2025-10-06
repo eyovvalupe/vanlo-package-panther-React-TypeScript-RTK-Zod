@@ -85,8 +85,12 @@
       .form-group {
         margin-bottom: 16px;
 
+        .timezone-selector {
+          height: 36px;
+        }
+
         .name-input {
-          height: 48px;
+          height: 36px;
 
           div {
             display: flex;
@@ -218,7 +222,7 @@
             .edit-email-button {
               display: flex;
               width: max-content;
-              height: 48px;
+              height: 36px;
               padding: 12px;
               justify-content: center;
               align-items: center;
@@ -252,10 +256,10 @@
           }
 
           .email-input {
-            height: 48px;
+            height: 36px;
 
             input {
-              padding: 12px;
+              padding: 8px 12px;
             }
 
             .MuiInputBase-root {
@@ -316,7 +320,8 @@
 
       .timezone {
         display: flex;
-        align-items: end;
+        align-items: start;
+        margin-top: 24px;
       }
 
       .form-row {

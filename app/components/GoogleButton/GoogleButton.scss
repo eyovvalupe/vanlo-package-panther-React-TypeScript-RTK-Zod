@@ -4,10 +4,10 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  border: 1.5px solid #dadce0;
+  border: 1.5px solid #1C2537;
   background: #fff;
   border-radius: 12px;
-  height: 50px;
+  height: 56px;
   cursor: pointer;
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
@@ -65,11 +65,12 @@
   }
 
   .google-button-label {
-    color: #3c4043;
-    font-weight: 500;
-    font-size: 16px;
+    color: #1C2537;
+    font-weight: 600;
+    font-size: 18px;
     position: relative;
     z-index: 1;
+    line-height: 24px;
     transition: color 0.2s ease;
   }
 

@@ -49,4 +49,14 @@
     text-decoration: none;
     margin-top: 6px;
   }
+
+  .login-input {
+    color: var(--text_color-text-grey, #131927);
+    font-family: Inter;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 24px;
+    height: 48px;
+  }
 }

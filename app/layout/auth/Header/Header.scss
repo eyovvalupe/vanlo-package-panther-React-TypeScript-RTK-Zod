@@ -34,7 +34,7 @@
 
     .create-btn {
       font-family: Inter;
-      padding: 8px 12px;
+      padding: 14px 20px;
       border-radius: 8px;
       border: 0;
       background: #1c2537;
@@ -42,6 +42,8 @@
       font-size: 12px;
       cursor: pointer;
       width: max-content !important;
+      height: 48px;
+      min-width: 100px;
     }
 
     .create-btn::before {
@@ -57,13 +59,13 @@
     }
 
     .create-btn .login {
-      color: var(--text_color-text-primary-white, #fff);
+      color: var(--text_color-text-primary-white, #FFF);
       text-align: center;
       font-family: Inter;
-      font-size: 12px;
+      font-size: 16px;
       font-style: normal;
       font-weight: 600;
-      line-height: 16px;
+      line-height: 20px;
     }
   }
 }

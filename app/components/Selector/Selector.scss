@@ -31,6 +31,19 @@
       &--placeholder {
         color: #9ea2ae;
       }
+
+      &--comment {
+        color: var(--text_color-text-secondary-dark-grey, #6D717F);
+        font-family: Inter;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 20px;
+      }
+
+      .selector-visible {
+        display: inline;
+      }
     }
 
     .selector-arrow {
