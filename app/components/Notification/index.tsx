@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import './Notification.scss';
 import clsx from 'clsx';
@@ -19,6 +19,13 @@ const Notification: React.FC<NotificationProps> = ({ id, type, title, message, d
   const [isVisible, setIsVisible] = useState(false);
   const [isExiting, setIsExiting] = useState(false);
 
+  const handleClose = useCallback(() => {
+    setIsExiting(true);
+    setTimeout(() => {
+      onClose(id);
+    }, 300);
+  }, [id, onClose]);
+
   useEffect(() => {
     // Trigger entrance animation
     const timer = setTimeout(() => setIsVisible(true), 10);
@@ -32,14 +39,7 @@ const Notification: React.FC<NotificationProps> = ({ id, type, title, message, d
       }, duration);
       return () => clearTimeout(timer);
     }
-  }, [duration]);
-
-  const handleClose = () => {
-    setIsExiting(true);
-    setTimeout(() => {
-      onClose(id);
-    }, 300);
-  };
+  }, [duration, handleClose]);
 
   const getDefaultIcon = () => {
     switch (type) {
@@ -128,21 +128,6 @@ const Notification: React.FC<NotificationProps> = ({ id, type, title, message, d
         {title && <div className="notification__title">{title}</div>}
         <div className="notification__message">{message}</div>
       </div>
-      {/* <button
-        className="notification__close"
-        onClick={handleClose}
-        aria-label="Close notification"
-      >
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-          <path
-            d="M10.5 3.5 3.5 10.5M3.5 3.5l7 7"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      </button> */}
     </div>,
     document.body
   );

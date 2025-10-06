@@ -1,21 +1,6 @@
-import React, { createContext, useContext, useState, useCallback } from 'react';
+import React, { useState, useCallback } from 'react';
 import Notification, { type NotificationProps } from './index';
-
-interface NotificationContextType {
-  showNotification: (notification: Omit<NotificationProps, 'id' | 'onClose'>) => string;
-  hideNotification: (id: string) => void;
-  clearAll: () => void;
-}
-
-const NotificationContext = createContext<NotificationContextType | undefined>(undefined);
-
-export const useNotification = () => {
-  const context = useContext(NotificationContext);
-  if (!context) {
-    throw new Error('useNotification must be used within a NotificationProvider');
-  }
-  return context;
-};
+import { NotificationContext } from './context';
 
 interface NotificationProviderProps {
   children: React.ReactNode;
@@ -25,9 +10,13 @@ interface NotificationProviderProps {
 export const NotificationProvider: React.FC<NotificationProviderProps> = ({ children, maxNotifications = 5 }) => {
   const [notifications, setNotifications] = useState<NotificationProps[]>([]);
 
+  const hideNotification = useCallback((id: string) => {
+    setNotifications((prev) => prev.filter((notification) => notification.id !== id));
+  }, []);
+
   const showNotification = useCallback(
     (notification: Omit<NotificationProps, 'id' | 'onClose'>) => {
-      const id = Math.random().toString(36).substr(2, 9);
+      const id = Math.random().toString(36).substring(2, 11);
 
       const newNotification: NotificationProps = {
         ...notification,
@@ -43,12 +32,8 @@ export const NotificationProvider: React.FC<NotificationProviderProps> = ({ chil
 
       return id;
     },
-    [maxNotifications]
+    [maxNotifications, hideNotification]
   );
-
-  const hideNotification = useCallback((id: string) => {
-    setNotifications((prev) => prev.filter((notification) => notification.id !== id));
-  }, []);
 
   const clearAll = useCallback(() => {
     setNotifications([]);
@@ -64,61 +49,4 @@ export const NotificationProvider: React.FC<NotificationProviderProps> = ({ chil
       </div>
     </NotificationContext.Provider>
   );
-};
-
-// Convenience hooks for different notification types
-export const useNotificationHelpers = () => {
-  const { showNotification } = useNotification();
-
-  const showSuccess = useCallback(
-    (message: string, title?: string, options?: Partial<NotificationProps>) =>
-      showNotification({
-        type: 'success',
-        message,
-        title,
-        ...options,
-      }),
-    [showNotification]
-  );
-
-  const showError = useCallback(
-    (message: string, title?: string, options?: Partial<NotificationProps>) =>
-      showNotification({
-        type: 'error',
-        message,
-        title,
-        ...options,
-      }),
-    [showNotification]
-  );
-
-  const showWarning = useCallback(
-    (message: string, title?: string, options?: Partial<NotificationProps>) =>
-      showNotification({
-        type: 'warning',
-        message,
-        title,
-        ...options,
-      }),
-    [showNotification]
-  );
-
-  const showInfo = useCallback(
-    (message: string, title?: string, options?: Partial<NotificationProps>) =>
-      showNotification({
-        type: 'info',
-        message,
-        title,
-        ...options,
-      }),
-    [showNotification]
-  );
-
-  return {
-    showSuccess,
-    showError,
-    showWarning,
-    showInfo,
-    showNotification,
-  };
 };
