@@ -16,7 +16,7 @@ export const store = configureStore({
     const middlewares = getDefaultMiddleware().concat(
       warehouseApi.middleware,
       shipmentApi.middleware,
-      authApi.middleware,
+      authApi.middleware
     );
     return middlewares;
   },

@@ -68,7 +68,7 @@ const AccountSettings = () => {
           }
         })
         .catch((err) => {
-          console.error(err)
+          console.error(err);
         });
     } else {
       toast.error('No info changed');
@@ -82,7 +82,10 @@ const AccountSettings = () => {
       .unwrap()
       .then((res) => {
         if (res.success) {
-          showInfo('Check your inbox (and spam folder if you don\'t see it', 'We\'ve sent a password reset link to your email.')
+          showInfo(
+            "Check your inbox (and spam folder if you don't see it",
+            "We've sent a password reset link to your email."
+          );
         }
       });
   };
@@ -97,7 +100,7 @@ const AccountSettings = () => {
       .unwrap()
       .then((res) => {
         if (res.success) {
-          showSuccess('Please verify your email to continue shipping', 'Your email was updated successfully')
+          showSuccess('Please verify your email to continue shipping', 'Your email was updated successfully');
           setShowPasswordModal(false);
         }
       })
@@ -123,7 +126,10 @@ const AccountSettings = () => {
       .unwrap()
       .then((res) => {
         if (res.success) {
-          showInfo('Check your inbox (and spam folder if you don\'t see it', 'We\'ve resent a verify email to your email.')
+          showInfo(
+            "Check your inbox (and spam folder if you don't see it",
+            "We've resent a verify email to your email."
+          );
         }
       })
       .catch((err) => {
@@ -170,31 +176,41 @@ const AccountSettings = () => {
           <div className="form-group">
             <div className="field-label">Email Address</div>
             <div className="email-edit-field">
-              <div className='email-field'>
+              <div className="email-field">
                 <FormItem name="email" error={emailError}>
-                  <Input
-                    className="email-input"
-                    onInput={handleInput}
-                    inputValue={emailLabel}
-                  />
+                  <Input className="email-input" onInput={handleInput} inputValue={emailLabel} />
                 </FormItem>
                 <Button
-                  disabled={!!((userInfo.email === emailLabel) || (userInfo.unconfirmedEmail && userInfo.unconfirmedEmail === emailLabel))}
+                  disabled={
+                    !!(
+                      userInfo.email === emailLabel ||
+                      (userInfo.unconfirmedEmail && userInfo.unconfirmedEmail === emailLabel)
+                    )
+                  }
                   onClick={handleSaveEmail}
                   className={clsx('edit-email-button', { 'button-margin': emailError })}
                 >
                   Update Email
                 </Button>
               </div>
-              <div className={clsx('verified-chip', { 'hidden': (userInfo.email !== emailLabel) && userInfo.unconfirmedEmail && (userInfo.unconfirmedEmail !== emailLabel) })}>
-                {userInfo.unconfirmedEmail && (emailLabel == userInfo.unconfirmedEmail) ? (
+              <div
+                className={clsx('verified-chip', {
+                  hidden:
+                    userInfo.email !== emailLabel &&
+                    userInfo.unconfirmedEmail &&
+                    userInfo.unconfirmedEmail !== emailLabel,
+                })}
+              >
+                {userInfo.unconfirmedEmail && emailLabel == userInfo.unconfirmedEmail ? (
                   <span>
                     <strong>Not verified yet.&nbsp;</strong>
                     <p onClick={resendVerifyEmail}>Send</p>&nbsp;email verification link again.
                   </span>
-                ) : (emailLabel == userInfo.email) ? (
+                ) : emailLabel == userInfo.email ? (
                   'Verified'
-                ) : ''}
+                ) : (
+                  ''
+                )}
               </div>
             </div>
           </div>
@@ -215,7 +231,7 @@ const AccountSettings = () => {
             <div className="form-group timezone">
               <FormItem name="timezone">
                 <Selector
-                  className='timezone-selector'
+                  className="timezone-selector"
                   name="timezone"
                   radius={true}
                   options={[
@@ -230,11 +246,7 @@ const AccountSettings = () => {
           </div>
 
           <div className="save-button-container">
-            <Button
-              loading={isLoading}
-              type="submit"
-              className="save-button"
-            >
+            <Button loading={isLoading} type="submit" className="save-button">
               Save Changes
             </Button>
           </div>

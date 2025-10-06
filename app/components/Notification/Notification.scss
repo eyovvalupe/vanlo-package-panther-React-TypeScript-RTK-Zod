@@ -7,7 +7,9 @@
   max-width: 480px;
   background: white;
   border-radius: 12px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.1);
+  box-shadow:
+    0 4px 20px rgba(0, 0, 0, 0.08),
+    0 1px 3px rgba(0, 0, 0, 0.1);
   border: 1px solid #e5e7eb;
   padding: 16px;
   display: flex;
@@ -51,7 +53,7 @@
   }
 
   &__message {
-    color: var(--text_color-text-secondary-dark-grey, #6D717F);
+    color: var(--text_color-text-secondary-dark-grey, #6d717f);
     font-family: Inter;
     font-size: 14px;
     font-style: normal;

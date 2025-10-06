@@ -1,4 +1,4 @@
-import type { GetCurrentUser } from "./auth";
+import type { GetCurrentUser } from './auth';
 
 export interface UpdateSettings {
   labelSize?: string;

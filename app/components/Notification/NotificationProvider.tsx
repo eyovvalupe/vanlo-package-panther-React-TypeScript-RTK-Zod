@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useCallback } from 'react';
-import Notification, { type NotificationProps, type NotificationType } from './index';
+import Notification, { type NotificationProps } from './index';
 
 interface NotificationContextType {
   showNotification: (notification: Omit<NotificationProps, 'id' | 'onClose'>) => string;
@@ -22,16 +22,13 @@ interface NotificationProviderProps {
   maxNotifications?: number;
 }
 
-export const NotificationProvider: React.FC<NotificationProviderProps> = ({
-  children,
-  maxNotifications = 5,
-}) => {
+export const NotificationProvider: React.FC<NotificationProviderProps> = ({ children, maxNotifications = 5 }) => {
   const [notifications, setNotifications] = useState<NotificationProps[]>([]);
 
   const showNotification = useCallback(
     (notification: Omit<NotificationProps, 'id' | 'onClose'>) => {
       const id = Math.random().toString(36).substr(2, 9);
-      
+
       const newNotification: NotificationProps = {
         ...notification,
         id,
