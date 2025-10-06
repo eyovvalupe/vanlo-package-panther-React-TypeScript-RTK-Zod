@@ -2,6 +2,7 @@ import { forwardRef } from 'react';
 import { PhoneInput } from 'react-international-phone';
 import 'react-international-phone/style.css';
 import './PhoneNumberInput.scss';
+import clsx from 'clsx';
 
 interface Props {
   value?: string;
@@ -58,7 +59,7 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, Props>(
     const fontSize = getFontSize();
 
     return (
-      <div className={`phone-number-input-wrapper ${className} ${size} ${error ? 'error' : ''}`}>
+      <div className={clsx('phone-number-input-wrapper', className, size, { 'error': error })}>
         <PhoneInput
           defaultCountry={defaultCountry}
           value={value}

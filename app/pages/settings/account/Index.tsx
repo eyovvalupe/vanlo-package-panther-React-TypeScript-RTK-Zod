@@ -15,6 +15,7 @@ import { updatePersonalInfoSchema } from 'utils/validation';
 import { emailSchema } from 'utils/validation';
 import type { UseFormReturn } from 'react-hook-form';
 import Selector from 'components/Selector';
+import clsx from 'clsx';
 
 const AccountSettings = () => {
   const navigate = useNavigate();
@@ -24,13 +25,13 @@ const AccountSettings = () => {
   const [showPasswordModal, setShowPasswordModal] = useState(false);
   const [isEditingEmail, setIsEditingEmail] = useState(false);
   const [emailLabel, setEmailLabel] = useState(
-    userInfo.unconfirmed_email ? userInfo.unconfirmed_email : userInfo.email
+    userInfo.unconfirmedEmail ? userInfo.unconfirmedEmail : userInfo.email
   );
-  const [prevEmail, setPrevEmail] = useState(userInfo.unconfirmed_email ? userInfo.unconfirmed_email : userInfo.email);
+  const [prevEmail, setPrevEmail] = useState(userInfo.unconfirmedEmail ? userInfo.unconfirmedEmail : userInfo.email);
   const formRef = useRef<UseFormReturn | null>(null);
   const [resError, setResError] = useState('');
   const initialData = {
-    email: userInfo.unconfirmed_email ? userInfo.unconfirmed_email : userInfo.email,
+    email: userInfo.unconfirmedEmail ? userInfo.unconfirmedEmail : userInfo.email,
     firstName: userInfo.name.split(' ')[0],
     lastName: userInfo.name.split(' ')[1],
     timezone: 'est',
@@ -89,7 +90,6 @@ const AccountSettings = () => {
 
   const handlePasswordSubmit = async (currentPassword: string) => {
     const data = formRef.current?.getValues();
-    console.log(data);
 
     await changeUserInfo({
       email: data?.email,
@@ -171,7 +171,7 @@ const AccountSettings = () => {
           <div className="form-group">
             <div className="field-label">Email Address</div>
             <div className="email-edit-field">
-              <div className={`email-field ${!isEditingEmail ? 'edited' : ''}`}>
+              <div className={clsx('email-field', { 'edited': !isEditingEmail })}>
                 <FormItem name="email">
                   <Input
                     disabled={!isEditingEmail}
@@ -182,13 +182,13 @@ const AccountSettings = () => {
                 </FormItem>
                 <Button
                   onClick={() => setIsEditingEmail(true)}
-                  className={`edit-email-button ${isEditingEmail ? 'hidden' : ''}`}
+                  className={clsx('edit-email-button', { 'hidden': isEditingEmail })}
                 >
                   Update Email
                 </Button>
               </div>
-              <div className={`verified-chip ${isEditingEmail ? 'hidden' : ''}`}>
-                {userInfo.unconfirmed_email ? (
+              <div className={clsx('verified-chip', { 'hidden': isEditingEmail })}>
+                {userInfo.unconfirmedEmail ? (
                   <span>
                     <strong>Not verified yet.&nbsp;</strong>
                     <p onClick={resendVerifyEmail}>Send</p>&nbsp;email verification link again.
@@ -197,7 +197,7 @@ const AccountSettings = () => {
                   'Verified'
                 )}
               </div>
-              <div className={`email-actions ${isEditingEmail ? '' : 'hidden'}`}>
+              <div className={clsx('email-actions', { 'hidden': !isEditingEmail })}>
                 <Button onClick={handleCancelEmailEdit} className="cancel-button">
                   Cancel
                 </Button>
@@ -224,6 +224,7 @@ const AccountSettings = () => {
             <div className="form-group timezone">
               <FormItem name="timezone">
                 <Selector
+                  className='timezone-selector'
                   name="timezone"
                   radius={true}
                   options={[

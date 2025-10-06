@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import './Modal.scss';
+import clsx from 'clsx';
 
 interface ModalProps {
   open: boolean;
@@ -73,8 +74,8 @@ const Modal = ({
   if (!open) return null;
 
   const modalContent = (
-    <div className={`modal-overlay ${className}`} onClick={handleBackdropClick} style={overlayStyle}>
-      <div className={`modal-container ${size}`} ref={modalRef} style={modalStyle}>
+    <div className={clsx('modal-overlay', className)} onClick={handleBackdropClick} style={overlayStyle}>
+      <div className={clsx('modal-container', size)} ref={modalRef} style={modalStyle}>
         {title && (
           <div className="modal-header" style={headerStyle}>
             <h2 className="modal-title" style={titleStyle}>

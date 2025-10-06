@@ -1,5 +1,6 @@
 import React from 'react';
 import './Label.scss';
+import clsx from 'clsx';
 
 export interface LabelProps {
   children: React.ReactNode;
@@ -11,7 +12,7 @@ export interface LabelProps {
 
 const Label: React.FC<LabelProps> = ({ children, required, error, htmlFor, className }) => {
   return (
-    <label htmlFor={htmlFor} className={`${error ? 'has-error' : ''} ${className || ''}`}>
+    <label htmlFor={htmlFor} className={clsx(className, { 'has-error': error })}>
       {children} {required && <span>*</span>}
     </label>
   );

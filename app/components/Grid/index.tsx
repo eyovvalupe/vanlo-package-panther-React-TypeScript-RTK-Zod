@@ -1,6 +1,7 @@
 import type { ReactNode, CSSProperties } from 'react';
 
 import './Grid.scss';
+import clsx from 'clsx';
 
 type GridProps = {
   cols?: number;
@@ -13,7 +14,7 @@ type GridProps = {
 export default function Grid({ cols = 2, gap = '1rem', children, className = '', style = {} }: GridProps) {
   return (
     <div
-      className={`grid ${className}`}
+      className={clsx('grid', className)}
       style={{
         gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`,
         gap,

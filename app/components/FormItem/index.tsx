@@ -3,6 +3,7 @@ import type { FieldValues, Path } from 'react-hook-form';
 import Label from '../Label';
 import { useFormContext } from '../Form/useFormContext';
 import './FormItem.scss';
+import clsx from 'clsx';
 
 export interface FormItemProps<T extends FieldValues = FieldValues> {
   children: React.ReactNode;
@@ -23,19 +24,12 @@ const FormItem = <T extends FieldValues = FieldValues>({
   className,
   error: manualError,
 }: FormItemProps<T>) => {
-  let formMethods;
-  let contextError;
+  const { formMethods } = useFormContext<T>();
 
-  try {
-    const context = useFormContext<T>();
-    formMethods = context.formMethods;
-
-    if (name) {
-      const fieldError = formMethods.formState.errors[name];
-      contextError = fieldError?.message as string | undefined;
-    }
-  } catch {
-    formMethods = null;
+  let contextError: string | undefined;
+  if (formMethods && name) {
+    const fieldError = formMethods.formState.errors[name];
+    contextError = fieldError?.message as string | undefined;
   }
 
   const error = manualError || contextError;
@@ -60,7 +54,7 @@ const FormItem = <T extends FieldValues = FieldValues>({
   });
 
   return (
-    <div className={`form-item ${className || ''}`}>
+    <div className={clsx('form-item', className)}>
       {label && (
         <Label required={required} error={error} htmlFor={htmlFor || name}>
           {label}

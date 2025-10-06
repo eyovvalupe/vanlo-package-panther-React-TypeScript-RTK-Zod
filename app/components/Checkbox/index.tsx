@@ -3,6 +3,7 @@ import React, { forwardRef } from 'react';
 import './Checkbox.scss';
 import checkedIcon from './checked.svg';
 import uncheckedIcon from './unchecked.svg';
+import clsx from 'clsx';
 
 interface Props {
   label?: string | React.ReactNode;
@@ -31,7 +32,7 @@ const Checkbox = forwardRef<HTMLInputElement, Props>(
 
     return (
       <div className="checkbox">
-        <label className={`${className} ${disabled ? 'checkbox--disabled' : ''}`.trim()} htmlFor={checkboxId}>
+        <label className={clsx(className, { 'checkbox--disabled': disabled })} htmlFor={checkboxId}>
           <input
             type="checkbox"
             id={checkboxId}

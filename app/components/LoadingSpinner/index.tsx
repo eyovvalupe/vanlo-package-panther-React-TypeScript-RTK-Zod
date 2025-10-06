@@ -1,3 +1,4 @@
+import clsx from 'clsx';
 import './LoadingSpinner.scss';
 
 type Props = {
@@ -8,7 +9,7 @@ type Props = {
 const LoadingSpinner = ({ size = 16, className = '' }: Props) => {
   return (
     <svg
-      className={`loading-spinner ${className}`}
+      className={clsx('loading-spinner', className)}
       width={size}
       height={size}
       viewBox="0 0 24 24"

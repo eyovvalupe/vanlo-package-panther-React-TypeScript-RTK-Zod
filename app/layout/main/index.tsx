@@ -9,6 +9,7 @@ import logoText from './logo-text.svg';
 import arrowLeft from './arrow-left.svg';
 import { useLocation } from 'react-router';
 import './MainLayout.scss';
+import clsx from 'clsx';
 
 const MainLayout = () => {
   const location = useLocation();
@@ -18,6 +19,7 @@ const MainLayout = () => {
   return (
     <html lang="en">
       <head>
+        <link rel="icon" type="image/svg+xml" href="/vite.svg" />
         <link
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap"
@@ -33,7 +35,7 @@ const MainLayout = () => {
       </head>
       <body>
         <div className="layout">
-          <div className={`m-nav-sidebar ${hide && 'hide-sidebar'}`}>
+          <div className={clsx('m-nav-sidebar', { 'hide-sidebar': hide })}>
             <div className="container">
               <div className="a-logo">
                 <img className="subtract-icon" alt="" src={logo} />
