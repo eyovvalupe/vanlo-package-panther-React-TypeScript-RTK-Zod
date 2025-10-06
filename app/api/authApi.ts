@@ -1,7 +1,7 @@
 import { createApi } from '@reduxjs/toolkit/query/react';
 import { baseQuery } from './baseQuery';
-import type { Login, Signup, Onboarding, ForgotPassword, ResetPassword, GoogleLogin, VerifyEmail } from 'types/auth';
-import type { UpdateSettings, ChangeUserInfo } from 'types/settings';
+import type { Login, LoginRes, Signup, Onboarding, OnboardingRes, ForgotPassword, ResetPassword, GoogleLogin, GoogleLoginRes, VerifyEmail, GetCurrentUser } from 'types/auth';
+import type { UpdateSettings, ChangeUserInfo, ChangeUserInfoRes, GetSettingsRes, UpdateSettingsRes } from 'types/settings';
 // Types for authentication responses
 
 export interface LoginResponse {
@@ -26,7 +26,6 @@ export interface SignupResponse {
 
 export interface OnboardingResponse {
   success: boolean;
-  location?: string;
   data: {
     api_token?: string;
     is_onboard?: boolean;
@@ -52,7 +51,6 @@ export interface ResetPasswordResponse {
 
 export interface GoogleLoginResponse {
   success: boolean;
-  location?: string;
   message?: string;
   data: {
     api_token: string;
@@ -119,7 +117,23 @@ export interface SettingOption {
 }
 
 export interface GetSettingsResponse {
-  [key: string]: SettingOption;
+  notify_customer: SettingOption;
+  notify_sales: SettingOption;
+  label_layout: SettingOption;
+  label_format: SettingOption;
+  download_packing_slip: SettingOption;
+  printer_id: SettingOption;
+  print_labels_with_slips: SettingOption;
+  recharge_threshold: SettingOption;
+  replenishment_amount: SettingOption;
+  primary_topup_method_id: SettingOption;
+  secondary_topup_method_id: SettingOption;
+  auto_approve_payouts: SettingOption;
+  invoice_autopay_method_id: SettingOption;
+  external_pull_account_id: SettingOption;
+  packing_gift: SettingOption;
+  spreadsheet_export_format: SettingOption;
+  automatic_address_correction: SettingOption;
 }
 
 export const authApi = createApi({
@@ -128,7 +142,7 @@ export const authApi = createApi({
   tagTypes: ['User'],
   endpoints: (builder) => ({
     // Login endpoint
-    login: builder.mutation<LoginResponse, Login>({
+    login: builder.mutation<LoginRes, Login>({
       query: (credentials) => ({
         url: '/users/sign_in',
         method: 'POST',
@@ -142,6 +156,17 @@ export const authApi = createApi({
             password: credentials.password,
           },
         },
+      }),
+      transformResponse: (res: LoginResponse) => ({
+        success: res.success,
+        token: res.token,
+        data: {
+          apiToken: res.data.api_token,
+          isOnboard: res.data.is_onboard,
+          user: res.data.user,
+        },
+        message: res.message,
+        errors: res.errors
       }),
       invalidatesTags: ['User'],
     }),
@@ -162,7 +187,7 @@ export const authApi = createApi({
     }),
 
     // Onboarding endpoint
-    onboarding: builder.mutation<OnboardingResponse, Onboarding>({
+    onboarding: builder.mutation<OnboardingRes, Onboarding>({
       query: (data) => ({
         url: '/users/onboarding',
         method: 'POST',
@@ -175,6 +200,16 @@ export const authApi = createApi({
           zipcode: data.zipcode,
           use_as_return_address: data.useAsReturnAddress,
         },
+      }),
+      transformResponse: (res: OnboardingResponse) => ({
+        success: res.success,
+        data: {
+          apiToken: res.data.api_token,
+          isOnboard: res.data.is_onboard,
+          user: res.data.user,
+        },
+        message: res.message,
+        errors: res.errors,
       }),
       invalidatesTags: ['User'],
     }),
@@ -208,7 +243,7 @@ export const authApi = createApi({
     }),
 
     // Google login endpoint
-    googleLogin: builder.mutation<GoogleLoginResponse, GoogleLogin>({
+    googleLogin: builder.mutation<GoogleLoginRes, GoogleLogin>({
       query: (data) => ({
         url: '/users/google_sign_in',
         method: 'POST',
@@ -216,6 +251,20 @@ export const authApi = createApi({
           credential: data.credential,
           user_info: data.userInfo,
         },
+      }),
+      transformResponse: (res: GoogleLoginResponse) => ({
+        success: res.success,
+        message: res.message ?? undefined,
+        data: {
+          apiToken: res.data.api_token,
+          user: res.data.user ? {
+            id: res.data.user.id,
+            email: res.data.user.email,
+            name: res.data.user.name,
+          } : undefined,
+          isOnboard: res.data.is_onboard,
+        },
+        errors: res.errors,
       }),
       invalidatesTags: ['User'],
     }),
@@ -232,7 +281,7 @@ export const authApi = createApi({
       invalidatesTags: ['User'],
     }),
 
-    updateSettings: builder.mutation<UpdateSettingsResponse, UpdateSettings>({
+    updateSettings: builder.mutation<UpdateSettingsRes, UpdateSettings>({
       query: (data) => ({
         url: '/dashboard/user/settings',
         method: 'PATCH',
@@ -246,10 +295,33 @@ export const authApi = createApi({
           },
         },
       }),
+      transformResponse: (res: UpdateSettingsResponse) => ({
+        success: res.success,
+        message: res.message,
+        settings: {
+          notifyCustomer: res.settings.notify_customer,
+          notifySales: res.settings.notify_sales,
+          labelLayout: res.settings.label_layout,
+          labelFormat: res.settings.label_format,
+          downloadPackingSlip: res.settings.download_packing_slip,
+          printerId: res.settings.printer_id,
+          printLabelsWithSlips: res.settings.print_labels_with_slips,
+          rechargeThreshold: res.settings.recharge_threshold,
+          replenishmentAmount: res.settings.replenishment_amount,
+          primaryTopupMethodId: res.settings.primary_topup_method_id,
+          secondaryTopupMethodId: res.settings.secondary_topup_method_id,
+          autoApprovePayouts: res.settings.auto_approve_payouts,
+          invoiceAutopayMethodId: res.settings.invoice_autopay_method_id,
+          externalPullAccountId: res.settings.external_pull_account_id,
+          packingGift: res.settings.packing_gift,
+          spreadsheetExportFormat: res.settings.spreadsheet_export_format,
+          automaticAddressCorrection: res.settings.automatic_address_correction,
+        }
+      }),
       invalidatesTags: ['User'],
     }),
 
-    changeUserInfo: builder.mutation<ChangeUserInfoResponse, ChangeUserInfo>({
+    changeUserInfo: builder.mutation<ChangeUserInfoRes, ChangeUserInfo>({
       query: (data) => {
         let body: Record<string, unknown> = {};
 
@@ -276,6 +348,36 @@ export const authApi = createApi({
           body: { user: body },
         };
       },
+      transformResponse: (res: ChangeUserInfoResponse) => ({
+        success: res.success,
+        message: res.message,
+        user: {
+          id: res.user.id,
+          publicId: res.user.public_id,
+          isPrimary: res.user.is_primary,
+          name: res.user.name,
+          email: res.user.email,
+          phone: res.user.phone,
+          billingEqContact: res.user.billing_eq_contact,
+          settings: res.user.settings,
+          keys: {
+            stripe: {
+              pk: res.user.keys.stripe.pk,
+            },
+            plaid: {
+              pk: res.user.keys.plaid.pk,
+              env: res.user.keys.plaid.env,
+            },
+          },
+          externallyBilled: res.user.externally_billed,
+          salesChannel: res.user.sales_channel,
+          billingType: res.user.billing_type,
+          person: res.user.person,
+          tosToAccept: res.user.tos_to_accept,
+          isOnboard: res.user.is_onboard,
+          unconfirmedEmail: res.user.unconfirmed_email,
+        }
+      }),
       invalidatesTags: ['User'],
     }),
 
@@ -289,15 +391,58 @@ export const authApi = createApi({
     }),
 
     // Get current user (if needed)
-    getCurrentUser: builder.mutation<GetCurrentUserResponse, void>({
+    getCurrentUser: builder.query<GetCurrentUser, void>({
       query: () => '/dashboard/user',
-      invalidatesTags: ['User'],
+      transformResponse: (res: GetCurrentUserResponse) => ({
+        id: res.id,
+        publicId: res.public_id,
+        isPrimary: res.is_primary,
+        name: res.name,
+        email: res.email,
+        phone: res.phone,
+        billingEqContact: res.billing_eq_contact,
+        settings: res.settings,
+        keys: {
+          stripe: {
+            pk: res.keys.stripe.pk
+          },
+          plaid: {
+            pk: res.keys.plaid.pk,
+            env: res.keys.plaid.env,
+          },
+        },
+        externallyBilled: res.externally_billed,
+        salesChannel: res.sales_channel,
+        billingType: res.billing_type,
+        person: res.person,
+        tosToAccept: res.tos_to_accept,
+        isOnboard: res.is_onboard,
+        unconfirmedEmail: res.unconfirmed_email,
+      }),
     }),
 
     //Get user settings
-    getSettings: builder.mutation<GetSettingsResponse, void>({
+    getSettings: builder.query<GetSettingsRes, void>({
       query: () => '/dashboard/user/settings',
-      invalidatesTags: ['User'],
+      transformResponse: (res: GetSettingsResponse) => ({
+        notifyCustomer: res.notify_customer,
+        notifySales: res.notify_sales,
+        labelLayout: res.label_layout,
+        labelFormat: res.label_format,
+        downloadPackingSlip: res.download_packing_slip,
+        printerId: res.printer_id,
+        printLabelsWithSlips: res.print_labels_with_slips,
+        rechargeThreshold: res.recharge_threshold,
+        replenishmentAmount: res.replenishment_amount,
+        primaryTopupMethodId: res.primary_topup_method_id,
+        secondaryTopupMethodId: res.secondary_topup_method_id,
+        autoApprovePayouts: res.auto_approve_payouts,
+        invoiceAutopayMethodId: res.invoice_autopay_method_id,
+        externalPullAccountId: res.external_pull_account_id,
+        packingGift: res.packing_gift,
+        spreadsheetExportFormat: res.spreadsheet_export_format,
+        automaticAddressCorrection: res.automatic_address_correction,
+      }),
     }),
   }),
 });
@@ -313,6 +458,6 @@ export const {
   useLogoutMutation,
   useUpdateSettingsMutation,
   useChangeUserInfoMutation,
-  useGetCurrentUserMutation,
-  useGetSettingsMutation,
+  useGetCurrentUserQuery,
+  useGetSettingsQuery,
 } = authApi;

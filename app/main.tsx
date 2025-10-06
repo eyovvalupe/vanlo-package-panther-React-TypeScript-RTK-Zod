@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { useSelector } from 'react-redux';
 import { Outlet, Navigate, useLocation } from 'react-router';
-import { useGetCurrentUserMutation, useVerifyEmailMutation } from 'api/authApi';
+import { useGetCurrentUserQuery, useVerifyEmailMutation } from 'api/authApi';
 import { GoogleOAuthProvider } from '@react-oauth/google';
 import LoadingSpinner from 'components/LoadingSpinner';
 import { Toaster } from 'react-hot-toast';
@@ -14,7 +14,7 @@ const Main = () => {
   const confirmationTokenProcessed = useRef(false);
   const token = useSelector((state: RootState) => state.auth.token);
   const location = useLocation();
-  const [getCurrentUser] = useGetCurrentUserMutation();
+  const { refetch: getCurrentUser } = useGetCurrentUserQuery();
   const [verifyEmail] = useVerifyEmailMutation();
   const [loaded, setLoaded] = useState<{ [key: string]: boolean }>({});
 
