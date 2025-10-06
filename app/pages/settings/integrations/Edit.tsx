@@ -3,7 +3,7 @@ import { Grid } from '@mui/material';
 import Avatar from 'components/Avatar';
 import { useNavigate, useParams } from 'react-router';
 import { useUpdateConnectionMutation } from 'api/connectionApi';
-import { useGetConnectionListMutation } from 'api/connectionApi';
+import { useGetConnectionListQuery } from 'api/connectionApi';
 import { useSelector } from 'react-redux';
 import type { RootState } from 'store';
 import { Form, FormItem, Input, Checkbox, Button } from 'components';
@@ -16,8 +16,8 @@ import type { UpdateConnection } from 'types/settings';
 const EditIntegration = () => {
   const navigate = useNavigate();
   const [updateConnection, { isLoading }] = useUpdateConnectionMutation();
-  const [getConnectionList] = useGetConnectionListMutation();
-  const connectionList = useSelector((state: RootState) => state.connection.shopConnection);
+  const { refetch: getConnectionList } = useGetConnectionListQuery();
+  const connectionList = useSelector((state: RootState) => state.connection.shopConnections);
   const { id } = useParams();
   const formRef = useRef<UseFormReturn | null>(null);
   const integration = connectionList.find((connection) => connection?.shop?.toLowerCase() === id?.toLowerCase());
@@ -140,7 +140,10 @@ const EditIntegration = () => {
       .then((res) => {
         if (res.success) {
           toast.success(res.message);
-          navigate('/settings/integrations');
+          getConnectionList();
+          setTimeout(() => {
+            navigate('/settings/integrations');
+          }, 500);
         }
       });
   };

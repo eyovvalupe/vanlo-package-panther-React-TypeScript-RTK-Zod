@@ -21,12 +21,12 @@ import {
 import { Close, Search, Refresh, KeyboardArrowDown, UnfoldMore } from '@mui/icons-material';
 // import { useSelector } from 'react-redux';
 // import type { RootState } from 'store';
-import { useGetConnectionListMutation } from 'api/connectionApi';
+import { useGetConnectionListQuery } from 'api/connectionApi';
 import './Import.scss';
 
 const ImportOrders = () => {
   const navigate = useNavigate();
-  const [getConnectionList] = useGetConnectionListMutation();
+  const { refetch: getConnectionList } = useGetConnectionListQuery();
   // const connectionList = useSelector((state: RootState) => state.connection.connectionList);
   const { id } = useParams();
   const [searchQuery, setSearchQuery] = useState('');

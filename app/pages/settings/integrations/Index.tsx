@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Grid } from '@mui/material';
 import { useNavigate } from 'react-router';
-import { useGetConnectionListMutation } from 'api/connectionApi';
-import { useGetShopListMutation } from 'api/connectionApi';
+import { useGetConnectionListQuery } from 'api/connectionApi';
+import { useGetShopListQuery } from 'api/connectionApi';
 import { useSelector } from 'react-redux';
 import type { RootState } from 'store';
 import Avatar from 'components/Avatar';
@@ -27,17 +27,18 @@ import MoreIcon from 'assets/icons/MoreIcon.svg';
 import Menu, { MenuItem } from 'components/Menu';
 import ListItemText from 'components/ListItemText';
 import './Integrations.scss';
+import clsx from 'clsx';
 
 const Integrations = () => {
   const navigate = useNavigate();
-  const [getConnectionList] = useGetConnectionListMutation();
+  const { refetch: getConnectionList } = useGetConnectionListQuery();
   const [deleteConnection, { isLoading }] = useDeleteConnectionMutation();
-  const [getShopList] = useGetShopListMutation();
+  const { refetch: getShopList } = useGetShopListQuery();
   const [loadingIntegration, setLoadingIntegration] = useState<string | null>(null);
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
   const [updateShopList] = useUpdateShopListMutation();
   const [selectedIntegration, setSelectedIntegration] = useState<string | null>(null);
-  const connectionList = useSelector((state: RootState) => state.connection.shopConnection);
+  const connectionList = useSelector((state: RootState) => state.connection.shopConnections);
   const shopList = useSelector((state: RootState) => state.connection.shopList);
   const [integrations, setIntegrations] = useState([
     {
@@ -228,7 +229,7 @@ const Integrations = () => {
           {filteredIntegrations.length ? (
             filteredIntegrations.map((integration) => (
               <Grid key={integration.id} className="integration-grid">
-                <div className={`integration-card ${integration.disabled ? 'disabled' : ''}`}>
+                <div className={clsx('integration-card', { 'disabled': integration.disabled })}>
                   <div className="card-content">
                     <div className="card-header">
                       <div className="logo-container">

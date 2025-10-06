@@ -1,14 +1,14 @@
 import { useRef } from 'react';
-import { z } from 'zod';
-import { Checkbox, Flex, PhoneNumberInput, Input, Button, FormItem, Form } from 'components';
-import { signupDetailSchema } from 'utils/validation';
-import services from 'data/services';
-import type { AppDispatch } from 'store';
 import { useDispatch } from 'react-redux';
-import { reset } from 'features/auth/authSlice';
+import services from 'data/services';
 import type { UseFormReturn } from 'react-hook-form';
-import { useGetCurrentUserMutation, useOnboardingMutation } from 'api/authApi';
+import { reset } from 'features/auth/authSlice';
+import { useGetCurrentUserQuery, useOnboardingMutation } from 'api/authApi';
+import { signupDetailSchema } from 'utils/validation';
+import { Checkbox, Flex, PhoneNumberInput, Input, Button, FormItem, Form } from 'components';
+import type { AppDispatch } from 'store';
 import type { Onboarding } from 'types/auth';
+import { z } from 'zod';
 import './SignupDetail.scss';
 
 // Extended schema for signup detail form with return address option
@@ -18,7 +18,7 @@ const signupDetailFormSchema = signupDetailSchema.extend({
 
 const SignupDetailPage = () => {
   const formRef = useRef<UseFormReturn | null>(null);
-  const [getCurrentUser] = useGetCurrentUserMutation();
+  const { refetch: getCurrentUser } = useGetCurrentUserQuery();
   const dispatch = useDispatch<AppDispatch>();
   const [onboarding, { isLoading }] = useOnboardingMutation();
   const defaultValues = {

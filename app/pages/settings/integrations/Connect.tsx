@@ -1,7 +1,7 @@
 import { useState, useRef } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import { useCreateConnectionMutation } from 'api/connectionApi';
-import { useGetConnectionListMutation } from 'api/connectionApi';
+import { useGetConnectionListQuery } from 'api/connectionApi';
 import toast from 'react-hot-toast';
 import { useSelector } from 'react-redux';
 import type { RootState } from 'store';
@@ -19,7 +19,7 @@ type UserWithConnections = {
 const Connect = () => {
   const navigate = useNavigate();
   const [createConnection, { isLoading }] = useCreateConnectionMutation();
-  const [getConnectionList] = useGetConnectionListMutation();
+  const { refetch: getConnectionList } = useGetConnectionListQuery();
   const userInfo = useSelector((state: RootState) => state.auth.user) as UserWithConnections | null;
   const { id } = useParams();
   const formRef = useRef<UseFormReturn | null>(null);
@@ -111,11 +111,11 @@ const Connect = () => {
       const data = {
         shop: id,
         credentials,
+        options: {
+          statusToImport: formRefData.statusToImport
+        },
       };
-      await createConnection({
-        ...data,
-        shopConnection: data,
-      })
+      await createConnection(data)
         .unwrap()
         .then((res) => {
           if (res.success) {

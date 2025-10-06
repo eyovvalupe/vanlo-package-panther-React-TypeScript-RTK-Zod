@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router';
 import { useSelector } from 'react-redux';
 import Selector from 'components/Selector';
 import { useUpdateSettingsMutation } from 'api/authApi';
-import { useGetSettingsMutation } from 'api/authApi';
+import { useGetSettingsQuery } from 'api/authApi';
 import type { RootState } from 'store';
 import type { UseFormReturn } from 'react-hook-form';
 import type { UpdateSettings } from 'types/settings';
@@ -16,7 +16,7 @@ import './General.scss';
 const GeneralSettings = () => {
   const navigate = useNavigate();
   const [updateSettings, { isLoading }] = useUpdateSettingsMutation();
-  const [getSettings] = useGetSettingsMutation();
+  const { refetch: getSettings } = useGetSettingsQuery();
   const formRef = useRef<UseFormReturn | null>(null);
   const hasInitialized = useRef(false);
   const settings = useSelector((state: RootState) => state.auth.settings);
@@ -89,6 +89,8 @@ const GeneralSettings = () => {
               <FormItem name="labelSize" className="setting-select">
                 <Selector
                   name="labelSize"
+                  className='selector1'
+                  comment='For regular desktop printers and label printers like the Brother QL-1000 models, Dymo 4XL, or Zebra that print 4x6" labels'
                   options={[
                     { value: '4X6', label: '4×6" labels' },
                     { value: '8.5X11', label: '8.5×11" labels' },
@@ -106,6 +108,7 @@ const GeneralSettings = () => {
               </div>
               <FormItem name="labelFiletype" className="setting-select">
                 <Selector
+                  className='selector2'
                   name="labelFiletype"
                   options={[
                     { value: 'pdf', label: 'PDF (Recommended)' },
@@ -129,6 +132,7 @@ const GeneralSettings = () => {
               </div>
               <FormItem name="packingLists" className="setting-select">
                 <Selector
+                  className='selector2'
                   name="packingLists"
                   options={[
                     { value: 'disable', label: 'Disabled' },
@@ -150,6 +154,7 @@ const GeneralSettings = () => {
               </div>
               <FormItem name="spreadsheetExport" className="setting-select">
                 <Selector
+                  className='selector2'
                   name="spreadsheetExport"
                   options={[
                     { value: 'xlsx', label: 'XLSX (Recommended)' },
@@ -173,6 +178,7 @@ const GeneralSettings = () => {
               </div>
               <FormItem name="addressCorrection" className="setting-select">
                 <Selector
+                  className='selector2'
                   name="addressCorrection"
                   options={[
                     { value: 'enable', label: 'Enabled' },
