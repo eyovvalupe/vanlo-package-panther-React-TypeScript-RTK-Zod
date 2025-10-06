@@ -21,6 +21,7 @@ interface SelectorProps {
   name?: string;
   id?: string;
   radius?: boolean;
+  comment?: string;
 }
 
 const Selector = forwardRef<HTMLInputElement, SelectorProps>(
@@ -37,6 +38,7 @@ const Selector = forwardRef<HTMLInputElement, SelectorProps>(
       name,
       id,
       radius,
+      comment = '',
       ...rest
     },
     ref
@@ -126,7 +128,7 @@ const Selector = forwardRef<HTMLInputElement, SelectorProps>(
         />
 
         <div
-          className={clsx('selector-trigger', {
+          className={clsx('selector-trigger', className, {
             'custom-selector-radius': radius,
           })}
           onClick={handleToggle}
@@ -137,6 +139,9 @@ const Selector = forwardRef<HTMLInputElement, SelectorProps>(
             })}
           >
             {selectedOption ? selectedOption.label : placeholder}
+            <span className={clsx('selector-value--comment', {
+              'selector-visible': !!comment,
+            })}><br/>{comment}</span>
           </span>
           <div className="selector-arrow">
             <img src={ArrowDown} alt="" />
