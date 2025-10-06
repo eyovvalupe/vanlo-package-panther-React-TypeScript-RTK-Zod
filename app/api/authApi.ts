@@ -108,11 +108,11 @@ export interface GetCurrentUserResponse {
   phone: string;
   billing_eq_contact: string;
   settings: object;
-  keys: {
-    stripe: {
+  keys?: {
+    stripe?: {
       pk: string;
     };
-    plaid: {
+    plaid?: {
       pk: string;
       env: string;
     };
@@ -382,11 +382,11 @@ export const authApi = createApi({
           settings: res.user.settings,
           keys: {
             stripe: {
-              pk: res.user.keys.stripe.pk,
+              pk: res.user.keys?.stripe?.pk || '',
             },
             plaid: {
-              pk: res.user.keys.plaid.pk,
-              env: res.user.keys.plaid.env,
+              pk: res.user.keys?.plaid?.pk || '',
+              env: res.user.keys?.plaid?.env || '',
             },
           },
           externallyBilled: res.user.externally_billed,
@@ -424,11 +424,11 @@ export const authApi = createApi({
         settings: res.settings,
         keys: {
           stripe: {
-            pk: res.keys.stripe.pk,
+            pk: res.keys?.stripe?.pk || '',
           },
           plaid: {
-            pk: res.keys.plaid.pk,
-            env: res.keys.plaid.env,
+            pk: res.keys?.plaid?.pk || '',
+            env: res.keys?.plaid?.env || '',
           },
         },
         externallyBilled: res.externally_billed,

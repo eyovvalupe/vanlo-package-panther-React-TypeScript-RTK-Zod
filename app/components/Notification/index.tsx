@@ -49,16 +49,16 @@ const Notification: React.FC<NotificationProps> = ({ id, type, title, message, d
             <path
               d="M7 12.5L10 15.5L17 8.5"
               stroke="#131927"
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
             />
             <path
               d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"
               stroke="#131927"
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
             />
           </svg>
         );
@@ -97,17 +97,17 @@ const Notification: React.FC<NotificationProps> = ({ id, type, title, message, d
             <path
               d="M9 9L13.5 12L18 9"
               stroke="#131927"
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
             />
-            <path d="M3 13.5H5" stroke="#131927" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M1 10.5H5" stroke="#131927" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M3 13.5H5" stroke="#131927" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M1 10.5H5" stroke="#131927" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
             <path
               d="M5 7.5V7C5 5.89543 5.89543 5 7 5H20C21.1046 5 22 5.89543 22 7V17C22 18.1046 21.1046 19 20 19H7C5.89543 19 5 18.1046 5 17V16.5"
               stroke="#131927"
-              stroke-width="1.5"
-              stroke-linecap="round"
+              strokeWidth="1.5"
+              strokeLinecap="round"
             />
           </svg>
         );

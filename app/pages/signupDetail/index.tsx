@@ -1,4 +1,5 @@
 import { useRef } from 'react';
+import { useNavigate } from 'react-router';
 import { useDispatch } from 'react-redux';
 import services from 'data/services';
 import type { UseFormReturn } from 'react-hook-form';
@@ -17,6 +18,7 @@ const signupDetailFormSchema = signupDetailSchema.extend({
 });
 
 const SignupDetailPage = () => {
+  const naviage = useNavigate();
   const formRef = useRef<UseFormReturn | null>(null);
   const { refetch: getCurrentUser } = useGetCurrentUserQuery();
   const dispatch = useDispatch<AppDispatch>();
@@ -48,7 +50,10 @@ const SignupDetailPage = () => {
       await onboarding(formData)
         .unwrap()
         .then((res) => {
-          if (res.success) getCurrentUser();
+          if (res.success) {
+            getCurrentUser();
+            naviage('/');
+          }
         });
     } catch (error) {
       console.error('Profile completion failed:', error);

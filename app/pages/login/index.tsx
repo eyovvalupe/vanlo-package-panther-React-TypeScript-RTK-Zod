@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import GoogleButton from 'components/GoogleButton';
 import type { UseFormReturn } from 'react-hook-form';
 import type { GoogleError, Login } from 'types/auth';
@@ -10,6 +10,7 @@ import toast from 'react-hot-toast';
 import './Login.scss';
 
 const LoginPage = () => {
+  const navigate = useNavigate();
   const [login, { isLoading }] = useLoginMutation();
   const [googleLogin, { isLoading: isGoogleLoading }] = useGoogleLoginMutation();
   const formRef = useRef<UseFormReturn | null>(null);
@@ -21,8 +22,9 @@ const LoginPage = () => {
         email: data?.email,
         password: data?.password,
       };
-      await login(submitData).unwrap();
-    } catch {
+      await login(submitData).unwrap()
+      navigate('/');
+    } catch (err) {
       // Network errors and other exceptions are handled by baseQuery
     }
   };
