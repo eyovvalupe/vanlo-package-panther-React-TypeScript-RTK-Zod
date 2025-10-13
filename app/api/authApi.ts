@@ -1,7 +1,25 @@
 import { createApi } from '@reduxjs/toolkit/query/react';
 import { baseQuery } from './baseQuery';
-import type { Login, LoginRes, Signup, Onboarding, OnboardingRes, ForgotPassword, ResetPassword, GoogleLogin, GoogleLoginRes, VerifyEmail, GetCurrentUser } from 'types/auth';
-import type { UpdateSettings, ChangeUserInfo, ChangeUserInfoRes, GetSettingsRes, UpdateSettingsRes } from 'types/settings';
+import type {
+  Login,
+  LoginRes,
+  Signup,
+  Onboarding,
+  OnboardingRes,
+  ForgotPassword,
+  ResetPassword,
+  GoogleLogin,
+  GoogleLoginRes,
+  VerifyEmail,
+  GetCurrentUser,
+} from 'types/auth';
+import type {
+  UpdateSettings,
+  ChangeUserInfo,
+  ChangeUserInfoRes,
+  GetSettingsRes,
+  UpdateSettingsRes,
+} from 'types/settings';
 // Types for authentication responses
 
 export interface LoginResponse {
@@ -166,7 +184,7 @@ export const authApi = createApi({
           user: res.data.user,
         },
         message: res.message,
-        errors: res.errors
+        errors: res.errors,
       }),
       invalidatesTags: ['User'],
     }),
@@ -257,11 +275,13 @@ export const authApi = createApi({
         message: res.message ?? undefined,
         data: {
           apiToken: res.data.api_token,
-          user: res.data.user ? {
-            id: res.data.user.id,
-            email: res.data.user.email,
-            name: res.data.user.name,
-          } : undefined,
+          user: res.data.user
+            ? {
+                id: res.data.user.id,
+                email: res.data.user.email,
+                name: res.data.user.name,
+              }
+            : undefined,
           isOnboard: res.data.is_onboard,
         },
         errors: res.errors,
@@ -316,7 +336,7 @@ export const authApi = createApi({
           packingGift: res.settings.packing_gift,
           spreadsheetExportFormat: res.settings.spreadsheet_export_format,
           automaticAddressCorrection: res.settings.automatic_address_correction,
-        }
+        },
       }),
       invalidatesTags: ['User'],
     }),
@@ -376,7 +396,7 @@ export const authApi = createApi({
           tosToAccept: res.user.tos_to_accept,
           isOnboard: res.user.is_onboard,
           unconfirmedEmail: res.user.unconfirmed_email,
-        }
+        },
       }),
       invalidatesTags: ['User'],
     }),
@@ -404,7 +424,7 @@ export const authApi = createApi({
         settings: res.settings,
         keys: {
           stripe: {
-            pk: res.keys.stripe.pk
+            pk: res.keys.stripe.pk,
           },
           plaid: {
             pk: res.keys.plaid.pk,

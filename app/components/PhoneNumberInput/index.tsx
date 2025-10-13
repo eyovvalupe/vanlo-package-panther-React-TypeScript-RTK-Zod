@@ -59,7 +59,7 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, Props>(
     const fontSize = getFontSize();
 
     return (
-      <div className={clsx('phone-number-input-wrapper', className, size, { 'error': error })}>
+      <div className={clsx('phone-number-input-wrapper', className, size, { error: error })}>
         <PhoneInput
           defaultCountry={defaultCountry}
           value={value}

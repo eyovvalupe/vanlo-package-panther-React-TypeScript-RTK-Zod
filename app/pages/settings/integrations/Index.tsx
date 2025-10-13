@@ -229,7 +229,7 @@ const Integrations = () => {
           {filteredIntegrations.length ? (
             filteredIntegrations.map((integration) => (
               <Grid key={integration.id} className="integration-grid">
-                <div className={clsx('integration-card', { 'disabled': integration.disabled })}>
+                <div className={clsx('integration-card', { disabled: integration.disabled })}>
                   <div className="card-content">
                     <div className="card-header">
                       <div className="logo-container">

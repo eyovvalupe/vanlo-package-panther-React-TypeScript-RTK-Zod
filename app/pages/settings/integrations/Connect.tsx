@@ -112,7 +112,7 @@ const Connect = () => {
         shop: id,
         credentials,
         options: {
-          statusToImport: formRefData.statusToImport
+          statusToImport: formRefData.statusToImport,
         },
       };
       await createConnection(data)

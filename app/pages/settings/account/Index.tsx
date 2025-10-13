@@ -24,9 +24,7 @@ const AccountSettings = () => {
   const [forgotPassword, { isLoading: forgotPasswordLoading }] = useForgotPasswordMutation();
   const [showPasswordModal, setShowPasswordModal] = useState(false);
   const [isEditingEmail, setIsEditingEmail] = useState(false);
-  const [emailLabel, setEmailLabel] = useState(
-    userInfo.unconfirmedEmail ? userInfo.unconfirmedEmail : userInfo.email
-  );
+  const [emailLabel, setEmailLabel] = useState(userInfo.unconfirmedEmail ? userInfo.unconfirmedEmail : userInfo.email);
   const [prevEmail, setPrevEmail] = useState(userInfo.unconfirmedEmail ? userInfo.unconfirmedEmail : userInfo.email);
   const formRef = useRef<UseFormReturn | null>(null);
   const [resError, setResError] = useState('');
@@ -171,7 +169,7 @@ const AccountSettings = () => {
           <div className="form-group">
             <div className="field-label">Email Address</div>
             <div className="email-edit-field">
-              <div className={clsx('email-field', { 'edited': !isEditingEmail })}>
+              <div className={clsx('email-field', { edited: !isEditingEmail })}>
                 <FormItem name="email">
                   <Input
                     disabled={!isEditingEmail}
@@ -182,12 +180,12 @@ const AccountSettings = () => {
                 </FormItem>
                 <Button
                   onClick={() => setIsEditingEmail(true)}
-                  className={clsx('edit-email-button', { 'hidden': isEditingEmail })}
+                  className={clsx('edit-email-button', { hidden: isEditingEmail })}
                 >
                   Update Email
                 </Button>
               </div>
-              <div className={clsx('verified-chip', { 'hidden': isEditingEmail })}>
+              <div className={clsx('verified-chip', { hidden: isEditingEmail })}>
                 {userInfo.unconfirmedEmail ? (
                   <span>
                     <strong>Not verified yet.&nbsp;</strong>
@@ -197,7 +195,7 @@ const AccountSettings = () => {
                   'Verified'
                 )}
               </div>
-              <div className={clsx('email-actions', { 'hidden': !isEditingEmail })}>
+              <div className={clsx('email-actions', { hidden: !isEditingEmail })}>
                 <Button onClick={handleCancelEmailEdit} className="cancel-button">
                   Cancel
                 </Button>
@@ -224,7 +222,7 @@ const AccountSettings = () => {
             <div className="form-group timezone">
               <FormItem name="timezone">
                 <Selector
-                  className='timezone-selector'
+                  className="timezone-selector"
                   name="timezone"
                   radius={true}
                   options={[

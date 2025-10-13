@@ -36,7 +36,7 @@ const DEFAULT_CUSTOMS_INFO: CustomsInfo = {
   customsItems: [],
 };
 
-type Error = {};
+type Error = Record<string, never>;
 
 const New = () => {
   const [fromAddress, setFromAddress] = useState<Address>(EMPTY_ADDRESS);

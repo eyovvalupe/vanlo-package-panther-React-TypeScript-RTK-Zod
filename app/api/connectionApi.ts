@@ -29,7 +29,7 @@ export interface GetConnectionListResponse {
 export interface CreateConnectionResponse {
   success: boolean;
   message: string;
-  shop_connection: GetConnectionListResponse
+  shop_connection: GetConnectionListResponse;
 }
 
 export interface UpdateConnectionResponse {
@@ -57,28 +57,29 @@ export const connectionApi = createApi({
         url: '/dashboard/shop_connections',
         method: 'GET',
       }),
-      transformResponse: (res: GetConnectionListResponse[]) => res.map((item) => ({
-        id: item.id,
-        shop: item.shop,
-        credentials: {
-          shop: item.credentials.shop,
-          domain: item.credentials.domain,
-          clientId: item.credentials.client_id,
-          clientSecret: item.credentials.client_secret,
-          apiPath: item.credentials.api_path,
-          accessToken: item.credentials.access_token,
-          key: item.credentials.key,
-          secret: item.credentials.secret,
-        },
-        options: {
-          statusToImport: item.options.status_to_import,
-          rubberStamp1: item.options.rubber_stamp_1,
-          rubberStamp2: item.options.rubber_stamp_2,
-          rubberStamp3: item.options.rubber_stamp_3,
-        },
-        internal: item.internal,
-        shopOrdersCount: item.shop_orders_count,
-      }))
+      transformResponse: (res: GetConnectionListResponse[]) =>
+        res.map((item) => ({
+          id: item.id,
+          shop: item.shop,
+          credentials: {
+            shop: item.credentials.shop,
+            domain: item.credentials.domain,
+            clientId: item.credentials.client_id,
+            clientSecret: item.credentials.client_secret,
+            apiPath: item.credentials.api_path,
+            accessToken: item.credentials.access_token,
+            key: item.credentials.key,
+            secret: item.credentials.secret,
+          },
+          options: {
+            statusToImport: item.options.status_to_import,
+            rubberStamp1: item.options.rubber_stamp_1,
+            rubberStamp2: item.options.rubber_stamp_2,
+            rubberStamp3: item.options.rubber_stamp_3,
+          },
+          internal: item.internal,
+          shopOrdersCount: item.shop_orders_count,
+        })),
     }),
     createConnection: builder.mutation<CreateConnectionRes, CreateConnection>({
       query: (data) => ({
@@ -90,8 +91,8 @@ export const connectionApi = createApi({
             credentials: data.credentials,
             options: {
               status_to_import: data.options.statusToImport,
-            }
-          }
+            },
+          },
         },
         transformResponse: (res: CreateConnectionResponse) => ({
           success: res.success,
@@ -129,7 +130,7 @@ export const connectionApi = createApi({
             internal: data.internal,
             options: data.options,
             shop: data.shop,
-          }
+          },
         },
       }),
       transformResponse: (res: UpdateConnectionResponse) => ({

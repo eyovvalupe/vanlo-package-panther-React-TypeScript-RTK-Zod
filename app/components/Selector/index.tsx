@@ -139,9 +139,14 @@ const Selector = forwardRef<HTMLInputElement, SelectorProps>(
             })}
           >
             {selectedOption ? selectedOption.label : placeholder}
-            <span className={clsx('selector-value--comment', {
-              'selector-visible': !!comment,
-            })}><br/>{comment}</span>
+            <span
+              className={clsx('selector-value--comment', {
+                'selector-visible': !!comment,
+              })}
+            >
+              <br />
+              {comment}
+            </span>
           </span>
           <div className="selector-arrow">
             <img src={ArrowDown} alt="" />

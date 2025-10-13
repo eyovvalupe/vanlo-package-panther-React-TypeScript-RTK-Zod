@@ -24,7 +24,7 @@ export interface GetConnectionListRes {
 export interface CreateConnectionRes {
   success: boolean;
   message: string;
-  shopConnection: GetConnectionListRes
+  shopConnection: GetConnectionListRes;
 }
 
 export interface UpdateConnectionRes {
